@@ -1,6 +1,5 @@
 use std::collections::BTreeSet;
-use std::io::Write;
-use std::sync::{Arc, Mutex};
+use std::sync::Arc;
 
 use jiff::civil::date;
 use pfip_app::capabilities::{
@@ -33,89 +32,11 @@ use pfip_domain::{
     Scope, TrackingMode, ValuationSource,
 };
 use rust_decimal::Decimal;
-use rust_decimal::prelude::FromStr;
 use serde_json::json;
 
-fn dec(s: &str) -> Decimal {
-    Decimal::from_str(s).expect("valid test decimal")
-}
+mod phase0_common;
 
-fn test_service() -> (AppService, Arc<InMemoryStore>) {
-    let store = Arc::new(InMemoryStore::new());
-    let clock = Arc::new(FixedClock::from_date(date(2026, 12, 7)));
-    let service = AppService::new(store.clone(), clock);
-    (service, store)
-}
-
-fn actor() -> Actor {
-    Actor::token("claude-test")
-}
-
-async fn seed_broker_and_stock(service: &AppService) -> (i64, i64, i64) {
-    let inst = service
-        .execute::<InstitutionUpsert>(
-            actor(),
-            TokenProfile::Full,
-            InstitutionUpsertInput {
-                id: None,
-                name: "Corretora Aurora".into(),
-                kind: InstitutionKind::Broker,
-                country: "BR".into(),
-                dry_run: false,
-                idempotency_key: None,
-            },
-        )
-        .await
-        .expect("seed institution");
-
-    let acct = service
-        .execute::<AccountUpsert>(
-            actor(),
-            TokenProfile::Full,
-            AccountUpsertInput {
-                id: None,
-                institution_id: inst.institution.id,
-                name: "Aurora Ações BR".into(),
-                kind: AccountKind::Brokerage,
-                tracking_mode: TrackingMode::Ledger,
-                jurisdiction: Jurisdiction::Br,
-                currency: Currency::brl(),
-                status: Some(AccountStatus::Active),
-                history_complete_since: Some(date(2026, 1, 1)),
-                external_refs: None,
-                notes: None,
-                dry_run: false,
-                idempotency_key: None,
-            },
-        )
-        .await
-        .expect("seed account");
-
-    let asset = service
-        .execute::<AssetUpsert>(
-            actor(),
-            TokenProfile::Full,
-            AssetUpsertInput {
-                id: None,
-                kind: AssetKind::StockBr,
-                symbol: Some("EXEM3".into()),
-                name: "Exemplo S.A. ON".into(),
-                currency: Currency::brl(),
-                identifiers: None,
-                terms: None,
-                reserved: Some(false),
-                price_source: None,
-                status: None,
-                risk: None,
-                dry_run: false,
-                idempotency_key: None,
-            },
-        )
-        .await
-        .expect("seed asset");
-
-    (inst.institution.id, acct.account.id, asset.asset.id)
-}
+use phase0_common::{actor, dec, seed_broker_and_stock, test_service};
 
 fn buy_entry(
     account_id: i64,
@@ -1362,64 +1283,6 @@ async fn read_only_and_unattended_profiles_block_phase0_writes() {
             .await
             .expect("reads allowed on read_only and unattended");
     }
-}
-
-#[derive(Clone, Default)]
-struct LogBuffer(Arc<Mutex<Vec<u8>>>);
-
-impl Write for LogBuffer {
-    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
-        self.0.lock().unwrap().extend_from_slice(buf);
-        Ok(buf.len())
-    }
-
-    fn flush(&mut self) -> std::io::Result<()> {
-        Ok(())
-    }
-}
-
-#[tokio::test]
-async fn tracing_logs_never_leak_financial_values() {
-    let buf = LogBuffer::default();
-    let writer_buf = buf.clone();
-    let subscriber = tracing_subscriber::fmt()
-        .with_writer(move || writer_buf.clone())
-        .with_ansi(false)
-        .finish();
-
-    let (service, _) = test_service();
-    let _guard = tracing::subscriber::set_default(subscriber);
-
-    let (_, acct_id, asset_id) = seed_broker_and_stock(&service).await;
-    service
-        .execute::<ValuationRecord>(
-            actor(),
-            TokenProfile::Full,
-            ValuationRecordInput {
-                account_id: acct_id,
-                asset_id,
-                date: date(2026, 12, 7),
-                amount: dec("987654.32"),
-                currency: Currency::brl(),
-                fx_rate: None,
-                source: ValuationSource::Manual,
-                notes: Some("Valor confidencial 987654.32".into()),
-                dry_run: false,
-                idempotency_key: None,
-            },
-        )
-        .await
-        .expect("valuation_record succeeds");
-
-    let logs = String::from_utf8(buf.0.lock().unwrap().clone()).unwrap();
-    assert!(logs.contains("capability=valuation_record"));
-    assert!(logs.contains("actor=claude-test"));
-    assert!(logs.contains("duration_ms="));
-    assert!(logs.contains("status=ok"));
-    assert!(
-        !logs.contains("987654"),
-        "monetary values must NEVER appear in tracing logs! got:\n{logs}"
-    );
 }
 
 #[tokio::test]

@@ -156,6 +156,10 @@ O macOS e o Windows são testados porque guardam a chave do banco e bloqueiam ar
 
 No teste com dois diretórios na mesma porta, espere a resposta de `/health` antes de chamar `pfip doctor`. O diagnóstico também abre o banco e pode coincidir com a inicialização do serviço. Depois da partida, confira o diagnóstico dos dois diretórios e as restrições de restauração e de início de outro serviço.
 
+### Privacidade dos registros
+
+O teste `tracing_logs_never_leak_financial_values` roda em um executável de integração próprio. Assim, os testes paralelos não interferem na captura dos eventos de `tracing`. Ele exige a presença do registro de avaliação, com autor, duração e resultado, e verifica que o valor fictício não aparece.
+
 ### Programa pronto
 
 `scripts/smoke-test.py <pfip>` usa o programa como uma pessoa usaria, num diretório temporário e só com dados fictícios:
