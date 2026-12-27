@@ -104,7 +104,7 @@ check-bundle: web-deps ## Verifica se o dashboard compilado vem do código em we
 	cmp web/build/check/pfip_web.mjs web/priv/static/pfip_web.mjs
 	cmp web/build/packages/gleass/priv/static/gleass.css web/priv/static/gleass.css
 
-check-version: ## Confere as versões e testa a retomada dos envios ao rascunho
+check-version: ## Confere as versões e testa o envio e a publicação automática
 	python3 scripts/release.py check
 	python3 -B scripts/test_release_upload.py
 

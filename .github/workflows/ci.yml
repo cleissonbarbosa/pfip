@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
   pull_request:
-  # A release runs all of this before it makes the draft.
+  # A release runs all of this before publication.
   workflow_call:
 
 permissions:

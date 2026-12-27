@@ -1,5 +1,5 @@
-# Builds the ready programs. A tag such as `v1.2.3` makes a draft of the release, which a person
-# reads and publishes; a manual run or a pull request only builds and tests the files.
+# Pushing a version tag publishes the release after CI and asset validation.
+# Manual runs and pull requests only build and test the packages.
 # docs/arquitetura/distribuicao.md says how to publish a version.
 name: Versão
 
@@ -36,13 +36,14 @@ defaults:
 jobs:
   version:
     name: Número e notas
+    if: github.event_name != 'push' || !github.event.deleted
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Testar a retomada de uploads sem acessar o GitHub
+      - name: Testar envio e publicação sem acessar o GitHub
         run: python3 -B scripts/test_release_upload.py
       - if: github.event_name != 'push'
         run: python3 scripts/release.py check
@@ -58,7 +59,7 @@ jobs:
 
   ci:
     name: CI
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && !github.event.deleted
     uses: ./.github/workflows/ci.yml
 
   build:
@@ -110,10 +111,10 @@ jobs:
           compression-level: 0
           retention-days: 7
 
-  draft:
-    name: Rascunho da versão
-    if: github.event_name == 'push'
-    needs: [ci, build]
+  publish:
+    name: Publicação da versão
+    if: github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted
+    needs: [version, ci, build]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
@@ -143,8 +144,8 @@ jobs:
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: dist/*
-      - name: Criar ou completar o rascunho da versão
+      - name: Enviar os arquivos, validar e publicar a versão
         env:
           GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/release_upload.py "$GITHUB_REF_NAME"
+        run: python3 scripts/release_upload.py "$GITHUB_REF_NAME" --publish "$(git rev-parse HEAD)"

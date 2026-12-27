@@ -137,7 +137,7 @@ O resultado de cada roteiro é registrado na conclusão da fase. Uma descrição
 | Dependências | Verificação de vulnerabilidades, com `make audit`. Fica fora do `make check` porque depende da rede e muda sem o código mudar |
 | Dashboard compilado | `web/priv/static/` igual ao que sai de `web/src/` |
 | Versão | O mesmo número no `Cargo.toml`, no dashboard e nos plugins |
-| Envio dos pacotes | `make check-version` simula falhas e retomadas do rascunho sem rede ou credenciais |
+| Publicação da versão | `make check-version` simula falhas de envio, validação dos anexos, publicação automática e retomada após perda de resposta, sem rede ou credenciais |
 | Licenças | `THIRD-PARTY-NOTICES.md` igual ao gerado das versões fixadas |
 | Contratos | Retratos de ferramentas e de `openapi.json` sem diferença não revisada |
 | Documentação | Links internos válidos; catálogo de ferramentas coerente com o código |
