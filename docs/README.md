@@ -82,6 +82,7 @@ Depois disso, cada documento pode ser consultado isoladamente.
 |---|---|
 | [interface/dashboard.md](interface/dashboard.md) | Quais telas existem e o que cada uma mostra |
 | [interface/design/README.md](interface/design/README.md) | Apple Design e Liquid Glass no dashboard e no aplicativo desktop |
+| [roadmap/especificacoes/fase-1-pagina-publica.md](roadmap/especificacoes/fase-1-pagina-publica.md) | Como a página pública apresenta o PFIP no GitHub Pages |
 | [roadmap/fases.md](roadmap/fases.md) | O que cada fase entrega e como se sabe que terminou |
 | [roadmap/futuro-produto.md](roadmap/futuro-produto.md) | O que mudaria para virar produto multiusuário |
 | [roadmap/questoes-em-aberto.md](roadmap/questoes-em-aberto.md) | O que ainda não foi decidido ou verificado |

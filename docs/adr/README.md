@@ -39,6 +39,7 @@ Cada decisão que molda o projeto tem um registro (ADR) nesta pasta. Um registro
 | [0031](0031-indicadores-sem-ia.md) | Simulação indicativa por indicadores sem IA | Substituída por [0032](0032-remocao-da-estrategia-cripto.md) |
 | [0032](0032-remocao-da-estrategia-cripto.md) | Remoção da estratégia de criptoativos das fases 10 e 11 | Aceita |
 | [0033](0033-codigo-aberto-sob-agpl.md) | Código aberto sob a AGPL-3.0-or-later | Aceita |
+| [0034](0034-pagina-publica-estatica.md) | Página pública estática separada do dashboard | Aceita |
 
 ## Formato
 

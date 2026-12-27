@@ -323,6 +323,8 @@ O [aplicativo desktop de operação](especificacoes/fase-1-aplicativo-desktop.md
 
 A [adoção do Gleass](especificacoes/fase-1-gleass.md) migra os componentes compartilhados compatíveis e aplica o estilo da biblioteca no dashboard. O escopo do complemento foi aprovado em 2026-12-11.
 
+A [página de apresentação](especificacoes/fase-1-pagina-publica.md) mostra o PFIP com dados fictícios no GitHub Pages. Em 2026-12-27, o usuário escolheu combinar os conceitos Órbita e Diálogo, com movimento ao longo da página, e autorizou a implementação.
+
 ## Depois das fases
 
 O que vem se a plataforma virar produto está em [futuro-produto.md](futuro-produto.md). Nada daquilo é construído antes de uma decisão explícita.

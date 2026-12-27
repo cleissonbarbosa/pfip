@@ -136,6 +136,8 @@ Use superfícies opacas com **Reduzir transparência**, `prefers-reduced-transpa
 
 O movimento mostra de onde veio o conteúdo e como o controle respondeu ao gesto. Use curvas que desaceleram e deslocamentos curtos, sem quique.
 
+Na [página pública](../../roadmap/especificacoes/fase-1-pagina-publica.md), a ilustração tem uma coreografia própria. A abertura separa o anel em três partes, as ondas acompanham a pergunta e a resposta, e a seleção do visitante amplia trechos da captura. A rolagem revela as seções sem prender a página. A marca, a navegação flutuante e as preferências de acessibilidade seguem este guia. Os limites de deslocamento dos controles continuam valendo no dashboard.
+
 | Token | Valor | Uso |
 |---|---|---|
 | `duration_instant` | 100 ms | Passar o cursor e pressionar |
