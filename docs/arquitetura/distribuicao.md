@@ -25,7 +25,7 @@ Cada arquivo tem uma pasta de mesmo nome, com:
 
 ## Instalar pelo arquivo
 
-1. Abra [Releases](https://github.com/cleissonbarbosa/pfip/releases) e baixe o arquivo da tabela acima. Se ainda não houver uma versão, [compile o código](#compilar-do-código).
+1. Escolha o arquivo do seu sistema na [tabela de downloads](../../README.md#instalar). Para usar uma versão anterior, procure a mesma combinação de sistema e processador em [Releases](https://github.com/cleissonbarbosa/pfip/releases).
 2. [Confira a origem](#conferir-a-origem) antes de executar. Os programas não têm assinatura da Apple nem da Microsoft.
 3. Extraia o arquivo. Abra um terminal dentro da pasta extraída e rode `./pfip --version` no Linux ou macOS, ou `.\pfip.exe --version` no PowerShell.
 
@@ -50,13 +50,21 @@ No Linux, se o sistema não encontrar `libdbus-1.so.3`, instale `libdbus-1-3` (D
 
 ## Conferir a origem
 
-O fluxo de publicação do PFIP gera atestados do GitHub quando o repositório é público. Para conferir o vínculo do arquivo com o código e a execução que o compilou, use a CLI do GitHub na pasta do download. Troque o nome pelo do arquivo baixado.
+O fluxo de publicação do PFIP gera atestados do GitHub quando o repositório é público. Para conferir o vínculo do arquivo com o código e a execução que o compilou, use uma versão da [CLI do GitHub com o comando `gh attestation verify`](https://cli.github.com/manual/gh_attestation_verify) na pasta do download (verificado em 2026-12-27). Troque o nome pelo do arquivo baixado.
 
 ```bash
 gh attestation verify pfip-linux-x86_64.tar.gz --repo cleissonbarbosa/pfip
 ```
 
-No Linux, baixe também `SHA256SUMS` da mesma versão e use `sha256sum --check --ignore-missing SHA256SUMS`. Essa verificação indica se o arquivo chegou inteiro. Para verificar a origem, use o atestado.
+Para verificar a integridade do download, baixe também `SHA256SUMS` da mesma versão. Salve os dois arquivos na mesma pasta. Compare o resultado com a linha correspondente ao nome do pacote. No Linux, o comando já faz a comparação.
+
+| Sistema | Comando na pasta do download |
+|---|---|
+| Linux | `sha256sum --check --ignore-missing SHA256SUMS` |
+| macOS | `shasum -a 256 pfip-macos-arm64.tar.gz` (no Intel, troque `arm64` por `x86_64`) |
+| Windows, no PowerShell | `Get-FileHash .\pfip-windows-x86_64.zip -Algorithm SHA256` |
+
+Se o resumo divergir, não execute o programa. A conferência do resumo indica se o arquivo chegou inteiro. Para verificar a origem, use o atestado.
 
 ## Histórico público
 
@@ -64,12 +72,12 @@ Em 2026-12-27, o responsável pelo PFIP decidiu manter o repositório de desenvo
 
 O [GitHub deixa de redirecionar o endereço anterior quando o nome é reutilizado](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository) (verificado em 2026-12-27). Quem tiver um clone anterior à abertura deve atualizar o remoto para o endereço privado antes de enviar qualquer alteração. Para trabalhar na versão pública, faça um clone novo.
 
-## Antes da primeira publicação
+## Verificações da primeira publicação
 
-- [ ] Conferir a autoria e o e-mail do primeiro commit, a ausência de ancestrais e o destino de envio de cada clone.
-- [ ] Conferir a árvore que será publicada, inclusive as imagens, planilhas sintéticas e os arquivos compilados. Rodar `make check` em uma cópia limpa. A busca por padrões de CPF e segredos não revisa o histórico.
-- [ ] Conferir se o endereço público coincide com os links de download, de suporte, de verificação dos atestados e dos manifestos. Procurar por `cleissonbarbosa/pfip` se o endereço mudar.
-- [ ] No repositório público, [habilitar o recebimento privado de relatos de segurança](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately) e verificar o formulário indicado em [SECURITY.md](../../SECURITY.md). O arquivo por si só não ativa o canal (verificado em 2026-12-26).
+- [x] Conferir a autoria e o e-mail do primeiro commit, a ausência de ancestrais e o destino de envio de cada clone.
+- [x] Conferir a árvore que será publicada, inclusive as imagens, planilhas sintéticas e os arquivos compilados. Rodar `make check` em uma cópia limpa. A busca por padrões de CPF e segredos não revisa o histórico.
+- [x] Conferir se o endereço público coincide com os links de download, de suporte, de verificação dos atestados e dos manifestos. Procurar por `cleissonbarbosa/pfip` se o endereço mudar.
+- [x] No repositório público, [habilitar o recebimento privado de relatos de segurança](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately) e verificar o formulário indicado em [SECURITY.md](../../SECURITY.md). O arquivo por si só não ativa o canal (verificado em 2026-12-26).
 - [ ] Conferir a integração contínua e os pacotes dos cinco destinos. Depois de publicar a versão, testar o download sem autenticação e a [demonstração](../../README.md#experimentar-com-dados-fictícios) com o programa extraído.
 
 Enquanto a [Q-91](../roadmap/questoes-em-aberto.md#publicação) estiver aberta, vale a política de [CONTRIBUTING.md](../../CONTRIBUTING.md) para receber relatos e sugestões.

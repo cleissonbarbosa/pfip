@@ -10,7 +10,7 @@ O projeto é mantido por uma pessoa, sem prazo garantido de resposta. A correç�
 
 ## Versões atendidas
 
-O suporte cobre apenas a versão mais recente publicada em [Releases](https://github.com/cleissonbarbosa/pfip/releases). Se estiver usando o código antes da primeira publicação, inclua no relato o identificador do commit, se disponível. O programa não procura atualizações.
+O suporte cobre apenas a versão mais recente publicada em [Releases](https://github.com/cleissonbarbosa/pfip/releases). Se compilou o programa a partir do código, inclua no relato o identificador do commit, se disponível. O programa não procura atualizações.
 
 ## O que interessa
 

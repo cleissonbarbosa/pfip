@@ -23,18 +23,46 @@ O projeto está [em avaliação](docs/roadmap/fases.md#visão-geral). Guarde os 
 
 ## Instalar
 
-O dashboard já vem dentro do programa. Se houver um pacote para o seu sistema em [Releases](https://github.com/cleissonbarbosa/pfip/releases), siga a [instalação pelo arquivo](docs/arquitetura/distribuicao.md#instalar-pelo-arquivo). Antes da primeira versão, use o código do repositório.
+Baixe o programa para o seu sistema. A [versão mais recente](https://github.com/cleissonbarbosa/pfip/releases/latest) já inclui o dashboard. Você só precisa do executável e de um navegador para [experimentar com dados fictícios](#experimentar-com-dados-fictícios).
 
-Você precisa de [Rust com Cargo](https://rustup.rs/) e de um compilador de C. No Linux, instale também `pkg-config` e os cabeçalhos da `libdbus-1`. No Debian e no Ubuntu, use `sudo apt install build-essential pkg-config libdbus-1-dev`.
+| Sistema | Processador | Download |
+|---|---|---|
+| Linux com glibc 2.35 ou mais recente | Intel ou AMD de 64 bits | [pfip-linux-x86_64.tar.gz](https://github.com/cleissonbarbosa/pfip/releases/latest/download/pfip-linux-x86_64.tar.gz) |
+| Linux com glibc 2.35 ou mais recente | ARM de 64 bits | [pfip-linux-arm64.tar.gz](https://github.com/cleissonbarbosa/pfip/releases/latest/download/pfip-linux-arm64.tar.gz) |
+| macOS 11 ou mais recente | Apple Silicon (série M) | [pfip-macos-arm64.tar.gz](https://github.com/cleissonbarbosa/pfip/releases/latest/download/pfip-macos-arm64.tar.gz) |
+| macOS 11 ou mais recente | Intel | [pfip-macos-x86_64.tar.gz](https://github.com/cleissonbarbosa/pfip/releases/latest/download/pfip-macos-x86_64.tar.gz) |
+| Windows 10 ou mais recente | Intel ou AMD de 64 bits | [pfip-windows-x86_64.zip](https://github.com/cleissonbarbosa/pfip/releases/latest/download/pfip-windows-x86_64.zip) |
 
-Baixe o código em **Code → Download ZIP** e extraia o arquivo, ou clone o repositório. Abra um terminal na raiz do projeto, onde ficam `Cargo.toml` e a pasta `crates`.
+No Linux, `uname -m` identifica o processador. Para `aarch64`, escolha `arm64`. No Mac, consulte **Sobre Este Mac**.
+
+Se você já usa o PFIP, siga o [guia de atualização](docs/arquitetura/operacao.md#atualização) antes de substituir o programa.
+
+Antes de executar, [confira a origem do arquivo](docs/arquitetura/distribuicao.md#conferir-a-origem). Os programas não têm assinatura da Apple nem da Microsoft. O GitHub fornece atestados de origem e o arquivo [SHA256SUMS](https://github.com/cleissonbarbosa/pfip/releases/latest/download/SHA256SUMS) permite conferir a integridade dos downloads.
+
+### Instalação no Linux e no macOS
+
+Extraia o arquivo `.tar.gz` e abra um terminal na pasta que contém `pfip` e `LEIA-ME.txt`. Para instalar apenas para o seu usuário, execute os comandos abaixo.
 
 ```sh
-cargo install --locked --path crates/pfip-cli
+mkdir -p "$HOME/.local/bin"
+install -m 755 pfip "$HOME/.local/bin/pfip"
+export PATH="$HOME/.local/bin:$PATH"
 pfip --version
 ```
 
-Se o terminal não encontrar `pfip`, confira se a pasta de instalação indicada pelo Cargo está no `PATH` dos dois terminais que você vai usar.
+Se outro terminal não encontrar `pfip`, repita nele a linha `export PATH` ou adicione-a a `~/.bashrc` (Bash) ou `~/.zshrc` (Zsh). No Linux, se faltar `libdbus-1.so.3`, instale `libdbus-1-3` no Debian ou Ubuntu, ou `dbus-libs` no Fedora.
+
+### Instalação no Windows
+
+No Explorador de Arquivos, clique com o botão direito no ZIP e escolha **Extrair tudo**. Abra o PowerShell na pasta que contém `pfip.exe` e confira a versão.
+
+```powershell
+.\pfip.exe --version
+```
+
+Nos passos seguintes, use `.\pfip.exe` no lugar de `pfip` nessa pasta, ou adicione a pasta ao `Path` do seu usuário e abra um novo terminal.
+
+**Próximo passo** · [Testar a demonstração](#experimentar-com-dados-fictícios) · [Usar seus dados](#usar-com-os-seus-dados) · [Compilar do código](docs/arquitetura/distribuicao.md#compilar-do-código)
 
 ## Experimentar com dados fictícios
 
@@ -57,21 +85,21 @@ PFIP_HOME="$HOME/pfip-demo" pfip open
 
 ### Windows com PowerShell
 
-Se estiver usando o programa extraído do ZIP, abra os dois terminais na pasta de `pfip.exe` e substitua `pfip` por `.\pfip.exe` nos comandos.
+Abra os dois terminais na pasta extraída. Os exemplos abaixo usam o executável dessa pasta.
 
 No primeiro terminal, crie a carteira e deixe o serviço em execução.
 
 ```powershell
 $env:PFIP_HOME = "$HOME\pfip-demo"
-pfip dev seed --dir "$env:PFIP_HOME"
-pfip serve
+.\pfip.exe dev seed --dir "$env:PFIP_HOME"
+.\pfip.exe serve
 ```
 
 No segundo terminal, selecione a mesma pasta de dados e abra o dashboard.
 
 ```powershell
 $env:PFIP_HOME = "$HOME\pfip-demo"
-pfip open
+.\pfip.exe open
 ```
 
 ### O que explorar

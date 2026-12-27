@@ -6,7 +6,7 @@ Os comandos descritos aqui são o desenho da linha de comando. Passam a existir 
 
 ## Instalação
 
-O PFIP é um programa só, `pfip`, com o dashboard dentro. Siga o [README](../../README.md#instalar) para instalar a partir do código ou o [guia de distribuição](distribuicao.md#instalar-pelo-arquivo) para usar um pacote publicado para Linux, macOS ou Windows.
+O PFIP é um programa só, `pfip`, com o dashboard dentro. Siga o [README](../../README.md#instalar) para baixar e instalar o pacote para Linux, macOS ou Windows. Se preferir, [compile a partir do código](distribuicao.md#compilar-do-código).
 
 Instalar não cria nada além do programa. Para experimentar, [crie a carteira fictícia em uma pasta separada](../../README.md#experimentar-com-dados-fictícios). Para usar seus dados, a configuração, a chave e o banco nascem no `pfip init` ([Primeira execução](#primeira-execução)).
 
