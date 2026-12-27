@@ -12,6 +12,8 @@ on:
       - .github/workflows/release.yml
       - packaging/**
       - scripts/release.py
+      - scripts/release_upload.py
+      - scripts/test_release_upload.py
       - scripts/smoke-test.py
 
 permissions:
@@ -40,6 +42,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Testar a retomada de uploads sem acessar o GitHub
+        run: python3 -B scripts/test_release_upload.py
       - if: github.event_name != 'push'
         run: python3 scripts/release.py check
       - if: github.event_name == 'push'
@@ -111,15 +115,17 @@ jobs:
     if: github.event_name == 'push'
     needs: [ci, build]
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 60
     permissions:
       contents: write
       id-token: write
       attestations: write
-    env:
-      GH_REPO: ${{ github.repository }}
-      GH_TOKEN: ${{ github.token }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/release_upload.py
+          sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: dist-*
@@ -137,6 +143,8 @@ jobs:
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: dist/*
-      - run: |
-          gh release create "$GITHUB_REF_NAME" --draft --verify-tag \
-            --title "PFIP ${GITHUB_REF_NAME#v}" --notes-file notes.md dist/*
+      - name: Criar ou completar o rascunho da versão
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/release_upload.py "$GITHUB_REF_NAME"

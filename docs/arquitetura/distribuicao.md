@@ -91,14 +91,23 @@ O número fica em `[workspace.package]`, no `Cargo.toml`, e nas versões do dash
 1. Trocar o número em todos os lugares e, no `CHANGELOG.md`, dar o número e a data à seção `Não publicado`.
 2. Rodar `make check`.
 3. Registrar e enviar, com a marca `v<versão>`.
-4. A marca inicia `.github/workflows/release.yml`, que:
-   - confere que a marca, os números e o `CHANGELOG.md` concordam;
-   - roda todas as [verificações automáticas](qualidade.md#verificações-automáticas);
-   - compila em cada sistema e roda o [teste do programa pronto](qualidade.md#programa-pronto) sobre o que saiu do arquivo;
-   - cria um **rascunho** com os arquivos, os resumos, os atestados e as notas do `CHANGELOG.md`.
+4. Acompanhar a execução de `.github/workflows/release.yml` iniciada pela tag.
+   - O workflow confere se a tag, os números e o `CHANGELOG.md` concordam.
+   - Roda todas as [verificações automáticas](qualidade.md#verificações-automáticas).
+   - Compila em cada sistema e roda o [teste do programa pronto](qualidade.md#programa-pronto) com o executável extraído do pacote.
+   - Gera `SHA256SUMS` e, no repositório público, os atestados de origem.
+   - Cria ou retoma o **rascunho** da mesma tag e envia os arquivos que faltam. As notas iniciais vêm do `CHANGELOG.md`.
 5. Ler o rascunho e publicá-lo. A marca e os registros da execução já ficam visíveis em um repositório público.
 
 O mesmo fluxo roda à mão, sem marca, e em todo pull request que mexe no empacotamento. Nesses casos os arquivos ficam na execução, e nenhum rascunho é criado.
+
+### Retomada de um envio interrompido
+
+O workflow envia um arquivo por vez. A cada tentativa, `scripts/release_upload.py` consulta o rascunho da tag e compara os anexos com os cinco pacotes locais e o `SHA256SUMS`. Se a resposta se perder depois de o GitHub receber um arquivo, a próxima consulta reconhece o envio pelo nome, pelo tamanho e pelo SHA-256. O arquivo fica intacto.
+
+Em caso de falha, há até cinco tentativas, com esperas de 5, 10, 20 e 40 segundos. Se o GitHub deixar um [anexo vazio no estado `starter`](https://docs.github.com/en/rest/releases/assets#upload-a-release-asset) após uma falha, o fluxo pode remover apenas esse anexo incompleto do rascunho para reenviá-lo (verificado em 2026-12-27). Um arquivo completo com conteúdo diferente interrompe o processo. O fluxo preserva notas existentes e recusa alterações em uma versão já publicada.
+
+Se o envio continuar falhando, repita **Rascunho da versão** na execução da tag enquanto os artefatos originais estiverem disponíveis. Recompilar pode gerar arquivos com outros resumos. O sucesso exige a conferência final dos seis arquivos. A publicação continua manual.
 
 ## Compilar do código
 
