@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Check the version numbers and pack the ready programs (docs/arquitetura/distribuicao.md).
 
 Usage:
@@ -24,33 +23,100 @@ COMMON = {
 # The installer of the window looks for its files at the places they have in the repository.
 LINUX = ("desktop/install.py", "desktop/pfip-desktop", "web/priv/static/pfip-icon-glass.png")
 PROGRAMS = {"pfip", "desktop/install.py", "desktop/pfip-desktop"}
+PLUGINS = (
+    "plugins/pfip/.claude-plugin/plugin.json",
+    "plugins/pfip-codex/pfip/.codex-plugin/plugin.json",
+)
+
+
+def read_manifests():
+    import tomllib  # Python 3.11; `archive` also runs on systems with an older one.
+
+    files = {
+        name: (ROOT / name).read_bytes().decode("utf-8")
+        for name in ("Cargo.toml", "web/gleam.toml", *PLUGINS, "Cargo.lock")
+    }
+    workspace = tomllib.loads(files["Cargo.toml"])["workspace"]
+    version = workspace["package"]["version"]
+    # Workspace members are listed explicitly and named after their directories.
+    members = sorted(Path(member).name for member in workspace["members"])
+    packages = tomllib.loads(files["Cargo.lock"])["package"]
+    local = [
+        i for i, package in enumerate(packages)
+        if "source" not in package and package["name"].startswith("pfip-")
+    ]
+    if not local or sorted(packages[i]["name"] for i in local) != members:
+        sys.exit("Os crates locais do Cargo.lock não correspondem aos membros do workspace.")
+    for i in local:
+        if packages[i]["version"] != version:
+            sys.exit(f"O crate {packages[i]['name']} no Cargo.lock não está na versão {version}.")
+    versions = {
+        "Cargo.toml": version,
+        "web/gleam.toml": tomllib.loads(files["web/gleam.toml"])["version"],
+        **{name: json.loads(files[name])["version"] for name in PLUGINS},
+        "Cargo.lock": version,
+    }
+    if len(set(versions.values())) != 1:
+        sys.exit("Versões diferentes: " + ", ".join(f"{name} {v}" for name, v in versions.items()))
+    return files, versions, packages, local
 
 
 def versions():
-    import tomllib  # Python 3.11; `archive` also runs on systems with an older one.
-
-    found = {
-        "Cargo.toml": tomllib.loads((ROOT / "Cargo.toml").read_text())["workspace"]["package"]["version"],
-        "web/gleam.toml": tomllib.loads((ROOT / "web/gleam.toml").read_text())["version"],
-    }
-    for plugin in ("plugins/pfip/.claude-plugin/plugin.json",
-                   "plugins/pfip-codex/pfip/.codex-plugin/plugin.json"):
-        found[plugin] = json.loads((ROOT / plugin).read_text())["version"]
+    _, found, _, _ = read_manifests()
     return found
+
+
+def manifest_updates(previous, version):
+    """Return only the five rewritten files, leaving the checkout untouched."""
+    import tomllib
+
+    files, found, packages, local = read_manifests()
+    if found["Cargo.toml"] != previous:
+        sys.exit(f"A versão dos manifestos não corresponde à última versão publicada ({previous}).")
+
+    # Match the literal fields, not all occurrences of a number shared with dependencies.
+    def update(text, field, name):
+        pattern = rf'({field}")' + re.escape(previous) + '"'
+        result, count = re.subn(pattern, lambda m: m[1] + version + '"', text, count=1, flags=re.MULTILINE)
+        if count != 1:
+            sys.exit(f"Não foi possível localizar o campo de versão em {name}.")
+        return result
+
+    toml_field = r"^[ \t]*version[ \t]*=[ \t]*"
+    for name, text in files.items():
+        if name == "Cargo.lock":
+            # Block zero is the lockfile header. The other blocks have Cargo's package order.
+            blocks = re.split(r"(?m)(?=^\[\[package\]\])", text)
+            if len(blocks) != len(packages) + 1:
+                sys.exit("Formato inesperado dos pacotes em Cargo.lock.")
+            for i in local:
+                blocks[i + 1] = update(blocks[i + 1], toml_field, name)
+                packages[i]["version"] = version
+            files[name] = "".join(blocks)
+            valid = tomllib.loads(files[name])["package"] == packages
+        else:
+            parse = json.loads if name in PLUGINS else tomllib.loads
+            expected = parse(text)
+            field = r'"version"\s*:\s*' if name in PLUGINS else toml_field
+            target = expected["workspace"]["package"] if name == "Cargo.toml" else expected
+            target["version"] = version
+            files[name] = update(text, field, name)
+            valid = parse(files[name]) == expected
+        if not valid:
+            sys.exit(f"A atualização de {name} alteraria outros campos.")
+    return {ROOT / name: text.encode("utf-8") for name, text in files.items()}
 
 
 def section(title):
     """The text under `## <title>` in CHANGELOG.md, or None."""
     text = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-    found = re.search(rf"^## {title}$\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    found = re.search(rf"^## {title}$\n(.*?)(?=^## |\Z)", text, re.MULTILINE | re.DOTALL)
     return found and found.group(1).strip()
 
 
 def check(tag, notes):
     found = versions()
     version = found["Cargo.toml"]
-    if len(set(found.values())) != 1:
-        sys.exit("Versões diferentes: " + ", ".join(f"{file} {number}" for file, number in found.items()))
     if tag:
         if tag != f"v{version}":
             sys.exit(f"A marca é {tag}, e a versão do código é {version}.")

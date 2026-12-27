@@ -45,3 +45,7 @@ make demo-seed demo-serve
 Em outro terminal, execute `make demo-open`.
 
 As regras do projeto, para pessoas e para agentes de código, estão em [AGENTS.md](AGENTS.md). As principais: a documentação vem antes do código, dinheiro nunca usa ponto flutuante, e toda capacidade tem uma ferramenta MCP. Documentação em português; identificadores, comentários e mensagens de registro de alteração em inglês.
+
+## Notas de versão
+
+O mantenedor pode gerar uma [prévia da próxima versão](docs/arquitetura/distribuicao.md#preparar-no-github-actions) sem publicar. O título do commit segue em inglês. Use o rodapé `Release-note:` para descrever em português o que muda para quem usa o PFIP. Sem ele, o changelog cita o título original.

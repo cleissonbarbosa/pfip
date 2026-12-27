@@ -47,6 +47,7 @@ struct Req {
     query: String,
     api_key: Option<String>,
     content_type: Option<String>,
+    user_agent: Option<String>,
     body: String,
 }
 
@@ -132,6 +133,7 @@ async fn handle(
         query: uri.query().unwrap_or_default().to_string(),
         api_key: header("x-api-key"),
         content_type: header("content-type"),
+        user_agent: header("user-agent"),
         body: String::from_utf8_lossy(&body).to_string(),
     };
     mock.requests.lock().unwrap().push(req.clone());
@@ -285,6 +287,10 @@ async fn check_authenticates_and_has_no_payment_query() {
     assert_eq!(requests.len(), 1);
     let auth = &requests[0];
     assert_eq!(auth.line(), "POST /auth");
+    assert_eq!(
+        auth.user_agent.as_deref(),
+        Some(concat!("pfip/", env!("CARGO_PKG_VERSION")))
+    );
     assert!(
         auth.content_type
             .as_deref()

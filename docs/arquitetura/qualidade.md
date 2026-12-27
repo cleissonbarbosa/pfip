@@ -136,12 +136,18 @@ O resultado de cada roteiro é registrado na conclusão da fase. Uma descrição
 | Testes do frontend | `gleam test` |
 | Dependências | Verificação de vulnerabilidades, com `make audit`. Fica fora do `make check` porque depende da rede e muda sem o código mudar |
 | Dashboard compilado | `web/priv/static/` igual ao que sai de `web/src/` |
-| Versão | O mesmo número no `Cargo.toml`, no dashboard e nos plugins |
+| Versão | `make check-version` confere os manifestos e o `Cargo.lock`, testa a seleção do próximo número e a geração do changelog com um histórico Git fictício |
 | Publicação da versão | `make check-version` simula falhas de envio, validação dos anexos, publicação automática e retomada após perda de resposta, sem rede ou credenciais |
 | Licenças | `THIRD-PARTY-NOTICES.md` igual ao gerado das versões fixadas |
 | Contratos | Retratos de ferramentas e de `openapi.json` sem diferença não revisada |
 | Documentação | Links internos válidos; catálogo de ferramentas coerente com o código |
 | Segredos | Busca de segredos, inclusive tokens de cliente da plataforma (`pfip_` seguido de 64 caracteres hexadecimais), e de padrões de dado pessoal |
+
+### Versão nos testes
+
+A versão informada por `/healthz`, pela sessão HTTP e pelo OpenAPI deve corresponder à versão compilada do PFIP (`CARGO_PKG_VERSION`). Os clientes de dados de mercado e de conexões usam essa versão no `User-Agent`. O número do FerrousDB é independente.
+
+Os testes validam a versão real antes de comparar o restante da resposta com os exemplos de contrato. Só o número de versão da plataforma é normalizado na comparação. Assim, uma release preserva os exemplos do dashboard e o retrato da API sem esconder mudanças de contrato.
 
 ### Integração contínua
 

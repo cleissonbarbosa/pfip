@@ -86,20 +86,43 @@ Enquanto a [Q-91](../roadmap/questoes-em-aberto.md#publicação) estiver aberta,
 
 ## Como uma versão é publicada
 
-O número fica em `[workspace.package]`, no `Cargo.toml`, e nas versões do dashboard e dos plugins. `scripts/release.py check` confere que todos são iguais.
+Uma versão do PFIP tem o mesmo número em `[workspace.package]` do `Cargo.toml`, no `web/gleam.toml`, nos dois `plugin.json` e nas entradas dos crates locais no `Cargo.lock`. A preparação atualiza esses arquivos juntos. As versões de dependências, inclusive o FerrousDB, ficam intactas. O comando `python3 scripts/release.py check` confere a consistência sem consultar a rede.
 
-1. Trocar o número em todos os lugares e, no `CHANGELOG.md`, dar o número e a data à seção `Não publicado`.
-2. Rodar `make check`.
-3. Revisar as notas antes de registrar e enviar a tag `v<versão>`. **O envio da tag autoriza a publicação automática.**
-4. Acompanhar a execução de `.github/workflows/release.yml` iniciada pela tag.
-   - O workflow confere se a tag, os números e o `CHANGELOG.md` concordam.
-   - Roda todas as [verificações automáticas](qualidade.md#verificações-automáticas).
-   - Compila em cada sistema e roda o [teste do programa pronto](qualidade.md#programa-pronto) com o executável extraído do pacote.
-   - Gera `SHA256SUMS` e, no repositório público, os atestados de origem.
-   - Cria ou retoma o **rascunho** da mesma tag e envia os arquivos que faltam.
-   - Quando a CI, as cinco compilações, os testes dos pacotes e a validação dos seis anexos passam, publica automaticamente a versão pelo identificador do rascunho. A última conferência exige que a tag ainda aponte para o commit testado, que o título seja `PFIP <versão>` e que as notas correspondam ao `CHANGELOG.md`.
+### Preparar no GitHub Actions
 
-Execuções manuais e pull requests que alteram o empacotamento deixam os arquivos na execução, sem criar rascunho nem publicar versão. Apagar uma tag também não publica uma versão.
+1. Abra [Actions → Preparar versão](https://github.com/cleissonbarbosa/pfip/actions/workflows/prepare-release.yml), clique em **Run workflow** e escolha a branch `main`.
+2. Mantenha `auto` ou escolha `patch`, `minor` ou `major`. Deixe **Publicar** desmarcado para ver a versão sugerida, os commits e o texto do changelog no resumo da execução. A prévia não envia alterações.
+3. Para lançar, execute novamente com **Publicar** marcado. A preparação usa os commits da `main` selecionada nessa execução. Se chegaram mudanças desde a prévia, faça uma nova conferência antes de publicar.
+
+A base é a [última release estável publicada](https://docs.github.com/en/rest/releases/releases#get-the-latest-release) no GitHub (verificado em 2026-12-27). Uma tag sem release ou um rascunho não substitui essa base. O histórico precisa estar completo e conter a tag. A preparação é interrompida quando faltam commits novos, a versão atual diverge da base ou a próxima tag já existe.
+
+### Número e notas
+
+No modo automático, vale a maior mudança entre os commits desde a release anterior, seguindo [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) (verificado em 2026-12-27). As regras abaixo também valem antes da versão 1.0.
+
+| Sinal no histórico | Incremento | Exemplo a partir de `0.1.0` |
+|---|---|---|
+| `!` antes dos dois-pontos no título ou rodapé `BREAKING CHANGE:` ou `BREAKING-CHANGE:` | `major` | `1.0.0` |
+| `feat:` ou `feat(escopo):` | `minor` | `0.2.0` |
+| Demais mudanças, inclusive correções, documentação e manutenção | `patch` | `0.1.1` |
+
+O changelog agrupa os commits por tipo e inclui links para os registros e para a comparação completa. Os commits de merge ficam de fora para evitar repetições. O título do commit continua em inglês. Para descrever a mudança ao público em português, acrescente uma linha `Release-note:` no rodapé da mensagem.
+
+```text
+fix(import): handle empty rows in statements
+
+Release-note: A importação de extratos agora ignora linhas vazias.
+```
+
+Sem essa nota, a entrada cita o título original. A nova seção usa a data de São Paulo, incorpora o conteúdo de `## Não publicado` se houver e mantém as versões anteriores.
+
+### Da preparação à publicação
+
+A preparação registra os arquivos de versão e o `CHANGELOG.md` em um commit e envia o commit e a tag juntos. Se a `main` avançar antes do envio, o Git recusa a atualização. O workflow chama **Versão** explicitamente na nova tag porque [um push feito com o token do GitHub Actions não inicia outro workflow de push](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow) (verificado em 2026-12-27). Nenhum token pessoal é necessário.
+
+O envio direto de uma tag preparada continua funcionando. O workflow **Versão** verifica os números e o changelog, roda a CI, compila os cinco pacotes e testa os programas extraídos. Depois gera `SHA256SUMS`, emite os atestados de origem no repositório público, envia os arquivos e publica após validar os seis anexos, a tag, o commit, o título e as notas.
+
+Executar **Versão** sem pedir publicação, abrir um pull request ou apagar uma tag não publica nada. Se o envio da tag tiver funcionado e a chamada de **Versão** falhar, retome a mesma tag em vez de preparar outro número. Por exemplo, para `v0.2.0`, execute `gh workflow run release.yml --ref v0.2.0 -f publish=true` no clone público.
 
 ### Retomada de um envio interrompido
 

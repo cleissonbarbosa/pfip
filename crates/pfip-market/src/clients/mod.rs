@@ -23,7 +23,7 @@ pub use tesouro::{DEFAULT_TESOURO_CSV_URL, TesouroClient};
 pub use twelvedata::{DEFAULT_TWELVEDATA_BASE_URL, TwelveDataClient};
 
 /// Standard User-Agent header sent on every outbound market request.
-pub const MARKET_USER_AGENT: &str = "pfip/0.1.0";
+pub const MARKET_USER_AGENT: &str = concat!("pfip/", env!("CARGO_PKG_VERSION"));
 
 /// Default per-request HTTP timeout (15 seconds).
 pub const DEFAULT_HTTP_TIMEOUT: Duration = Duration::from_secs(15);

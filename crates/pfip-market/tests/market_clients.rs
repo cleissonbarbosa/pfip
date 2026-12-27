@@ -698,7 +698,7 @@ async fn mock_all_seven_clients_paths_headers_and_privacy() {
     for req in &captured {
         assert_eq!(
             req.headers.get("user-agent").map(String::as_str),
-            Some("pfip/0.1.0")
+            Some(concat!("pfip/", env!("CARGO_PKG_VERSION")))
         );
         // Privacy check: never send quantity or account fields in query strings.
         let q = req.query.as_deref().unwrap_or("");

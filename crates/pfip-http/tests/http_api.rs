@@ -362,7 +362,10 @@ async fn session_endpoint_requires_valid_cookie_and_logout_revokes() {
     assert_eq!(session_json["actor"], json!("dashboard"));
     assert_eq!(session_json["created_at"], json!(FIXED_NOW_ISO));
     assert_eq!(session_json["expires_at"], json!("2027-01-06T12:00:00Z"));
-    assert_eq!(session_json["platform_version"], json!("0.1.0"));
+    assert_eq!(
+        session_json["platform_version"],
+        json!(env!("CARGO_PKG_VERSION"))
+    );
     assert_eq!(session_json["ferrousdb_version"], json!("0.1.0"));
     assert_eq!(
         session_json["schema_version"],
@@ -642,7 +645,10 @@ async fn healthz_is_unauthenticated_and_free_of_financial_data() {
 
     assert_eq!(resp.status(), StatusCode::OK);
     let body = read_json_body(resp).await;
-    assert_eq!(body, json!({ "status": "ok", "version": "0.1.0" }));
+    assert_eq!(
+        body,
+        json!({ "status": "ok", "version": env!("CARGO_PKG_VERSION") })
+    );
 }
 
 #[tokio::test]
@@ -1302,7 +1308,10 @@ async fn openapi_spec_snapshot() {
         .await
         .unwrap();
     assert_eq!(resp.status(), StatusCode::OK);
-    let spec = read_json_body(resp).await;
+    let mut spec = read_json_body(resp).await;
+    assert_eq!(spec["info"]["version"], json!(env!("CARGO_PKG_VERSION")));
+    // A release number changes independently of the HTTP contract.
+    spec["info"]["version"] = json!("<CARGO_PKG_VERSION>");
 
     assert_eq!(spec["openapi"], json!("3.1.0"));
     let paths = spec["paths"].as_object().expect("paths object");
@@ -2243,7 +2252,13 @@ async fn contract_fixtures_match_live_http_api() {
         .await
         .unwrap();
     assert_eq!(session_resp.status(), StatusCode::OK);
-    let session_body = read_json_body(session_resp).await;
+    let mut session_body = read_json_body(session_resp).await;
+    assert_eq!(
+        session_body["platform_version"],
+        json!(env!("CARGO_PKG_VERSION"))
+    );
+    // Keep the shared decoder example at its original version, including on fixture regeneration.
+    session_body["platform_version"] = json!("0.1.0");
     fixtures.push(("session.json", session_body));
 
     // Seed synthetic Phase 2 documents & import batches AFTER capturing Phase 1 fixtures

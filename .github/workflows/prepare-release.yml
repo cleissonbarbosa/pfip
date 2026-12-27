@@ -1,0 +1,84 @@
+# Prepare the release commit on main. A preview never pushes or dispatches a workflow.
+name: Preparar versão
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Incremento da versão
+        type: choice
+        options: [auto, patch, minor, major]
+        default: auto
+        required: true
+      publish:
+        description: Publicar (desmarque para ver apenas a prévia)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prepare-release
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Preparar versão na main
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Identificar a última versão publicada
+        id: base
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh api 'repos/{owner}/{repo}/releases/latest' --jq .tag_name)
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - name: Atualizar a cópia temporária e gerar a prévia
+        id: prepare
+        env:
+          BASE: ${{ steps.base.outputs.tag }}
+          BUMP: ${{ inputs.bump }}
+        run: |
+          tag=$(python3 -B scripts/prepare_release.py --base-tag "$BASE" --bump "$BUMP" \
+            --write --summary "$GITHUB_STEP_SUMMARY")
+          python3 scripts/release.py check --tag "$tag"
+          git diff --check
+          git diff --stat
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - name: Enviar o commit e a tag juntos
+        if: inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.prepare.outputs.tag }}
+        run: |
+          remote=$(git -c credential.helper='!gh auth git-credential' ls-remote --refs origin refs/heads/main "refs/tags/$TAG")
+          if [[ "$remote" != "$(git rev-parse HEAD)"$'\trefs/heads/main' ]]; then
+            echo "A main mudou ou a tag $TAG já existe. Confira o histórico antes de continuar."
+            exit 1
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- Cargo.toml Cargo.lock web/gleam.toml CHANGELOG.md \
+            plugins/pfip/.claude-plugin/plugin.json plugins/pfip-codex/pfip/.codex-plugin/plugin.json
+          git commit -m "chore(release): prepare $TAG"
+          git tag -a "$TAG" -m "PFIP ${TAG#v}"
+          git -c credential.helper='!gh auth git-credential' push --atomic origin \
+            HEAD:refs/heads/main "refs/tags/$TAG:refs/tags/$TAG"
+      # A tag pushed with GITHUB_TOKEN does not trigger a push workflow. Dispatch
+      # on the new tag so CI, builds and attestations use the versioned commit.
+      - name: Iniciar os testes e a publicação da tag
+        if: inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.prepare.outputs.tag }}
+        run: gh workflow run release.yml --ref "$TAG" -f publish=true

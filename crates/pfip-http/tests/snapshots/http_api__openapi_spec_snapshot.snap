@@ -13225,7 +13225,7 @@ expression: spec
   "info": {
     "description": "API HTTP local do dashboard PFIP. Cada capacidade exposta responde em `POST /api/v1/call/{capacidade}` com os mesmos esquemas das ferramentas MCP.",
     "title": "PFIP HTTP API",
-    "version": "0.1.0"
+    "version": "<CARGO_PKG_VERSION>"
   },
   "openapi": "3.1.0",
   "paths": {

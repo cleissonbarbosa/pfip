@@ -1,5 +1,5 @@
 # Pushing a version tag publishes the release after CI and asset validation.
-# Manual runs and pull requests only build and test the packages.
+# A dispatch from prepare-release.yml must explicitly request publication on the new tag.
 # docs/arquitetura/distribuicao.md says how to publish a version.
 name: Versão
 
@@ -7,11 +7,20 @@ on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publicar uma tag já preparada (somente quando executado na tag)
+        type: boolean
+        default: false
   pull_request:
     paths:
       - .github/workflows/release.yml
       - packaging/**
+      - .github/workflows/prepare-release.yml
       - scripts/release.py
+      - scripts/prepare_release.py
+      - scripts/test_release_prepare.py
+      - scripts/test_release_manifests.py
       - scripts/release_upload.py
       - scripts/test_release_upload.py
       - scripts/smoke-test.py
@@ -36,6 +45,8 @@ defaults:
 jobs:
   version:
     name: Número e notas
+    outputs:
+      tag: ${{ steps.notes.outputs.tag }}
     if: github.event_name != 'push' || !github.event.deleted
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -43,13 +54,22 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Testar envio e publicação sem acessar o GitHub
-        run: python3 -B scripts/test_release_upload.py
-      - if: github.event_name != 'push'
+      - name: Testar preparação, envio e publicação sem acessar o GitHub
+        run: python3 -B -m unittest discover -s scripts -p 'test_release_*.py'
+      - name: Exigir uma tag para publicar
+        if: inputs.publish && github.ref_type != 'tag'
+        run: |
+          echo "Para lançar pela main, use o workflow Preparar versão."
+          exit 1
+      - name: Conferir a tag e extrair as notas
+        id: notes
+        if: github.ref_type == 'tag' && (github.event_name == 'push' || inputs.publish)
+        run: |
+          python3 scripts/release.py check --tag "$GITHUB_REF_NAME" --notes notes.md
+          echo "tag=$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
+      - if: steps.notes.outputs.tag == ''
         run: python3 scripts/release.py check
-      - if: github.event_name == 'push'
-        run: python3 scripts/release.py check --tag "$GITHUB_REF_NAME" --notes notes.md
-      - if: github.event_name == 'push'
+      - if: steps.notes.outputs.tag != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: notes
@@ -59,7 +79,8 @@ jobs:
 
   ci:
     name: CI
-    if: github.event_name == 'push' && !github.event.deleted
+    needs: version
+    if: needs.version.outputs.tag != ''
     uses: ./.github/workflows/ci.yml
 
   build:
@@ -113,7 +134,7 @@ jobs:
 
   publish:
     name: Publicação da versão
-    if: github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted
+    if: github.ref_type == 'tag' && needs.version.outputs.tag == github.ref_name
     needs: [version, ci, build]
     runs-on: ubuntu-24.04
     timeout-minutes: 60

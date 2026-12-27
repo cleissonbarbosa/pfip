@@ -6,7 +6,7 @@ use reqwest::header::{HeaderMap, HeaderValue, RETRY_AFTER, USER_AGENT};
 use reqwest::{Client, Response};
 
 /// User-Agent sent on every connection request. It carries no user data.
-pub const CONNECT_USER_AGENT: &str = "pfip/0.1.0";
+pub const CONNECT_USER_AGENT: &str = concat!("pfip/", env!("CARGO_PKG_VERSION"));
 
 /// Per-request HTTP timeout (15 seconds), as in `pfip-market`.
 pub const DEFAULT_HTTP_TIMEOUT: Duration = Duration::from_secs(15);
