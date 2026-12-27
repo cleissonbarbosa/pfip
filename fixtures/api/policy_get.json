@@ -1,0 +1,76 @@
+{
+  "history": [
+    {
+      "created_at": "2026-12-07T12:00:00Z",
+      "created_by": "claude-code",
+      "effective_from": "2026-06-01",
+      "id": 2,
+      "reason": "Revisao semestral sintetica",
+      "status": "active",
+      "version": 2
+    },
+    {
+      "created_at": "2026-12-07T12:00:00Z",
+      "created_by": "claude-code",
+      "effective_from": "2026-01-01",
+      "id": 1,
+      "reason": "Cadastro inicial da politica sintetica",
+      "status": "archived",
+      "version": 1
+    }
+  ],
+  "policy": {
+    "created_at": "2026-12-07T12:00:00Z",
+    "created_by": "claude-code",
+    "effective_from": "2026-06-01",
+    "id": 2,
+    "reason": "Revisao semestral sintetica",
+    "rules": {
+      "assumptions": {},
+      "band_type": "absolute",
+      "contribution_rule": {
+        "excluded_class_codes": []
+      },
+      "investable_overrides": {
+        "exclude_asset_ids": [],
+        "exclude_kinds": [],
+        "include_asset_ids": [],
+        "include_kinds": []
+      },
+      "rebalance_rule": "band_breach"
+    },
+    "status": "active",
+    "targets": [
+      {
+        "allocation_class_id": 2,
+        "band_pct": "5",
+        "class_code": "renda_fixa",
+        "class_name": "Renda fixa",
+        "target_pct": "45"
+      },
+      {
+        "allocation_class_id": 3,
+        "band_pct": "5",
+        "class_code": "acoes_br",
+        "class_name": "Ações Brasil",
+        "target_pct": "25"
+      },
+      {
+        "allocation_class_id": 4,
+        "band_pct": "5",
+        "class_code": "fiis",
+        "class_name": "FIIs e Fiagros",
+        "target_pct": "15"
+      },
+      {
+        "allocation_class_id": 5,
+        "band_pct": "5",
+        "class_code": "exterior",
+        "class_name": "Exterior",
+        "target_pct": "15"
+      }
+    ],
+    "text": "Politica sintetica de longo prazo para testes.",
+    "version": 2
+  }
+}

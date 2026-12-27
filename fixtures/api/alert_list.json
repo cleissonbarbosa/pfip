@@ -1,0 +1,306 @@
+{
+  "counts": {
+    "attention": 9,
+    "info": 2,
+    "total": 12,
+    "urgent": 1
+  },
+  "items": [
+    {
+      "body": "Falhou nas últimas 2 execuções seguidas. Veja o erro em Sistema.",
+      "created_at": "2026-12-07T12:00:00Z",
+      "data": {
+        "consecutive_failures": 2,
+        "routine": "backup"
+      },
+      "id": 7,
+      "kind": "routine_failed",
+      "seen_at": "2026-12-07T12:00:00Z",
+      "severity": "urgent",
+      "status": "seen",
+      "subject": {
+        "kind": "routine",
+        "label": "backup",
+        "ref": "backup"
+      },
+      "title": "A rotina backup falhou",
+      "updated_at": "2026-12-07T12:00:00Z"
+    },
+    {
+      "body": "A autorização da Corretora Exemplo (Open Finance) no Meu Pluggy vence em 20 dias, em 2026-12-27. Renove-a no Meu Pluggy; se o identificador do item mudar, atualize external_refs.pluggy.item_id na conta.",
+      "created_at": "2026-12-07T12:00:00Z",
+      "data": {
+        "consent_expires_at": "2026-12-27",
+        "days": 20,
+        "error_code": null,
+        "item_status": "UPDATED",
+        "last_updated_at": "2026-12-07",
+        "reason": "consent_expiring"
+      },
+      "id": 12,
+      "kind": "connection_attention",
+      "severity": "attention",
+      "status": "open",
+      "subject": {
+        "kind": "account",
+        "label": "Corretora Exemplo (Open Finance)",
+        "ref": "6"
+      },
+      "title": "Autorização da Corretora Exemplo (Open Finance) no Open Finance perto de vencer",
+      "updated_at": "2026-12-07T12:00:00Z"
+    },
+    {
+      "body": "A quantidade lida na rede é diferente da posição calculada pelos lançamentos.",
+      "created_at": "2026-12-07T12:00:00Z",
+      "data": {
+        "chain_quantity": "1.25",
+        "difference": "0.0009",
+        "ledger_quantity": "1.2491",
+        "read_at": "2026-12-07T12:00:00Z",
+        "source": "wallet_sync",
+        "status": "mismatch"
+      },
+      "id": 9,
+      "kind": "wallet_mismatch",
+      "severity": "attention",
+      "status": "open",
+      "subject": {
+        "kind": "account",
+        "label": "Carteira propria Exemplo",
+        "ref": "4"
+      },
+      "title": "Saldo de ETH na Carteira propria Exemplo diferente do registro",
+      "updated_at": "2026-12-07T12:00:00Z"
+    },
+    {
+      "body": "Renda variável na bolsa, código 6015. Vence em 30/12/2026.",
+      "created_at": "2026-12-07T12:00:00Z",
+      "data": {
+        "balance_brl": "16.00",
+        "days_left": 23,
+        "due_date": "2026-12-30",
+        "overdue": false,
+        "period": "2026-11",
+        "revenue_code": "6015",
+        "tax": "exchange",
+        "total_brl": "16.00"
+      },
+      "id": 8,
+      "kind": "darf_due",
+      "severity": "attention",
+      "status": "open",
+      "subject": {
+        "kind": "month",
+        "label": "novembro de 2026",
+        "ref": "2026-11"
+      },
+      "title": "DARF de novembro de 2026 a pagar",
+      "updated_at": "2026-12-07T12:00:00Z"
+    },
+    {
+      "body": "Atual 57,49%, alvo 15%, banda de 10% a 20%.",
+      "created_at": "2026-12-07T12:00:00Z",
+      "data": {
+        "actual_pct": "57.49",
+        "allocation_class_id": 5,
+        "class_name": "Exterior",
+        "deviation_amount_brl": "9216.58",
+        "deviation_pct": "42.49",
+        "lower_bound_pct": "10.00",
+        "magnitude": "42.49",
+        "status": "overweight",
+        "target_pct": "15.00",
+        "upper_bound_pct": "20.00",
+        "value_brl": "12470.00"
+      },
+      "id": 6,
+      "kind": "allocation_drift",
+      "severity": "attention",
+      "status": "open",
+      "subject": {
+        "kind": "class",
+        "label": "Exterior",
+        "ref": "5"
+      },
+      "title": "A classe Exterior está acima da banda",
+      "updated_at": "2026-12-07T12:00:00Z"
+    },
+    {
+      "body": "Atual 24,99%, alvo 15%, banda de 10% a 20%.",
+      "created_at": "2026-12-07T12:00:00Z",
+      "data": {
+        "actual_pct": "24.99",
+        "allocation_class_id": 4,
+        "class_name": "FIIs e Fiagros",
+        "deviation_amount_brl": "2166.58",
+        "deviation_pct": "9.99",
+        "lower_bound_pct": "10.00",
+        "magnitude": "9.99",
+        "status": "overweight",
+        "target_pct": "15.00",
+        "upper_bound_pct": "20.00",
+        "value_brl": "5420.00"
+      },
+      "id": 5,
+      "kind": "allocation_drift",
+      "severity": "attention",
+      "status": "open",
+      "subject": {
+        "kind": "class",
+        "label": "FIIs e Fiagros",
+        "ref": "4"
+      },
+      "title": "A classe FIIs e Fiagros está acima da banda",
+      "updated_at": "2026-12-07T12:00:00Z"
+    },
+    {
+      "body": "Atual 17,52%, alvo 25%, banda de 20% a 30%.",
+      "created_at": "2026-12-07T12:00:00Z",
+      "data": {
+        "actual_pct": "17.52",
+        "allocation_class_id": 3,
+        "class_name": "Ações Brasil",
+        "deviation_amount_brl": "-1622.88",
+        "deviation_pct": "-7.48",
+        "lower_bound_pct": "20.00",
+        "magnitude": "7.48",
+        "status": "underweight",
+        "target_pct": "25.00",
+        "upper_bound_pct": "30.00",
+        "value_brl": "3799.50"
+      },
+      "id": 4,
+      "kind": "allocation_drift",
+      "severity": "attention",
+      "status": "open",
+      "subject": {
+        "kind": "class",
+        "label": "Ações Brasil",
+        "ref": "3"
+      },
+      "title": "A classe Ações Brasil está abaixo da banda",
+      "updated_at": "2026-12-07T12:00:00Z"
+    },
+    {
+      "body": "Atual 0%, alvo 45%, banda de 40% a 50%.",
+      "created_at": "2026-12-07T12:00:00Z",
+      "data": {
+        "actual_pct": "0.00",
+        "allocation_class_id": 2,
+        "class_name": "Renda fixa",
+        "deviation_amount_brl": "-9760.28",
+        "deviation_pct": "-45.00",
+        "lower_bound_pct": "40.00",
+        "magnitude": "45.00",
+        "status": "underweight",
+        "target_pct": "45.00",
+        "upper_bound_pct": "50.00",
+        "value_brl": "0.00"
+      },
+      "id": 3,
+      "kind": "allocation_drift",
+      "severity": "attention",
+      "status": "open",
+      "subject": {
+        "kind": "class",
+        "label": "Renda fixa",
+        "ref": "2"
+      },
+      "title": "A classe Renda fixa está abaixo da banda",
+      "updated_at": "2026-12-07T12:00:00Z"
+    },
+    {
+      "body": "Posição de renda fixa sem dados de curva (termos ou índices) nem valor declarado. Conta: Carteira B3 Exemplo.",
+      "created_at": "2026-12-07T12:00:00Z",
+      "data": {
+        "account_id": 1,
+        "account_name": "Carteira B3 Exemplo",
+        "asset_id": 5,
+        "asset_name": "CDB Banco Horizonte 110% CDI",
+        "reason": "Posição de renda fixa sem dados de curva (termos ou índices) nem valor declarado.",
+        "threshold_days": 35
+      },
+      "id": 2,
+      "kind": "missing_price",
+      "severity": "attention",
+      "status": "open",
+      "subject": {
+        "kind": "position",
+        "label": "CDB Banco Horizonte 110% CDI",
+        "ref": "1:5"
+      },
+      "title": "Sem valor: CDB Banco Horizonte 110% CDI",
+      "updated_at": "2026-12-07T12:00:00Z"
+    },
+    {
+      "body": "Último valor em 15/08/2026, há 114 dias; o prazo é de 100 dias. Conta: Reserva FGTS Exemplo.",
+      "created_at": "2026-12-07T12:00:00Z",
+      "data": {
+        "account_id": 3,
+        "account_name": "Reserva FGTS Exemplo",
+        "age_days": 114,
+        "asset_id": 1,
+        "asset_name": "Saldo — Reserva FGTS Exemplo",
+        "last_date": "2026-08-15",
+        "reason": "Dado de avaliação ultrapassou o prazo de atualização do tipo de ativo.",
+        "threshold_days": 100
+      },
+      "id": 1,
+      "kind": "stale_valuation",
+      "severity": "attention",
+      "status": "open",
+      "subject": {
+        "kind": "position",
+        "label": "Saldo — Reserva FGTS Exemplo",
+        "ref": "3:1"
+      },
+      "title": "Valor vencido: Saldo — Reserva FGTS Exemplo",
+      "updated_at": "2026-12-07T12:00:00Z"
+    },
+    {
+      "body": "A rotina pluggy_sync criou o lote 4 na Corretora Exemplo (Open Finance), com 1 lançamento. A validação tem 0 bloqueios e 0 avisos. Confira o lote e confirme ou descarte.",
+      "created_at": "2026-12-07T12:00:00Z",
+      "data": {
+        "batch_id": 4,
+        "blocks": 0,
+        "entries": 1,
+        "warnings": 0
+      },
+      "id": 11,
+      "kind": "batch_review",
+      "severity": "info",
+      "status": "open",
+      "subject": {
+        "kind": "import_batch",
+        "label": "Lote 4",
+        "ref": "4"
+      },
+      "title": "Lote do Open Finance aguardando conferência",
+      "updated_at": "2026-12-07T12:00:00Z"
+    },
+    {
+      "body": "A rotina coinbase_sync criou o lote 3 na Coinbase Exemplo, com 1 lançamento. A validação tem 0 bloqueios e 1 aviso. Confira o lote e confirme ou descarte.",
+      "created_at": "2026-12-07T12:00:00Z",
+      "data": {
+        "batch_id": 3,
+        "blocks": 0,
+        "entries": 1,
+        "warnings": 1
+      },
+      "id": 10,
+      "kind": "batch_review",
+      "severity": "info",
+      "status": "open",
+      "subject": {
+        "kind": "import_batch",
+        "label": "Lote 3",
+        "ref": "3"
+      },
+      "title": "Lote da Coinbase aguardando conferência",
+      "updated_at": "2026-12-07T12:00:00Z"
+    }
+  ],
+  "page": {
+    "next_cursor": null
+  }
+}

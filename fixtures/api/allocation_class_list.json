@@ -1,0 +1,104 @@
+{
+  "items": [
+    {
+      "archived": false,
+      "code": "caixa",
+      "default_asset_kinds": [
+        "cash"
+      ],
+      "id": 1,
+      "name": "Caixa",
+      "sort_order": 1
+    },
+    {
+      "archived": false,
+      "code": "renda_fixa",
+      "default_asset_kinds": [
+        "treasury",
+        "bank_bond",
+        "exempt_bond",
+        "corporate_bond",
+        "etf_fixed_income_br"
+      ],
+      "id": 2,
+      "name": "Renda fixa",
+      "sort_order": 2
+    },
+    {
+      "archived": false,
+      "code": "acoes_br",
+      "default_asset_kinds": [
+        "stock_br",
+        "etf_br"
+      ],
+      "id": 3,
+      "name": "Ações Brasil",
+      "sort_order": 3
+    },
+    {
+      "archived": false,
+      "code": "fiis",
+      "default_asset_kinds": [
+        "fii",
+        "fiagro"
+      ],
+      "id": 4,
+      "name": "FIIs e Fiagros",
+      "sort_order": 4
+    },
+    {
+      "archived": false,
+      "code": "exterior",
+      "default_asset_kinds": [
+        "bdr",
+        "stock_foreign",
+        "etf_foreign",
+        "reit"
+      ],
+      "id": 5,
+      "name": "Exterior",
+      "sort_order": 5
+    },
+    {
+      "archived": false,
+      "code": "cripto",
+      "default_asset_kinds": [
+        "crypto"
+      ],
+      "id": 6,
+      "name": "Criptoativos",
+      "sort_order": 6
+    },
+    {
+      "archived": false,
+      "code": "caixa_dolar",
+      "default_asset_kinds": [
+        "stablecoin"
+      ],
+      "id": 7,
+      "name": "Caixa em dólar",
+      "sort_order": 7
+    },
+    {
+      "archived": false,
+      "code": "previdencia",
+      "default_asset_kinds": [
+        "pension"
+      ],
+      "id": 8,
+      "name": "Previdência",
+      "sort_order": 8
+    },
+    {
+      "archived": false,
+      "code": "outros",
+      "default_asset_kinds": [
+        "fund",
+        "trading_balance"
+      ],
+      "id": 9,
+      "name": "Outros",
+      "sort_order": 9
+    }
+  ]
+}

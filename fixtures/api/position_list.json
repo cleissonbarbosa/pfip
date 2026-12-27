@@ -1,0 +1,127 @@
+{
+  "items": [
+    {
+      "account_id": 1,
+      "account_name": "Carteira B3 Exemplo",
+      "age_days": 0,
+      "asset_id": 2,
+      "asset_kind": "stock_br",
+      "asset_name": "Companhia Exemplo ON",
+      "asset_symbol": "ABCD3",
+      "avg_price_brl": "32.60",
+      "currency": "BRL",
+      "data_date": "2026-12-07",
+      "freshness": "fresh",
+      "quantity": "102",
+      "total_cost_brl": "3325.00",
+      "unrealized_gain_brl": "474.50",
+      "value": {
+        "amount": "3799.50",
+        "currency": "BRL"
+      },
+      "value_brl": "3799.50"
+    },
+    {
+      "account_id": 1,
+      "account_name": "Carteira B3 Exemplo",
+      "age_days": 0,
+      "asset_id": 3,
+      "asset_kind": "fii",
+      "asset_name": "Fundo Imobiliario Exemplo FII",
+      "asset_symbol": "XPTO11",
+      "avg_price_brl": "102.00",
+      "currency": "BRL",
+      "data_date": "2026-12-07",
+      "freshness": "fresh",
+      "quantity": "50",
+      "total_cost_brl": "5100.00",
+      "unrealized_gain_brl": "320.00",
+      "value": {
+        "amount": "5420.00",
+        "currency": "BRL"
+      },
+      "value_brl": "5420.00"
+    },
+    {
+      "account_id": 1,
+      "account_name": "Carteira B3 Exemplo",
+      "asset_id": 5,
+      "asset_kind": "bank_bond",
+      "asset_name": "CDB Banco Horizonte 110% CDI",
+      "asset_symbol": "CDB-HORIZ-110",
+      "avg_price_brl": "1.00",
+      "currency": "BRL",
+      "freshness": "missing",
+      "quantity": "10000",
+      "total_cost_brl": "10000.00"
+    },
+    {
+      "account_id": 2,
+      "account_name": "Conta Internacional Exemplo",
+      "age_days": 3,
+      "asset_id": 4,
+      "asset_kind": "etf_foreign",
+      "asset_name": "Global Index ETF Exemplo",
+      "asset_symbol": "VOOX",
+      "avg_price_brl": "1100.00",
+      "currency": "USD",
+      "data_date": "2026-12-04",
+      "freshness": "fresh",
+      "quantity": "10",
+      "total_cost_brl": "11000.00",
+      "unrealized_gain_brl": "1470.00",
+      "value": {
+        "amount": "2150.00",
+        "currency": "USD"
+      },
+      "value_brl": "12470.00"
+    },
+    {
+      "account_id": 3,
+      "account_name": "Reserva FGTS Exemplo",
+      "age_days": 114,
+      "asset_id": 1,
+      "asset_kind": "fgts",
+      "asset_name": "Saldo — Reserva FGTS Exemplo",
+      "currency": "BRL",
+      "data_date": "2026-08-15",
+      "freshness": "stale",
+      "quantity": "1",
+      "value": {
+        "amount": "15000.00",
+        "currency": "BRL"
+      },
+      "value_brl": "15000.00"
+    }
+  ],
+  "page": {
+    "next_cursor": null
+  },
+  "quality": {
+    "as_of": "2026-12-07",
+    "incomplete_history": [],
+    "missing": [
+      {
+        "account_id": 1,
+        "account_name": "Carteira B3 Exemplo",
+        "asset_id": 5,
+        "asset_name": "CDB Banco Horizonte 110% CDI",
+        "reason": "Posição de renda fixa sem dados de curva (termos ou índices) nem valor declarado.",
+        "threshold_days": 35
+      }
+    ],
+    "oldest_data": "2026-08-15",
+    "stale": [
+      {
+        "account_id": 3,
+        "account_name": "Reserva FGTS Exemplo",
+        "age_days": 114,
+        "asset_id": 1,
+        "asset_name": "Saldo — Reserva FGTS Exemplo",
+        "last_date": "2026-08-15",
+        "reason": "Valor declarado ultrapassou o prazo de atualização do tipo de ativo.",
+        "threshold_days": 100
+      }
+    ]
+  }
+}

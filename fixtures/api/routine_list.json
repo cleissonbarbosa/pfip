@@ -1,0 +1,232 @@
+{
+  "items": [
+    {
+      "attempts": 4,
+      "depends_on": [],
+      "enabled": true,
+      "failing_since": "2026-12-05T23:30:00Z",
+      "last_error": "Falha ao gravar o backup.",
+      "last_status": "error",
+      "last_summary": {
+        "attempts": 4
+      },
+      "name": "backup",
+      "schedule": "0 2 * * *"
+    },
+    {
+      "depends_on": [],
+      "enabled": true,
+      "last_status": "ok",
+      "last_summary": {
+        "alerts": {
+          "created": 1,
+          "escalated": 0,
+          "notifications_queued": 1,
+          "refreshed": 0,
+          "reopened": 0,
+          "resolved": 0
+        },
+        "auto_commit": false,
+        "auto_committed": false,
+        "batch_entries": 1,
+        "batch_id": 3,
+        "batch_status": "validated",
+        "currencies": 1,
+        "currencies_without_asset": 0,
+        "document_id": 3,
+        "in_review": 3,
+        "new_transactions": 1,
+        "readings": 1,
+        "since": null,
+        "skipped_only": false,
+        "statuses": {
+          "match": 1
+        },
+        "transactions_read": 1,
+        "unreadable_accounts": 0
+      },
+      "name": "coinbase_sync",
+      "schedule": "daily 20:05"
+    },
+    {
+      "depends_on": [],
+      "enabled": true,
+      "last_summary": {},
+      "name": "crypto_price_refresh",
+      "schedule": "0 21 * * *"
+    },
+    {
+      "depends_on": [
+        "price_refresh",
+        "crypto_price_refresh"
+      ],
+      "enabled": true,
+      "last_summary": {},
+      "name": "daily_snapshot",
+      "schedule": "30 21 * * *"
+    },
+    {
+      "depends_on": [],
+      "enabled": true,
+      "last_summary": {},
+      "name": "darf_due_reminder",
+      "schedule": "daily 09:00"
+    },
+    {
+      "depends_on": [
+        "daily_snapshot"
+      ],
+      "enabled": true,
+      "last_summary": {},
+      "name": "drift_check",
+      "schedule": "daily 20:20"
+    },
+    {
+      "depends_on": [],
+      "enabled": true,
+      "last_summary": {},
+      "name": "integrity_check",
+      "schedule": "0 3 * * 0"
+    },
+    {
+      "depends_on": [],
+      "enabled": true,
+      "last_summary": {},
+      "name": "maturity_check",
+      "schedule": "weekly sun 21:30"
+    },
+    {
+      "depends_on": [],
+      "enabled": true,
+      "last_summary": {},
+      "name": "month_close_ready",
+      "schedule": "monthly 1 08:00"
+    },
+    {
+      "depends_on": [],
+      "enabled": true,
+      "last_status": "ok",
+      "last_summary": {
+        "attention_alerts": {
+          "created": 1,
+          "escalated": 0,
+          "notifications_queued": 1,
+          "refreshed": 0,
+          "reopened": 0,
+          "resolved": 0
+        },
+        "item_runs": [
+          {
+            "adjustment_batch_id": null,
+            "alerts": {
+              "created": 1,
+              "escalated": 0,
+              "notifications_queued": 1,
+              "refreshed": 0,
+              "reopened": 0,
+              "resolved": 0
+            },
+            "assets_updated": 0,
+            "auto_commit": false,
+            "auto_committed": false,
+            "bank_accounts": 1,
+            "bank_accounts_unreadable": 0,
+            "batch_entries": 1,
+            "batch_id": 4,
+            "batch_status": "validated",
+            "document_id": 4,
+            "in_review": 4,
+            "investments": 1,
+            "investments_uninterpretable": 0,
+            "investments_without_asset": 0,
+            "new_transactions": 1,
+            "outcome": "read",
+            "position": 1,
+            "precision_adjustments": 0,
+            "products": {
+              "accounts": true,
+              "investments": true,
+              "transactions": true
+            },
+            "reading_date": "2026-12-07",
+            "readings": 1,
+            "since": "2026-12-01",
+            "skipped_only": false,
+            "statuses": {
+              "match": 1
+            },
+            "transactions_read": 1,
+            "valuations": 1
+          }
+        ],
+        "items": 1,
+        "outcomes": {
+          "read": 1
+        },
+        "partial": false,
+        "payment_check": "no_check",
+        "result": "ok"
+      },
+      "name": "pluggy_sync",
+      "schedule": "daily 20:12"
+    },
+    {
+      "depends_on": [],
+      "enabled": true,
+      "last_summary": {},
+      "name": "price_refresh",
+      "schedule": "0 19 * * 1-5"
+    },
+    {
+      "depends_on": [
+        "daily_snapshot"
+      ],
+      "enabled": true,
+      "last_summary": {},
+      "name": "risk_check",
+      "schedule": "daily 20:25"
+    },
+    {
+      "depends_on": [],
+      "enabled": true,
+      "last_summary": {},
+      "name": "stale_data_check",
+      "schedule": "weekly sun 21:15"
+    },
+    {
+      "depends_on": [],
+      "enabled": true,
+      "last_summary": {},
+      "name": "tax_month_assess",
+      "schedule": "monthly 5 08:00"
+    },
+    {
+      "depends_on": [],
+      "enabled": true,
+      "last_status": "ok",
+      "last_summary": {
+        "accounts": 1,
+        "alerts": {
+          "created": 1,
+          "escalated": 0,
+          "notifications_queued": 1,
+          "refreshed": 0,
+          "reopened": 0,
+          "resolved": 0
+        },
+        "assets_read": 2,
+        "failures": [],
+        "networks_read": 2,
+        "partial": false,
+        "readings": 3,
+        "statuses": {
+          "match": 1,
+          "mismatch": 1
+        },
+        "unreadable": 0
+      },
+      "name": "wallet_sync",
+      "schedule": "daily 20:10"
+    }
+  ]
+}

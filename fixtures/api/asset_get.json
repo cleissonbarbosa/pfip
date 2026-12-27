@@ -1,0 +1,16 @@
+{
+  "asset": {
+    "created_at": "2026-12-07T12:00:00Z",
+    "currency": "BRL",
+    "id": 2,
+    "identifiers": {},
+    "kind": "stock_br",
+    "name": "Companhia Exemplo ON",
+    "price_source": "brapi",
+    "reserved": false,
+    "status": "active",
+    "symbol": "ABCD3",
+    "terms": {},
+    "updated_at": "2026-12-07T12:00:00Z"
+  }
+}

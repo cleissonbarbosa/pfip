@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "account_id": 3,
+      "filename": "informe-horizonte-2026.pdf",
+      "id": 2,
+      "kind": "income_report",
+      "mime": "application/pdf",
+      "period_end": "2026-12-07",
+      "period_start": "2026-01-01",
+      "registered_at": "2026-12-07T12:00:00Z",
+      "registered_by": "dashboard",
+      "sha256": "3400c6e87d023990b39f19536a06d2e3511378a09f877bffadf937bca7abae5d",
+      "size_bytes": 66
+    },
+    {
+      "account_id": 1,
+      "filename": "extrato-b3-exemplo-2026.csv",
+      "id": 1,
+      "kind": "trade_statement",
+      "mime": "text/csv",
+      "period_end": "2026-12-07",
+      "period_start": "2026-12-01",
+      "registered_at": "2026-12-07T12:00:00Z",
+      "registered_by": "dashboard",
+      "sha256": "af123d89034d4ceb34c15abde49d5ab9dc250e6cda5e6908a75bcbbafc18e20b",
+      "size_bytes": 170,
+      "text": "Data,Tipo,Ativo,Quantidade,Preco,Notas\n2026-12-05,Compra,ABCD3,10,37.00,Aporte mensal Companhia Exemplo ON\n2026-12-06,Compra,NOVO3,20,15.50,Entrada inicial e bonificacao"
+    }
+  ],
+  "page": {
+    "next_cursor": null
+  }
+}

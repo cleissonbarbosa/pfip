@@ -1,0 +1,12 @@
+{
+  "name": "pfip-local",
+  "interface": { "displayName": "PFIP" },
+  "plugins": [
+    {
+      "name": "pfip",
+      "source": { "source": "local", "path": "./pfip" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

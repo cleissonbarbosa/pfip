@@ -1,0 +1,142 @@
+# Builds the ready programs. A tag such as `v1.2.3` makes a draft of the release, which a person
+# reads and publishes; a manual run or a pull request only builds and tests the files.
+# docs/arquitetura/distribuicao.md says how to publish a version.
+name: Versão
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/release.yml
+      - packaging/**
+      - scripts/release.py
+      - scripts/smoke-test.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+defaults:
+  run:
+    # Windows runners default to PowerShell; every step below is written for bash.
+    shell: bash
+
+# None of the jobs uses a cache, which another run could have filled.
+jobs:
+  version:
+    name: Número e notas
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: github.event_name != 'push'
+        run: python3 scripts/release.py check
+      - if: github.event_name == 'push'
+        run: python3 scripts/release.py check --tag "$GITHUB_REF_NAME" --notes notes.md
+      - if: github.event_name == 'push'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: notes
+          path: notes.md
+          if-no-files-found: error
+          retention-days: 7
+
+  ci:
+    name: CI
+    if: github.event_name == 'push'
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    name: ${{ matrix.name }}
+    needs: version
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The oldest Ubuntu there is: a program runs with its glibc or a newer one.
+          - { name: pfip-linux-x86_64, os: ubuntu-22.04 }
+          - { name: pfip-linux-arm64, os: ubuntu-22.04-arm }
+          - { name: pfip-macos-arm64, os: macos-15, keyring: --system-keyring }
+          - { name: pfip-macos-x86_64, os: macos-15-intel, keyring: --system-keyring }
+          # With the C runtime inside, so nothing has to be installed first.
+          - { name: pfip-windows-x86_64, os: windows-2025, keyring: --system-keyring, exe: .exe, rustflags: -C target-feature=+crt-static }
+    env:
+      NAME: ${{ matrix.name }}
+      RUSTFLAGS: ${{ matrix.rustflags }}
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install --yes libdbus-1-dev
+      - name: Install Rust, at the version of rust-toolchain.toml
+        run: rustup toolchain install --no-self-update
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: cargo build --release --locked -p pfip-cli
+      - run: python scripts/release.py archive "$NAME" target/release/pfip${{ matrix.exe }}
+      - name: Unpack the file and use the program in it
+        run: |
+          mkdir unpacked
+          case "$NAME" in
+            *windows*) python -m zipfile -e "dist/$NAME.zip" unpacked ;;
+            *) tar -xzf "dist/$NAME.tar.gz" -C unpacked ;;
+          esac
+          python scripts/smoke-test.py ${{ matrix.keyring }} "unpacked/$NAME/pfip${{ matrix.exe }}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist-${{ matrix.name }}
+          path: dist/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  draft:
+    name: Rascunho da versão
+    if: github.event_name == 'push'
+    needs: [ci, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: dist-*
+          path: dist
+          merge-multiple: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: notes
+      - working-directory: dist
+        run: |
+          sha256sum -- pfip-* > SHA256SUMS
+          cat SHA256SUMS
+      # GitHub attests the files of public repositories only.
+      - if: ${{ !github.event.repository.private }}
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: dist/*
+      - run: |
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag \
+            --title "PFIP ${GITHUB_REF_NAME#v}" --notes-file notes.md dist/*

@@ -1,0 +1,55 @@
+{
+  "as_of": "2026-12-07",
+  "dimension": "issuer",
+  "incomplete": [],
+  "items": [
+    {
+      "adjusted": true,
+      "key": "banco horizonte",
+      "label": "Banco Horizonte",
+      "share_pct": "53.56",
+      "value_brl": "25012.40"
+    },
+    {
+      "adjusted": false,
+      "key": "global index etf exemplo",
+      "label": "Global Index ETF Exemplo",
+      "share_pct": "26.70",
+      "value_brl": "12470.00"
+    },
+    {
+      "adjusted": false,
+      "key": "fundo imobiliario exemplo fii",
+      "label": "Fundo Imobiliario Exemplo FII",
+      "share_pct": "11.61",
+      "value_brl": "5420.00"
+    },
+    {
+      "adjusted": false,
+      "key": "abcd",
+      "label": "ABCD",
+      "share_pct": "8.14",
+      "value_brl": "3799.50"
+    }
+  ],
+  "quality": {
+    "as_of": "2026-12-07",
+    "incomplete_history": [],
+    "missing": [],
+    "oldest_data": "2026-08-15",
+    "stale": [
+      {
+        "account_id": 3,
+        "account_name": "Reserva FGTS Exemplo",
+        "age_days": 114,
+        "asset_id": 1,
+        "asset_name": "Saldo — Reserva FGTS Exemplo",
+        "last_date": "2026-08-15",
+        "reason": "Valor declarado ultrapassou o prazo de atualização do tipo de ativo.",
+        "threshold_days": 100
+      }
+    ]
+  },
+  "scope": "total",
+  "total_brl": "46701.90"
+}

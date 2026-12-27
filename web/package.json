@@ -1,0 +1,10 @@
+{
+  "name": "pfip-web",
+  "private": true,
+  "packageManager": "bun@1.2.21",
+  "license": "AGPL-3.0-or-later",
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.13",
+    "@ui-sdk/web": "0.1.0-beta.13"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "accounts": [
+    {
+      "account_id": 4,
+      "account_name": "Carteira propria Exemplo",
+      "assets": [
+        {
+          "asset_id": 7,
+          "chain_quantity": "1.250000000000000000",
+          "difference": "0.000900000000000000",
+          "ledger_quantity": "1.2491",
+          "name": "Ether",
+          "networks": [
+            {
+              "block_ref": "280000000",
+              "network": "arbitrum",
+              "quantity": "0.250000000000000000"
+            },
+            {
+              "block_ref": "21000000",
+              "network": "ethereum",
+              "quantity": "1.000000000000000000"
+            }
+          ],
+          "status": "mismatch",
+          "symbol": "ETH",
+          "unreadable_networks": []
+        },
+        {
+          "asset_id": 8,
+          "chain_quantity": "500.000000",
+          "difference": "0.000000",
+          "ledger_quantity": "500",
+          "name": "Dolar Digital Exemplo",
+          "networks": [
+            {
+              "block_ref": "21000000",
+              "network": "ethereum",
+              "quantity": "500.000000"
+            }
+          ],
+          "status": "match",
+          "symbol": "USDX",
+          "unreadable_networks": []
+        }
+      ],
+      "read_at": "2026-12-07T12:00:00Z",
+      "source": "wallet_sync",
+      "unreadable": []
+    },
+    {
+      "account_id": 5,
+      "account_name": "Coinbase Exemplo",
+      "assets": [
+        {
+          "asset_id": 7,
+          "chain_quantity": "0.50000000",
+          "difference": "0.00000000",
+          "ledger_quantity": "0.50000000",
+          "name": "Ether",
+          "networks": [
+            {
+              "block_ref": null,
+              "network": "coinbase",
+              "quantity": "0.50000000"
+            }
+          ],
+          "status": "match",
+          "symbol": "ETH",
+          "unreadable_networks": []
+        }
+      ],
+      "read_at": "2026-12-07T12:00:00Z",
+      "source": "coinbase_sync",
+      "unreadable": []
+    },
+    {
+      "account_id": 6,
+      "account_name": "Corretora Exemplo (Open Finance)",
+      "assets": [
+        {
+          "asset_id": 6,
+          "chain_quantity": "10",
+          "difference": "0",
+          "ledger_quantity": "10",
+          "name": "Exemplo ON",
+          "networks": [
+            {
+              "block_ref": null,
+              "network": "pluggy",
+              "quantity": "10"
+            }
+          ],
+          "status": "match",
+          "symbol": "EXPL3",
+          "unreadable_networks": []
+        }
+      ],
+      "read_at": "2026-12-07T09:00:00Z",
+      "source": "pluggy_sync",
+      "unreadable": []
+    }
+  ],
+  "refreshed": false
+}

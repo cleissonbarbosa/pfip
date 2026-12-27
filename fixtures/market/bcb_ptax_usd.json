@@ -1,0 +1,15 @@
+{
+  "@odata.context": "https://was-p.bcnet.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata$metadata#_CotacaoDolarPeriodo",
+  "value": [
+    {
+      "cotacaoCompra": 5.3980,
+      "cotacaoVenda": 5.3986,
+      "dataHoraCotacao": "2026-12-03 13:04:10.123"
+    },
+    {
+      "cotacaoCompra": 5.4120,
+      "cotacaoVenda": 5.4126,
+      "dataHoraCotacao": "2026-12-04 13:05:12.345"
+    }
+  ]
+}

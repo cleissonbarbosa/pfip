@@ -1,0 +1,797 @@
+{
+  "assets": [
+    {
+      "account": "Carteira B3 Exemplo",
+      "account_id": 1,
+      "asset": "ABCD3",
+      "asset_id": 2,
+      "asset_kind": "stock_br",
+      "asset_name": "Companhia Exemplo ON",
+      "code": "01",
+      "code_status": "secondary_source",
+      "cost_end_brl": "3325.00",
+      "cost_start_brl": "0",
+      "group": "03",
+      "institution": "Corretora Exemplo",
+      "jurisdiction": "br",
+      "needs_review": true,
+      "quantity_end": "102",
+      "quantity_start": "0",
+      "review_reasons": [
+        {
+          "code": "code_unverified",
+          "message": "O nome do código foi conferido na Receita, e o número vem só de fonte secundária. Confira no programa da declaração."
+        },
+        {
+          "code": "rules_not_reverified",
+          "message": "Os códigos são os do programa de 2026. Os do programa de 2027 ainda não foram conferidos."
+        }
+      ]
+    },
+    {
+      "account": "Carteira B3 Exemplo",
+      "account_id": 1,
+      "asset": "CDB-HORIZ-110",
+      "asset_id": 5,
+      "asset_kind": "bank_bond",
+      "asset_name": "CDB Banco Horizonte 110% CDI",
+      "code": "02",
+      "code_status": "secondary_source",
+      "cost_end_brl": "10000.00",
+      "cost_start_brl": "0",
+      "group": "04",
+      "institution": "Corretora Exemplo",
+      "jurisdiction": "br",
+      "needs_review": true,
+      "quantity_end": "10000",
+      "quantity_start": "0",
+      "review_reasons": [
+        {
+          "code": "code_unverified",
+          "message": "O nome do código foi conferido na Receita, e o número vem só de fonte secundária. Confira no programa da declaração."
+        },
+        {
+          "code": "rules_not_reverified",
+          "message": "Os códigos são os do programa de 2026. Os do programa de 2027 ainda não foram conferidos."
+        }
+      ]
+    },
+    {
+      "account": "Carteira B3 Exemplo",
+      "account_id": 1,
+      "asset": "XPTO11",
+      "asset_id": 3,
+      "asset_kind": "fii",
+      "asset_name": "Fundo Imobiliario Exemplo FII",
+      "code": "03",
+      "code_status": "secondary_source",
+      "cost_end_brl": "2040.00",
+      "cost_start_brl": "0",
+      "group": "07",
+      "institution": "Corretora Exemplo",
+      "jurisdiction": "br",
+      "needs_review": true,
+      "quantity_end": "20",
+      "quantity_start": "0",
+      "review_reasons": [
+        {
+          "code": "code_unverified",
+          "message": "O nome do código foi conferido na Receita, e o número vem só de fonte secundária. Confira no programa da declaração."
+        },
+        {
+          "code": "rules_not_reverified",
+          "message": "Os códigos são os do programa de 2026. Os do programa de 2027 ainda não foram conferidos."
+        }
+      ]
+    },
+    {
+      "account": "Conta Internacional Exemplo",
+      "account_id": 2,
+      "asset": "VOOX",
+      "asset_id": 4,
+      "asset_kind": "etf_foreign",
+      "asset_name": "Global Index ETF Exemplo",
+      "code": "99",
+      "code_status": "secondary_source",
+      "cost_end_brl": "11000.00",
+      "cost_start_brl": "0",
+      "group": "07",
+      "institution": "Corretora Exemplo",
+      "jurisdiction": "foreign",
+      "needs_review": true,
+      "quantity_end": "10",
+      "quantity_start": "0",
+      "review_reasons": [
+        {
+          "code": "code_unverified",
+          "message": "O nome do código foi conferido na Receita, e o número vem só de fonte secundária. Confira no programa da declaração."
+        },
+        {
+          "code": "rules_not_reverified",
+          "message": "Os códigos são os do programa de 2026. Os do programa de 2027 ainda não foram conferidos."
+        }
+      ]
+    }
+  ],
+  "balance_accounts": [],
+  "closed": false,
+  "come_cotas": [],
+  "crypto": [
+    {
+      "exempt_gain_brl": "0",
+      "month": "2026-01",
+      "needs_review": false,
+      "paid_brl": "0",
+      "result_brl": "0",
+      "sales_total_brl": "0",
+      "tax_base_brl": "0",
+      "tax_brl": "0"
+    },
+    {
+      "exempt_gain_brl": "0",
+      "month": "2026-02",
+      "needs_review": false,
+      "paid_brl": "0",
+      "result_brl": "0",
+      "sales_total_brl": "0",
+      "tax_base_brl": "0",
+      "tax_brl": "0"
+    },
+    {
+      "exempt_gain_brl": "0",
+      "month": "2026-03",
+      "needs_review": false,
+      "paid_brl": "0",
+      "result_brl": "0",
+      "sales_total_brl": "0",
+      "tax_base_brl": "0",
+      "tax_brl": "0"
+    },
+    {
+      "exempt_gain_brl": "0",
+      "month": "2026-04",
+      "needs_review": false,
+      "paid_brl": "0",
+      "result_brl": "0",
+      "sales_total_brl": "0",
+      "tax_base_brl": "0",
+      "tax_brl": "0"
+    },
+    {
+      "exempt_gain_brl": "0",
+      "month": "2026-05",
+      "needs_review": false,
+      "paid_brl": "0",
+      "result_brl": "0",
+      "sales_total_brl": "0",
+      "tax_base_brl": "0",
+      "tax_brl": "0"
+    },
+    {
+      "exempt_gain_brl": "0",
+      "month": "2026-06",
+      "needs_review": false,
+      "paid_brl": "0",
+      "result_brl": "0",
+      "sales_total_brl": "0",
+      "tax_base_brl": "0",
+      "tax_brl": "0"
+    },
+    {
+      "exempt_gain_brl": "0",
+      "month": "2026-07",
+      "needs_review": false,
+      "paid_brl": "0",
+      "result_brl": "0",
+      "sales_total_brl": "0",
+      "tax_base_brl": "0",
+      "tax_brl": "0"
+    },
+    {
+      "exempt_gain_brl": "0",
+      "month": "2026-08",
+      "needs_review": false,
+      "paid_brl": "0",
+      "result_brl": "0",
+      "sales_total_brl": "0",
+      "tax_base_brl": "0",
+      "tax_brl": "0"
+    },
+    {
+      "exempt_gain_brl": "0",
+      "month": "2026-09",
+      "needs_review": false,
+      "paid_brl": "0",
+      "result_brl": "0",
+      "sales_total_brl": "0",
+      "tax_base_brl": "0",
+      "tax_brl": "0"
+    },
+    {
+      "exempt_gain_brl": "0",
+      "month": "2026-10",
+      "needs_review": false,
+      "paid_brl": "0",
+      "result_brl": "0",
+      "sales_total_brl": "0",
+      "tax_base_brl": "0",
+      "tax_brl": "0"
+    },
+    {
+      "exempt_gain_brl": "0",
+      "month": "2026-11",
+      "needs_review": false,
+      "paid_brl": "0",
+      "result_brl": "0",
+      "sales_total_brl": "0",
+      "tax_base_brl": "0",
+      "tax_brl": "0"
+    },
+    {
+      "exempt_gain_brl": "0",
+      "month": "2026-12",
+      "needs_review": false,
+      "paid_brl": "0",
+      "result_brl": "0",
+      "sales_total_brl": "0",
+      "tax_base_brl": "0",
+      "tax_brl": "0"
+    }
+  ],
+  "disclaimer": "Apuração de apoio, calculada a partir dos lançamentos registrados. Confira com os informes de rendimentos, as notas de corretagem e o seu contador antes de pagar ou declarar. A plataforma não entrega declaração nem emite DARF.",
+  "exclusive_income": {
+    "items": [
+      {
+        "amount_brl": "25.50",
+        "asset": "ABCD3",
+        "asset_id": 2,
+        "gross_brl": "30.00",
+        "label": "Juros sobre capital próprio",
+        "line": "jcp",
+        "needs_review": false,
+        "withheld_brl": "4.50"
+      }
+    ],
+    "total_brl": "25.50"
+  },
+  "exempt_income": {
+    "items": [
+      {
+        "amount_brl": "40.00",
+        "asset": "XPTO11",
+        "asset_id": 3,
+        "gross_brl": "40.00",
+        "label": "Rendimentos de FIIs e Fiagros",
+        "line": "fii_distributions",
+        "needs_review": false,
+        "note": "A isenção depende de condições do fundo e do cotista, que a plataforma não verifica.",
+        "withheld_brl": "0"
+      },
+      {
+        "amount_brl": "15.00",
+        "asset": "ABCD3",
+        "asset_id": 2,
+        "gross_brl": "15.00",
+        "label": "Dividendos de ações",
+        "line": "stock_dividends",
+        "needs_review": false,
+        "withheld_brl": "0"
+      }
+    ],
+    "total_brl": "55.00"
+  },
+  "foreign": {
+    "credits": [],
+    "foreign_tax_credit_brl": "0",
+    "foreign_tax_paid_brl": "0",
+    "gains_brl": "0",
+    "income_brl": "0",
+    "loss_after_brl": "0",
+    "loss_before_brl": "0",
+    "loss_used_brl": "0",
+    "losses_brl": "0",
+    "needs_review": true,
+    "rate_pct": "15",
+    "result_brl": "0",
+    "review_reasons": [
+      {
+        "code": "incomplete_history",
+        "message": "O histórico de lançamentos destas contas não está completo desde antes do período. O custo dos ativos e o prejuízo acumulado podem estar errados.",
+        "refers_to": [
+          "Conta Internacional Exemplo"
+        ]
+      }
+    ],
+    "rule_set_id": "br-2026-07",
+    "sales_total_brl": "0",
+    "tax_base_brl": "0",
+    "tax_before_credit_brl": "0",
+    "tax_brl": "0",
+    "year": 2026
+  },
+  "irrf_unused_brl": "0",
+  "loss_balances": [
+    {
+      "category": "exchange_common",
+      "loss_brl": "0"
+    },
+    {
+      "category": "day_trade",
+      "loss_brl": "0"
+    },
+    {
+      "category": "fii_fiagro",
+      "loss_brl": "0"
+    },
+    {
+      "category": "foreign",
+      "loss_brl": "0"
+    }
+  ],
+  "minimum_tax_components": {
+    "dividend_tax_withheld_brl": "0",
+    "dividends_brl": "15.00",
+    "exchange_net_result_brl": "140.00",
+    "foreign_result_brl": "0",
+    "jcp_brl": "30.00",
+    "note": "A plataforma lista os componentes e não calcula o imposto mínimo. A base legal tem outras parcelas e deduções, que dependem de toda a renda da pessoa."
+  },
+  "needs_review": true,
+  "review_income": {
+    "items": [],
+    "total_brl": "0"
+  },
+  "review_reasons": [
+    {
+      "code": "incomplete_history",
+      "message": "O histórico de lançamentos destas contas não está completo desde antes do período. O custo dos ativos e o prejuízo acumulado podem estar errados.",
+      "refers_to": [
+        "Conta Internacional Exemplo"
+      ]
+    },
+    {
+      "code": "code_unverified",
+      "message": "Há códigos de Bens e Direitos que não foram confirmados em fonte da Receita. Confira no programa da declaração.",
+      "refers_to": [
+        "03/01",
+        "04/02",
+        "07/03",
+        "07/99"
+      ]
+    },
+    {
+      "code": "rules_not_reverified",
+      "message": "Os códigos de Bens e Direitos são os do programa de 2026. Os do programa de 2027 ainda não foram conferidos."
+    },
+    {
+      "code": "withholding_mismatch",
+      "message": "Há imposto retido registrado nos lançamentos diferente do que a regra prevê. Veja a conferência das retenções."
+    }
+  ],
+  "rule_set_id": "br-2026-07",
+  "variable_income": [
+    {
+      "categories": [
+        {
+          "category": "exchange_common",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        },
+        {
+          "category": "day_trade",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        },
+        {
+          "category": "fii_fiagro",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        }
+      ],
+      "irrf_recorded_brl": "0",
+      "irrf_used_brl": "0",
+      "month": "2026-01",
+      "needs_review": false,
+      "paid_brl": "0",
+      "tax_due_brl": "0"
+    },
+    {
+      "categories": [
+        {
+          "category": "exchange_common",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        },
+        {
+          "category": "day_trade",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        },
+        {
+          "category": "fii_fiagro",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        }
+      ],
+      "irrf_recorded_brl": "0",
+      "irrf_used_brl": "0",
+      "month": "2026-02",
+      "needs_review": false,
+      "paid_brl": "0",
+      "tax_due_brl": "0"
+    },
+    {
+      "categories": [
+        {
+          "category": "exchange_common",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        },
+        {
+          "category": "day_trade",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        },
+        {
+          "category": "fii_fiagro",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        }
+      ],
+      "irrf_recorded_brl": "0",
+      "irrf_used_brl": "0",
+      "month": "2026-03",
+      "needs_review": false,
+      "paid_brl": "0",
+      "tax_due_brl": "0"
+    },
+    {
+      "categories": [
+        {
+          "category": "exchange_common",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        },
+        {
+          "category": "day_trade",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        },
+        {
+          "category": "fii_fiagro",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        }
+      ],
+      "irrf_recorded_brl": "0",
+      "irrf_used_brl": "0",
+      "month": "2026-04",
+      "needs_review": false,
+      "paid_brl": "0",
+      "tax_due_brl": "0"
+    },
+    {
+      "categories": [
+        {
+          "category": "exchange_common",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        },
+        {
+          "category": "day_trade",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        },
+        {
+          "category": "fii_fiagro",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        }
+      ],
+      "irrf_recorded_brl": "0",
+      "irrf_used_brl": "0",
+      "month": "2026-05",
+      "needs_review": false,
+      "paid_brl": "0",
+      "tax_due_brl": "0"
+    },
+    {
+      "categories": [
+        {
+          "category": "exchange_common",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        },
+        {
+          "category": "day_trade",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        },
+        {
+          "category": "fii_fiagro",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        }
+      ],
+      "irrf_recorded_brl": "0",
+      "irrf_used_brl": "0",
+      "month": "2026-06",
+      "needs_review": false,
+      "paid_brl": "0",
+      "tax_due_brl": "0"
+    },
+    {
+      "categories": [
+        {
+          "category": "exchange_common",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        },
+        {
+          "category": "day_trade",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        },
+        {
+          "category": "fii_fiagro",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        }
+      ],
+      "irrf_recorded_brl": "0",
+      "irrf_used_brl": "0",
+      "month": "2026-07",
+      "needs_review": false,
+      "paid_brl": "0",
+      "tax_due_brl": "0"
+    },
+    {
+      "categories": [
+        {
+          "category": "exchange_common",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        },
+        {
+          "category": "day_trade",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        },
+        {
+          "category": "fii_fiagro",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        }
+      ],
+      "irrf_recorded_brl": "0",
+      "irrf_used_brl": "0",
+      "month": "2026-08",
+      "needs_review": false,
+      "paid_brl": "0",
+      "tax_due_brl": "0"
+    },
+    {
+      "categories": [
+        {
+          "category": "exchange_common",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        },
+        {
+          "category": "day_trade",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        },
+        {
+          "category": "fii_fiagro",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "60.00",
+          "tax_base_brl": "60.00",
+          "tax_brl": "12.00"
+        }
+      ],
+      "irrf_recorded_brl": "0.11",
+      "irrf_used_brl": "0.11",
+      "month": "2026-09",
+      "needs_review": false,
+      "paid_brl": "11.89",
+      "tax_due_brl": "11.89"
+    },
+    {
+      "categories": [
+        {
+          "category": "exchange_common",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        },
+        {
+          "category": "day_trade",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        },
+        {
+          "category": "fii_fiagro",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        }
+      ],
+      "irrf_recorded_brl": "0",
+      "irrf_used_brl": "0",
+      "month": "2026-10",
+      "needs_review": false,
+      "paid_brl": "0",
+      "tax_due_brl": "0"
+    },
+    {
+      "categories": [
+        {
+          "category": "exchange_common",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        },
+        {
+          "category": "day_trade",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        },
+        {
+          "category": "fii_fiagro",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "80.00",
+          "tax_base_brl": "80.00",
+          "tax_brl": "16.00"
+        }
+      ],
+      "irrf_recorded_brl": "0",
+      "irrf_used_brl": "0",
+      "month": "2026-11",
+      "needs_review": false,
+      "paid_brl": "0",
+      "tax_due_brl": "16.00"
+    },
+    {
+      "categories": [
+        {
+          "category": "exchange_common",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        },
+        {
+          "category": "day_trade",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        },
+        {
+          "category": "fii_fiagro",
+          "exempt_gain_brl": "0",
+          "loss_used_brl": "0",
+          "result_brl": "0",
+          "tax_base_brl": "0",
+          "tax_brl": "0"
+        }
+      ],
+      "irrf_recorded_brl": "0",
+      "irrf_used_brl": "0",
+      "month": "2026-12",
+      "needs_review": false,
+      "paid_brl": "0",
+      "tax_due_brl": "0"
+    }
+  ],
+  "withholding_checks": [
+    {
+      "asset": "ABCD3",
+      "difference_brl": "0.75",
+      "entry_ids": [
+        7
+      ],
+      "expected_brl": "5.25",
+      "kind": "jcp",
+      "message": "A regra prevê 17.5% retidos na fonte sobre o valor bruto. O lançamento registra outro valor.",
+      "period": "2026-11-25",
+      "recorded_brl": "4.50"
+    }
+  ],
+  "year": 2026
+}

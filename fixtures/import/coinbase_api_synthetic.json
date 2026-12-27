@@ -1,0 +1,338 @@
+{
+  "format": "pfip.coinbase_api.v1",
+  "read_at": "2026-12-10T23:05:00Z",
+  "accounts": [
+    {
+      "id": "00000000-0000-4000-8000-0000000000a1",
+      "name": "BTCD Wallet",
+      "primary": true,
+      "type": "wallet",
+      "currency": { "code": "BTCD", "name": "Bitcoin Demo", "exponent": 8, "type": "crypto" },
+      "balance": { "amount": "0.02000000", "currency": "BTCD" },
+      "resource": "account",
+      "resource_path": "/v2/accounts/00000000-0000-4000-8000-0000000000a1"
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000000000a2",
+      "name": "ETHD Wallet",
+      "primary": false,
+      "type": "wallet",
+      "currency": { "code": "ETHD", "name": "Ether Demo", "exponent": 8, "type": "crypto" },
+      "balance": { "amount": "1.26500000", "currency": "ETHD" },
+      "resource": "account",
+      "resource_path": "/v2/accounts/00000000-0000-4000-8000-0000000000a2"
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000000000a3",
+      "name": "ETHD Vault",
+      "primary": false,
+      "type": "vault",
+      "currency": { "code": "ETHD", "name": "Ether Demo", "exponent": 8, "type": "crypto" },
+      "balance": { "amount": "0.20000000", "currency": "ETHD" },
+      "resource": "account",
+      "resource_path": "/v2/accounts/00000000-0000-4000-8000-0000000000a3"
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000000000a4",
+      "name": "USDDEMO Wallet",
+      "primary": false,
+      "type": "wallet",
+      "currency": { "code": "USDDEMO", "name": "Dollar Demo Coin", "exponent": 6, "type": "crypto" },
+      "balance": { "amount": "300.000000", "currency": "USDDEMO" },
+      "resource": "account",
+      "resource_path": "/v2/accounts/00000000-0000-4000-8000-0000000000a4"
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000000000a5",
+      "name": "SOLD Wallet",
+      "primary": false,
+      "type": "wallet",
+      "currency": { "code": "SOLD", "name": "Solana Demo", "exponent": 9, "type": "crypto" },
+      "balance": { "amount": "3.000000000", "currency": "SOLD" },
+      "resource": "account",
+      "resource_path": "/v2/accounts/00000000-0000-4000-8000-0000000000a5"
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000000000a6",
+      "name": "ADAD Wallet",
+      "primary": false,
+      "type": "wallet",
+      "currency": { "code": "ADAD", "name": "Cardano Demo", "exponent": 6, "type": "crypto" },
+      "balance": { "amount": "0.000000", "currency": "ADAD" },
+      "resource": "account",
+      "resource_path": "/v2/accounts/00000000-0000-4000-8000-0000000000a6"
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000000000a7",
+      "name": "Carteira em reais",
+      "primary": false,
+      "type": "fiat",
+      "currency": { "code": "BRL", "name": "Real", "exponent": 2, "type": "fiat" },
+      "balance": { "amount": "1500.00", "currency": "BRL" },
+      "resource": "account",
+      "resource_path": "/v2/accounts/00000000-0000-4000-8000-0000000000a7"
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000000000a8",
+      "name": "Carteira de autocustódia",
+      "primary": false,
+      "type": "dex_wallet",
+      "currency": { "code": "ETHD", "name": "Ether Demo", "exponent": 8, "type": "crypto" },
+      "balance": { "amount": "9.00000000", "currency": "ETHD" },
+      "resource": "account",
+      "resource_path": "/v2/accounts/00000000-0000-4000-8000-0000000000a8"
+    }
+  ],
+  "transactions": [
+    {
+      "account_id": "00000000-0000-4000-8000-0000000000a1",
+      "transaction": {
+        "id": "00000000-0000-4000-9000-000000000001",
+        "type": "buy",
+        "status": "completed",
+        "amount": { "amount": "0.10000000", "currency": "BTCD" },
+        "native_amount": { "amount": "30000.00", "currency": "BRL" },
+        "created_at": "2026-11-02T10:15:00Z",
+        "resource": "transaction",
+        "resource_path": "/v2/accounts/00000000-0000-4000-8000-0000000000a1/transactions/00000000-0000-4000-9000-000000000001",
+        "buy": { "id": "00000000-0000-4000-a000-000000000001", "resource": "buy" }
+      }
+    },
+    {
+      "account_id": "00000000-0000-4000-8000-0000000000a1",
+      "transaction": {
+        "id": "00000000-0000-4000-9000-000000000002",
+        "type": "trade",
+        "status": "completed",
+        "amount": { "amount": "-0.05000000", "currency": "BTCD" },
+        "native_amount": { "amount": "-15500.00", "currency": "BRL" },
+        "created_at": "2026-11-05T14:20:00Z",
+        "resource": "transaction",
+        "trade": { "id": "00000000-0000-4000-b000-0000000000t1", "resource": "trade" }
+      }
+    },
+    {
+      "account_id": "00000000-0000-4000-8000-0000000000a2",
+      "transaction": {
+        "id": "00000000-0000-4000-9000-000000000003",
+        "type": "trade",
+        "status": "completed",
+        "amount": { "amount": "1.25000000", "currency": "ETHD" },
+        "native_amount": { "amount": "15400.00", "currency": "BRL" },
+        "created_at": "2026-11-05T14:20:00Z",
+        "resource": "transaction",
+        "trade": { "id": "00000000-0000-4000-b000-0000000000t1", "resource": "trade" }
+      }
+    },
+    {
+      "account_id": "00000000-0000-4000-8000-0000000000a2",
+      "transaction": {
+        "id": "00000000-0000-4000-9000-000000000004",
+        "type": "earn_payout",
+        "status": "completed",
+        "amount": { "amount": "0.01500000", "currency": "ETHD" },
+        "native_amount": { "amount": "187.50", "currency": "BRL" },
+        "created_at": "2026-11-10T09:00:00Z",
+        "resource": "transaction"
+      }
+    },
+    {
+      "account_id": "00000000-0000-4000-8000-0000000000a1",
+      "transaction": {
+        "id": "00000000-0000-4000-9000-000000000005",
+        "type": "sell",
+        "status": "completed",
+        "amount": { "amount": "-0.02000000", "currency": "BTCD" },
+        "native_amount": { "amount": "-6500.00", "currency": "BRL" },
+        "created_at": "2026-11-12T16:45:00Z",
+        "resource": "transaction",
+        "sell": { "id": "00000000-0000-4000-a000-000000000005", "resource": "sell" }
+      }
+    },
+    {
+      "account_id": "00000000-0000-4000-8000-0000000000a2",
+      "transaction": {
+        "id": "00000000-0000-4000-9000-000000000006",
+        "type": "advanced_trade_fill",
+        "status": "completed",
+        "amount": { "amount": "0.20000000", "currency": "ETHD" },
+        "native_amount": { "amount": "2600.00", "currency": "BRL" },
+        "created_at": "2026-11-13T12:00:00Z",
+        "resource": "transaction",
+        "advanced_trade_fill": {
+          "fill_price": "13000.00",
+          "product_id": "ETHD-BRL",
+          "order_id": "00000000-0000-4000-c000-000000000006",
+          "commission": "0",
+          "order_side": "BUY"
+        }
+      }
+    },
+    {
+      "account_id": "00000000-0000-4000-8000-0000000000a1",
+      "transaction": {
+        "id": "00000000-0000-4000-9000-000000000007",
+        "type": "advanced_trade_fill",
+        "status": "completed",
+        "amount": { "amount": "-0.01000000", "currency": "BTCD" },
+        "native_amount": { "amount": "-3300.00", "currency": "BRL" },
+        "created_at": "2026-11-14T12:00:00Z",
+        "resource": "transaction",
+        "advanced_trade_fill": {
+          "fill_price": "330000.00",
+          "product_id": "BTCD-BRL",
+          "order_id": "00000000-0000-4000-c000-000000000007",
+          "commission": "0",
+          "order_side": "SELL"
+        }
+      }
+    },
+    {
+      "account_id": "00000000-0000-4000-8000-0000000000a7",
+      "transaction": {
+        "id": "00000000-0000-4000-9000-000000000008",
+        "type": "advanced_trade_fill",
+        "status": "completed",
+        "amount": { "amount": "-2600.00", "currency": "BRL" },
+        "native_amount": { "amount": "-2600.00", "currency": "BRL" },
+        "created_at": "2026-11-13T12:00:00Z",
+        "resource": "transaction",
+        "advanced_trade_fill": {
+          "fill_price": "13000.00",
+          "product_id": "ETHD-BRL",
+          "order_id": "00000000-0000-4000-c000-000000000006",
+          "commission": "0",
+          "order_side": "BUY"
+        }
+      }
+    },
+    {
+      "account_id": "00000000-0000-4000-8000-0000000000a4",
+      "transaction": {
+        "id": "00000000-0000-4000-9000-000000000009",
+        "type": "send",
+        "status": "completed",
+        "amount": { "amount": "500.000000", "currency": "USDDEMO" },
+        "native_amount": { "amount": "2900.00", "currency": "BRL" },
+        "created_at": "2026-11-15T11:30:00Z",
+        "resource": "transaction",
+        "network": { "status": "confirmed" }
+      }
+    },
+    {
+      "account_id": "00000000-0000-4000-8000-0000000000a4",
+      "transaction": {
+        "id": "00000000-0000-4000-9000-000000000010",
+        "type": "send",
+        "status": "completed",
+        "amount": { "amount": "-200.000000", "currency": "USDDEMO" },
+        "native_amount": { "amount": "-1160.00", "currency": "BRL" },
+        "created_at": "2026-11-18T18:05:00Z",
+        "resource": "transaction",
+        "network": {
+          "status": "confirmed",
+          "hash": "0x0000000000000000000000000000000000000000000000000000000000000010",
+          "transaction_fee": { "amount": "0.500000", "currency": "USDDEMO" },
+          "network_name": "ethereum"
+        }
+      }
+    },
+    {
+      "account_id": "00000000-0000-4000-8000-0000000000a5",
+      "transaction": {
+        "id": "00000000-0000-4000-9000-000000000011",
+        "type": "receive",
+        "status": "completed",
+        "amount": { "amount": "3.000000000", "currency": "SOLD" },
+        "native_amount": { "amount": "1500.00", "currency": "BRL" },
+        "created_at": "2026-11-20T08:00:00Z",
+        "resource": "transaction"
+      }
+    },
+    {
+      "account_id": "00000000-0000-4000-8000-0000000000a7",
+      "transaction": {
+        "id": "00000000-0000-4000-9000-000000000012",
+        "type": "fiat_deposit",
+        "status": "completed",
+        "amount": { "amount": "2000.00", "currency": "BRL" },
+        "native_amount": { "amount": "2000.00", "currency": "BRL" },
+        "created_at": "2026-11-01T09:00:00Z",
+        "resource": "transaction"
+      }
+    },
+    {
+      "account_id": "00000000-0000-4000-8000-0000000000a7",
+      "transaction": {
+        "id": "00000000-0000-4000-9000-000000000013",
+        "type": "fiat_withdrawal",
+        "status": "completed",
+        "amount": { "amount": "-500.00", "currency": "BRL" },
+        "native_amount": { "amount": "-500.00", "currency": "BRL" },
+        "created_at": "2026-11-25T10:00:00Z",
+        "resource": "transaction"
+      }
+    },
+    {
+      "account_id": "00000000-0000-4000-8000-0000000000a2",
+      "transaction": {
+        "id": "00000000-0000-4000-9000-000000000014",
+        "type": "staking_transfer",
+        "status": "completed",
+        "amount": { "amount": "-0.50000000", "currency": "ETHD" },
+        "native_amount": { "amount": "-6500.00", "currency": "BRL" },
+        "created_at": "2026-11-26T10:00:00Z",
+        "resource": "transaction"
+      }
+    },
+    {
+      "account_id": "00000000-0000-4000-8000-0000000000a2",
+      "transaction": {
+        "id": "00000000-0000-4000-9000-000000000015",
+        "type": "unstaking_transfer",
+        "status": "completed",
+        "amount": { "amount": "0.50000000", "currency": "ETHD" },
+        "native_amount": { "amount": "6500.00", "currency": "BRL" },
+        "created_at": "2026-11-27T10:00:00Z",
+        "resource": "transaction"
+      }
+    },
+    {
+      "account_id": "00000000-0000-4000-8000-0000000000a1",
+      "transaction": {
+        "id": "00000000-0000-4000-9000-000000000016",
+        "type": "buy",
+        "status": "pending",
+        "amount": { "amount": "0.01000000", "currency": "BTCD" },
+        "native_amount": { "amount": "3300.00", "currency": "BRL" },
+        "created_at": "2026-12-10T22:00:00Z",
+        "resource": "transaction"
+      }
+    },
+    {
+      "account_id": "00000000-0000-4000-8000-0000000000a2",
+      "transaction": {
+        "id": "00000000-0000-4000-9000-000000000017",
+        "type": "tx",
+        "status": "completed",
+        "amount": { "amount": "-0.00100000", "currency": "ETHD" },
+        "native_amount": { "amount": "-13.00", "currency": "BRL" },
+        "created_at": "2026-11-28T10:00:00Z",
+        "resource": "transaction"
+      }
+    },
+    {
+      "account_id": "00000000-0000-4000-8000-0000000000a5",
+      "transaction": {
+        "id": "00000000-0000-4000-9000-000000000018",
+        "type": "trade",
+        "status": "completed",
+        "amount": { "amount": "-1.000000000", "currency": "SOLD" },
+        "native_amount": { "amount": "-500.00", "currency": "BRL" },
+        "created_at": "2026-11-29T10:00:00Z",
+        "resource": "transaction",
+        "trade": { "id": "00000000-0000-4000-b000-0000000000t2", "resource": "trade" }
+      }
+    }
+  ]
+}

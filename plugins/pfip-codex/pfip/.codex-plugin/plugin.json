@@ -1,0 +1,11 @@
+{
+  "name": "pfip",
+  "version": "0.1.0",
+  "description": "Conecta o Codex ao servidor MCP local do PFIP, a plataforma pessoal de inteligência financeira.",
+  "license": "AGPL-3.0-or-later",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "PFIP",
+    "shortDescription": "Inteligência financeira pessoal pelo servidor MCP local do PFIP."
+  }
+}

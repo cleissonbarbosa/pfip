@@ -1,0 +1,19 @@
+name: Sugestão
+description: Um recurso que falta, ou algo que poderia ser mais simples
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Esta página é pública.** Use só valores inventados.
+  - type: textarea
+    id: need
+    attributes:
+      label: O que você precisa fazer
+      description: A situação, e como você resolve hoje.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Como poderia ser

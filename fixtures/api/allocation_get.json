@@ -1,0 +1,128 @@
+{
+  "as_of": "2026-12-07",
+  "band_type": "absolute",
+  "by_currency": [
+    {
+      "id": "USD",
+      "name": "USD",
+      "pct": "57.49",
+      "value_brl": "12470.00"
+    },
+    {
+      "id": "BRL",
+      "name": "BRL",
+      "pct": "42.51",
+      "value_brl": "9219.50"
+    }
+  ],
+  "by_institution": [
+    {
+      "id": "1",
+      "name": "Corretora Exemplo",
+      "pct": "100",
+      "value_brl": "21689.50"
+    }
+  ],
+  "by_kind": [
+    {
+      "id": "etf_foreign",
+      "name": "etf_foreign",
+      "pct": "57.49",
+      "value_brl": "12470.00"
+    },
+    {
+      "id": "fii",
+      "name": "fii",
+      "pct": "24.99",
+      "value_brl": "5420.00"
+    },
+    {
+      "id": "stock_br",
+      "name": "stock_br",
+      "pct": "17.52",
+      "value_brl": "3799.50"
+    }
+  ],
+  "classes": [
+    {
+      "actual_pct": "0",
+      "allocation_class_id": 2,
+      "band_pct": "5",
+      "class_code": "renda_fixa",
+      "class_name": "Renda fixa",
+      "deviation_amount_brl": "-9760.28",
+      "deviation_pct": "-45",
+      "lower_bound_pct": "40",
+      "status": "underweight",
+      "target_pct": "45",
+      "upper_bound_pct": "50",
+      "value_brl": "0"
+    },
+    {
+      "actual_pct": "17.52",
+      "allocation_class_id": 3,
+      "band_pct": "5",
+      "class_code": "acoes_br",
+      "class_name": "Ações Brasil",
+      "deviation_amount_brl": "-1622.88",
+      "deviation_pct": "-7.48",
+      "lower_bound_pct": "20",
+      "status": "underweight",
+      "target_pct": "25",
+      "upper_bound_pct": "30",
+      "value_brl": "3799.50"
+    },
+    {
+      "actual_pct": "24.99",
+      "allocation_class_id": 4,
+      "band_pct": "5",
+      "class_code": "fiis",
+      "class_name": "FIIs e Fiagros",
+      "deviation_amount_brl": "2166.58",
+      "deviation_pct": "9.99",
+      "lower_bound_pct": "10",
+      "status": "overweight",
+      "target_pct": "15",
+      "upper_bound_pct": "20",
+      "value_brl": "5420.00"
+    },
+    {
+      "actual_pct": "57.49",
+      "allocation_class_id": 5,
+      "band_pct": "5",
+      "class_code": "exterior",
+      "class_name": "Exterior",
+      "deviation_amount_brl": "9216.58",
+      "deviation_pct": "42.49",
+      "lower_bound_pct": "10",
+      "status": "overweight",
+      "target_pct": "15",
+      "upper_bound_pct": "20",
+      "value_brl": "12470.00"
+    }
+  ],
+  "classes_out_of_band": 4,
+  "effective_from": "2026-06-01",
+  "investable_total": {
+    "amount": "21689.50",
+    "currency": "BRL"
+  },
+  "policy_version": 2,
+  "quality": {
+    "as_of": "2026-12-07",
+    "incomplete_history": [],
+    "missing": [
+      {
+        "account_id": 1,
+        "account_name": "Carteira B3 Exemplo",
+        "asset_id": 5,
+        "asset_name": "CDB Banco Horizonte 110% CDI",
+        "reason": "Posição de renda fixa sem dados de curva (termos ou índices) nem valor declarado.",
+        "threshold_days": 35
+      }
+    ],
+    "oldest_data": "2026-12-04",
+    "stale": []
+  },
+  "total_abs_deviation_pct": "104.96"
+}

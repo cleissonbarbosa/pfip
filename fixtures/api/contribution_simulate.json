@@ -1,0 +1,117 @@
+{
+  "amount": "2000.00",
+  "as_of": "2026-12-07",
+  "classes": [
+    {
+      "allocated_amount_brl": "1667.86",
+      "allocation_class_id": 2,
+      "class_code": "renda_fixa",
+      "class_name": "Renda fixa",
+      "current_value_brl": "0",
+      "deviation_after_pct": "-37.96",
+      "deviation_before_pct": "-45",
+      "excluded": false,
+      "locked": false,
+      "pct_after": "7.04",
+      "pct_before": "0",
+      "positions": [],
+      "target_pct": "45"
+    },
+    {
+      "allocated_amount_brl": "332.14",
+      "allocation_class_id": 3,
+      "class_code": "acoes_br",
+      "class_name": "Ações Brasil",
+      "current_value_brl": "3799.50",
+      "deviation_after_pct": "-7.56",
+      "deviation_before_pct": "-7.48",
+      "excluded": false,
+      "locked": false,
+      "pct_after": "17.44",
+      "pct_before": "17.52",
+      "positions": [
+        {
+          "account_id": 1,
+          "account_name": "Carteira B3 Exemplo",
+          "asset_id": 2,
+          "asset_name": "Companhia Exemplo ON",
+          "asset_symbol": "ABCD3",
+          "value_brl": "3799.50",
+          "weight_in_class_pct": "100"
+        }
+      ],
+      "target_pct": "25"
+    },
+    {
+      "allocated_amount_brl": "0",
+      "allocation_class_id": 4,
+      "class_code": "fiis",
+      "class_name": "FIIs e Fiagros",
+      "current_value_brl": "5420.00",
+      "deviation_after_pct": "7.88",
+      "deviation_before_pct": "9.99",
+      "excluded": false,
+      "locked": false,
+      "pct_after": "22.88",
+      "pct_before": "24.99",
+      "positions": [
+        {
+          "account_id": 1,
+          "account_name": "Carteira B3 Exemplo",
+          "asset_id": 3,
+          "asset_name": "Fundo Imobiliario Exemplo FII",
+          "asset_symbol": "XPTO11",
+          "value_brl": "5420.00",
+          "weight_in_class_pct": "100"
+        }
+      ],
+      "target_pct": "15"
+    },
+    {
+      "allocated_amount_brl": "0",
+      "allocation_class_id": 5,
+      "class_code": "exterior",
+      "class_name": "Exterior",
+      "current_value_brl": "12470.00",
+      "deviation_after_pct": "37.64",
+      "deviation_before_pct": "42.49",
+      "excluded": false,
+      "locked": false,
+      "pct_after": "52.64",
+      "pct_before": "57.49",
+      "positions": [
+        {
+          "account_id": 2,
+          "account_name": "Conta Internacional Exemplo",
+          "asset_id": 4,
+          "asset_name": "Global Index ETF Exemplo",
+          "asset_symbol": "VOOX",
+          "value_brl": "12470.00",
+          "weight_in_class_pct": "100"
+        }
+      ],
+      "target_pct": "15"
+    }
+  ],
+  "investable_after_brl": "23689.50",
+  "investable_before_brl": "21689.50",
+  "policy_version": 2,
+  "quality": {
+    "as_of": "2026-12-07",
+    "incomplete_history": [],
+    "missing": [
+      {
+        "account_id": 1,
+        "account_name": "Carteira B3 Exemplo",
+        "asset_id": 5,
+        "asset_name": "CDB Banco Horizonte 110% CDI",
+        "reason": "Posição de renda fixa sem dados de curva (termos ou índices) nem valor declarado.",
+        "threshold_days": 35
+      }
+    ],
+    "oldest_data": "2026-12-04",
+    "stale": []
+  },
+  "total_abs_deviation_after_pct": "91.04",
+  "total_abs_deviation_before_pct": "104.96"
+}

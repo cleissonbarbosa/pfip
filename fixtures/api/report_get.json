@@ -1,0 +1,31 @@
+{
+  "decisions": [
+    {
+      "body": "Seguir a simulacao: priorizar renda fixa, que esta abaixo da banda.",
+      "context": {
+        "amount": "2000.00",
+        "policy_version": 2
+      },
+      "created_at": "2026-12-07T12:00:00Z",
+      "created_by": "claude-code",
+      "date": "2026-12-07",
+      "id": 1,
+      "report_id": 1,
+      "review_on": "2027-01-05",
+      "title": "Aporte sintetico de dezembro"
+    }
+  ],
+  "report": {
+    "body": "# Fechamento de novembro\n\n- Carteira conferida com `allocation_get`.\n- Aporte simulado com `contribution_simulate`.",
+    "created_at": "2026-12-07T12:00:00Z",
+    "created_by": "claude-code",
+    "data": {
+      "investable_brl": "31698.30",
+      "policy_version": 2
+    },
+    "id": 1,
+    "kind": "monthly_close",
+    "period": "2026-11",
+    "title": "Fechamento sintetico de novembro"
+  }
+}

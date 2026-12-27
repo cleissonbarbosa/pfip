@@ -1,0 +1,47 @@
+{
+  "as_of": "2026-12-07",
+  "disclaimer": "Apuração de apoio, calculada a partir dos lançamentos registrados. Confira com os informes de rendimentos, as notas de corretagem e o seu contador antes de pagar ou declarar. A plataforma não entrega declaração nem emite DARF.",
+  "items": [
+    {
+      "amount_brl": "11.89",
+      "balance_brl": "0",
+      "carried_in_brl": "0",
+      "due_date": "2026-10-30",
+      "label": "Renda variável na bolsa",
+      "overdue": false,
+      "paid_brl": "11.89",
+      "payments": [
+        {
+          "amount_brl": "11.89",
+          "id": 1,
+          "paid_on": "2026-10-28",
+          "revenue_code": "6015"
+        }
+      ],
+      "period": "2026-09",
+      "revenue_code": "6015",
+      "status": "paid",
+      "tax": "exchange",
+      "total_brl": "11.89"
+    },
+    {
+      "amount_brl": "16.00",
+      "balance_brl": "16.00",
+      "carried_in_brl": "0",
+      "due_date": "2026-12-30",
+      "label": "Renda variável na bolsa",
+      "overdue": false,
+      "paid_brl": "0",
+      "payments": [],
+      "period": "2026-11",
+      "revenue_code": "6015",
+      "status": "due",
+      "tax": "exchange",
+      "total_brl": "16.00"
+    }
+  ],
+  "totals": {
+    "due_brl": "16.00",
+    "paid_brl": "11.89"
+  }
+}

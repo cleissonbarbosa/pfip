@@ -1,0 +1,58 @@
+{
+  "as_of": "2026-12-07",
+  "import_divergences": [],
+  "incomplete_history": [
+    {
+      "account_id": 2,
+      "account_name": "Conta Internacional Exemplo",
+      "reason": "Conta em modo ledger sem data confirmada de histórico completo."
+    }
+  ],
+  "missing_prices": [
+    {
+      "account_id": 1,
+      "account_name": "Carteira B3 Exemplo",
+      "asset_id": 5,
+      "asset_name": "CDB Banco Horizonte 110% CDI",
+      "reason": "Posição de renda fixa sem dados de curva (termos ou índices) nem valor declarado.",
+      "threshold_days": 35
+    }
+  ],
+  "oldest_data": "2026-08-15",
+  "stale_valuations": [
+    {
+      "account_id": 3,
+      "account_name": "Reserva FGTS Exemplo",
+      "age_days": 114,
+      "asset_id": 1,
+      "asset_name": "Saldo — Reserva FGTS Exemplo",
+      "last_date": "2026-08-15",
+      "reason": "Dado de avaliação ultrapassou o prazo de atualização do tipo de ativo.",
+      "threshold_days": 100
+    }
+  ],
+  "suspect_prices": [
+    {
+      "asset_id": 3,
+      "asset_name": "Fundo Imobiliario Exemplo FII",
+      "close": "108.40",
+      "currency": "BRL",
+      "date": "2026-12-07",
+      "reason": "Cotação marcada como suspeita por variação anormal; verifique desdobramento ou erro da fonte.",
+      "source": "brapi"
+    }
+  ],
+  "total_issues": 5,
+  "unexplained_adjustments": [
+    {
+      "account_id": 1,
+      "account_name": "Carteira B3 Exemplo",
+      "asset_id": 2,
+      "asset_name": "Companhia Exemplo ON",
+      "date": "2026-11-12",
+      "entry_id": 5,
+      "notes": "Ajuste de bonificacao ficticia",
+      "reason": "Lançamento de ajuste manual registrado; revise para garantir rastreabilidade."
+    }
+  ]
+}

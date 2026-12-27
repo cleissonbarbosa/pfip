@@ -1,0 +1,30 @@
+PFIP: plataforma pessoal de inteligência financeira
+===================================================
+
+Abra um terminal na pasta extraída. Se o programa ainda não está no PATH, use
+./pfip no Linux e no macOS ou .\pfip.exe no PowerShell em lugar de pfip.
+
+Para experimentar com dados fictícios, siga o passo a passo para o seu sistema
+em https://github.com/cleissonbarbosa/pfip#experimentar-com-dados-fictícios
+
+Para usar os seus dados, abra terminais novos fora do ambiente de demonstração.
+
+  pfip init     cria a configuração, a chave e o banco. Guarde a chave fora da
+                máquina. Sem ela, o banco e os backups não abrem.
+  pfip key export --confirm-saved
+                mostra a chave de novo para comparar e registra a confirmação.
+  pfip serve    inicia o serviço. Deixe este terminal aberto.
+  pfip open     em outro terminal, abre o dashboard no navegador.
+  pfip doctor   mostra o que falta configurar.
+
+Para cadastrar as contas, conecte um cliente de IA conforme o guia em
+https://github.com/cleissonbarbosa/pfip#conectar-um-cliente-de-ia
+
+No Linux, a janela opcional precisa de GTK 3 e PyGObject. Para instalá-la,
+execute na pasta extraída o comando abaixo.
+
+  /usr/bin/python3 desktop/install.py CAMINHO/DO/pfip
+
+Documentação e código: https://github.com/cleissonbarbosa/pfip
+O código do PFIP usa a AGPL-3.0-or-later (LICENSE). O conjunto distribuído
+segue a AGPLv3. Veja também THIRD-PARTY-NOTICES.md.

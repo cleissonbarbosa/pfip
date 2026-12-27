@@ -1,0 +1,16 @@
+{
+  "name": "pfip",
+  "owner": {
+    "name": "cleisson barbosa"
+  },
+  "metadata": {
+    "description": "Plugins do PFIP para o Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "pfip",
+      "source": "./plugins/pfip",
+      "description": "Conecta o Claude Code ao servidor MCP local do PFIP."
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "as_of": "2026-12-07",
+  "concentration_index": "0.2981",
+  "fgc": {
+    "above_global_cap_brl": "0.00",
+    "global_cap_brl": "1000000.00",
+    "groups": [
+      {
+        "above_limit_brl": "0.00",
+        "covered_brl": "10012.40",
+        "issuer_group": "Banco Horizonte",
+        "key": "banco horizonte",
+        "within_limit_brl": "10012.40"
+      }
+    ],
+    "rule_set": {
+      "global_cap": "1000000",
+      "global_cap_period_years": 4,
+      "id": "fgc-2017-12-22",
+      "per_institution_limit": "250000",
+      "sources": [
+        "https://www.fgc.org.br/en/sobre-garantia-fgc",
+        "https://www.fgc.org.br/en/faq"
+      ],
+      "valid_from": "2017-12-22",
+      "verified_on": "2026-12-08"
+    },
+    "within_limit_total_brl": "10012.40"
+  },
+  "incomplete": [],
+  "investable_total_brl": "31701.90",
+  "largest_institution": {
+    "key": "1",
+    "label": "Corretora Exemplo",
+    "share_pct": "100.00",
+    "value_brl": "31701.90"
+  },
+  "largest_issuer": {
+    "key": "global index etf exemplo",
+    "label": "Global Index ETF Exemplo",
+    "share_pct": "39.34",
+    "value_brl": "12470.00"
+  },
+  "limit_breaches": [
+    {
+      "excess_brl": "6129.62",
+      "key": "4",
+      "label": "Global Index ETF Exemplo",
+      "limit_pct": "20",
+      "scope": "asset",
+      "share_pct": "39.34",
+      "value_brl": "12470.00"
+    },
+    {
+      "excess_brl": "3672.02",
+      "key": "5",
+      "label": "CDB Banco Horizonte 110% CDI",
+      "limit_pct": "20",
+      "scope": "asset",
+      "share_pct": "31.58",
+      "value_brl": "10012.40"
+    },
+    {
+      "excess_brl": "4544.52",
+      "key": "global index etf exemplo",
+      "label": "Global Index ETF Exemplo",
+      "limit_pct": "25",
+      "scope": "issuer",
+      "share_pct": "39.34",
+      "value_brl": "12470.00"
+    },
+    {
+      "excess_brl": "2086.92",
+      "key": "banco horizonte",
+      "label": "Banco Horizonte",
+      "limit_pct": "25",
+      "scope": "issuer",
+      "share_pct": "31.58",
+      "value_brl": "10012.40"
+    }
+  ],
+  "limits": {
+    "max_asset_pct": "20",
+    "max_issuer_pct": "25",
+    "reserve": {
+      "months_of_expenses": "6"
+    },
+    "sharp_drop": {
+      "days": 30,
+      "pct": "10"
+    }
+  },
+  "quality": {
+    "as_of": "2026-12-07",
+    "incomplete_history": [],
+    "missing": [],
+    "oldest_data": "2026-08-15",
+    "stale": [
+      {
+        "account_id": 3,
+        "account_name": "Reserva FGTS Exemplo",
+        "age_days": 114,
+        "asset_id": 1,
+        "asset_name": "Saldo — Reserva FGTS Exemplo",
+        "last_date": "2026-08-15",
+        "reason": "Valor declarado ultrapassou o prazo de atualização do tipo de ativo.",
+        "threshold_days": 100
+      }
+    ]
+  },
+  "top5_share_pct": "100.00",
+  "top_positions": [
+    {
+      "asset_id": 4,
+      "asset_name": "Global Index ETF Exemplo",
+      "share_pct": "39.34",
+      "value_brl": "12470.00"
+    },
+    {
+      "asset_id": 5,
+      "asset_name": "CDB Banco Horizonte 110% CDI",
+      "share_pct": "31.58",
+      "value_brl": "10012.40"
+    },
+    {
+      "asset_id": 3,
+      "asset_name": "Fundo Imobiliario Exemplo FII",
+      "share_pct": "17.10",
+      "value_brl": "5420.00"
+    },
+    {
+      "asset_id": 2,
+      "asset_name": "Companhia Exemplo ON",
+      "share_pct": "11.99",
+      "value_brl": "3799.50"
+    }
+  ]
+}

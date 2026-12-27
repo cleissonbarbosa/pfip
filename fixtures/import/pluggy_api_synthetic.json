@@ -1,0 +1,62 @@
+{
+  "format": "pfip.pluggy_api.v1",
+  "read_at": "2026-12-10T23:15:00Z",
+  "item": {
+    "id": "7c4f0b6e-0000-4000-8000-000000000001",
+    "status": "UPDATED",
+    "executionStatus": "SUCCESS",
+    "lastUpdatedAt": "2026-12-10T09:12:00Z",
+    "consentExpiresAt": "2027-06-10T00:00:00Z"
+  },
+  "accounts": [
+    { "id": "7c4f0b6e-0000-4000-8000-000000000011", "type": "BANK", "subtype": "CHECKING_ACCOUNT", "name": "Conta Corrente Fictícia", "balance": 1520.35, "currencyCode": "BRL" }
+  ],
+  "investments": [
+    { "id": "7c4f0b6e-0000-4000-8000-0000000000a1", "name": "CDB Banco Fictício 110% CDI", "code": "CDB-FICT-0001", "isin": "BRFICTCDB001", "type": "FIXED_INCOME", "subtype": "CDB", "status": "ACTIVE", "currencyCode": "BRL", "quantity": 8, "value": 1021.75, "amount": 8174.00, "balance": 8150.10, "issuer": "Banco Fictício S.A.", "issuerCNPJ": "11.111.111/0001-11", "dueDate": "2028-01-15T00:00:00Z", "rateType": "CDI", "rate": 110, "fixedAnnualRate": null },
+    { "id": "7c4f0b6e-0000-4000-8000-0000000000a2", "name": "LCA Banco Fictício 95% CDI", "type": "FIXED_INCOME", "subtype": "LCA", "status": "ACTIVE", "currencyCode": "BRL", "quantity": 5, "amount": 5120.40, "issuer": "Banco Fictício S.A.", "issuerCNPJ": "11.111.111/0001-11", "dueDate": "2027-06-01T00:00:00Z", "rateType": "CDI", "rate": 95 },
+    { "id": "7c4f0b6e-0000-4000-8000-0000000000a3", "name": "Debênture Fictícia Energia IPCA+", "code": "FICT13", "type": "FIXED_INCOME", "subtype": "DEBENTURES", "status": "ACTIVE", "quantity": 3, "amount": 3150.00, "issuer": "Energia Fictícia S.A.", "issuerCNPJ": "33.333.333/0001-33", "dueDate": "2030-05-15T00:00:00Z", "rateType": "IPCA", "fixedAnnualRate": 6.5 },
+    { "id": "7c4f0b6e-0000-4000-8000-0000000000a4", "name": "Tesouro Selic 2029", "type": "FIXED_INCOME", "subtype": "TREASURY", "status": "ACTIVE", "quantity": 0.5, "amount": 7620.00, "dueDate": "2029-03-01T00:00:00Z", "rateType": "SELIC" },
+    { "id": "7c4f0b6e-0000-4000-8000-0000000000a5", "name": "Fundo Fictício Multimercado FIC FIM", "code": "22.222.222/0001-22", "type": "MUTUAL_FUND", "subtype": "MULTIMARKET_FUND", "status": "ACTIVE", "quantity": 88.154322, "value": 10.2, "amount": 899.17 },
+    { "id": "7c4f0b6e-0000-4000-8000-0000000000a6", "name": "Companhia Fictícia ON", "code": "FICT3", "isin": "BRFICTACNOR1", "type": "EQUITY", "subtype": "STOCK", "status": "ACTIVE", "quantity": 60, "value": 27.00, "amount": 1620.00 },
+    { "id": "7c4f0b6e-0000-4000-8000-0000000000a7", "name": "Fundo Imobiliário Fictício", "code": "FIIF11", "type": "EQUITY", "subtype": "REAL_ESTATE_FUND", "status": "ACTIVE", "quantity": 20, "value": 98.50, "amount": 1970.00 },
+    { "id": "7c4f0b6e-0000-4000-8000-0000000000a8", "name": "ETF Fictício Índice", "code": "ETFF11", "type": "ETF", "subtype": "ETF", "status": "ACTIVE", "quantity": 15, "value": 100.00, "amount": 1500.00 },
+    { "id": "7c4f0b6e-0000-4000-8000-0000000000a9", "name": "BDR Fictício", "code": "BDRF34", "type": "EQUITY", "subtype": "BDR", "status": "ACTIVE", "quantity": 6, "value": 50.00, "amount": 300.00 },
+    { "id": "7c4f0b6e-0000-4000-8000-0000000000aa", "name": "Previdência Fictícia VGBL", "type": "SECURITY", "subtype": "VGBL", "status": "ACTIVE", "amount": 5250.00 },
+    { "id": "7c4f0b6e-0000-4000-8000-0000000000ab", "name": "COE Fictício Bolsa", "type": "COE", "subtype": "STRUCTURED_NOTE", "status": "ACTIVE", "quantity": 1, "amount": 1000.00 },
+    { "id": "7c4f0b6e-0000-4000-8000-0000000000ac", "name": "LF Banco Fictício", "type": "FIXED_INCOME", "subtype": "LF", "status": "ACTIVE", "quantity": 1, "amount": 50000.00 },
+    { "id": "7c4f0b6e-0000-4000-8000-0000000000ad", "name": "Opção Fictícia", "code": "FICTA30", "type": "EQUITY", "subtype": "OPTION", "status": "ACTIVE", "quantity": 100, "amount": 30.00 },
+    { "id": "7c4f0b6e-0000-4000-8000-0000000000ae", "name": "Investimento Fictício Outro", "type": "OTHER", "status": "ACTIVE", "amount": 10.00 },
+    { "id": "7c4f0b6e-0000-4000-8000-0000000000af", "name": "CDB Banco Fictício Antigo", "type": "FIXED_INCOME", "subtype": "CDB", "status": "TOTAL_WITHDRAWAL", "quantity": 0, "amount": 0 },
+    { "id": "7c4f0b6e-0000-4000-8000-0000000000b0", "name": "Termo Fictício", "type": "EQUITY", "subtype": "DERIVATIVES", "status": "ACTIVE", "quantity": 10, "amount": 250.00 }
+  ],
+  "transactions": [
+    { "investment_id": "7c4f0b6e-0000-4000-8000-0000000000a1", "transaction": { "id": "7c4f0b6e-0000-4000-8000-000000000101", "type": "BUY", "movementType": "CREDIT", "date": "2026-12-01T00:00:00.000Z", "tradeDate": "2026-12-02T00:00:00.000Z", "quantity": 10, "value": 1000, "amount": 10000, "netAmount": null, "expenses": null, "description": "Aplicação" } },
+    { "investment_id": "7c4f0b6e-0000-4000-8000-0000000000a1", "transaction": { "id": "7c4f0b6e-0000-4000-8000-000000000102", "type": "INTEREST", "movementType": "CREDIT", "date": "2026-12-05T00:00:00.000Z", "amount": 50.00, "netAmount": 38.00, "expenses": { "incomeTax": 11.25, "iof": 0.75, "iofProvision": 0.10, "brokerageFee": null } } },
+    { "investment_id": "7c4f0b6e-0000-4000-8000-0000000000a1", "transaction": { "id": "7c4f0b6e-0000-4000-8000-000000000103", "type": "SELL", "movementType": "DEBIT", "date": "2026-12-08T00:00:00.000Z", "quantity": 2, "value": 1000, "amount": 2043.50, "netAmount": 2033.71, "expenses": { "incomeTax": 9.79 } } },
+    { "investment_id": "7c4f0b6e-0000-4000-8000-0000000000a1", "transaction": { "id": "7c4f0b6e-0000-4000-8000-000000000104", "type": "TAX", "movementType": "DEBIT", "date": "2026-12-08T00:00:00.000Z", "amount": 3.10 } },
+    { "investment_id": "7c4f0b6e-0000-4000-8000-0000000000a2", "transaction": { "id": "7c4f0b6e-0000-4000-8000-000000000105", "type": "BUY", "movementType": "CREDIT", "date": "2026-12-02T00:00:00.000Z", "quantity": 5, "value": 1000, "amount": 5000 } },
+    { "investment_id": "7c4f0b6e-0000-4000-8000-0000000000a3", "transaction": { "id": "7c4f0b6e-0000-4000-8000-000000000106", "type": "AMORTIZATION", "movementType": "CREDIT", "date": "2026-12-02T00:00:00.000Z", "amount": 150.00 } },
+    { "investment_id": "7c4f0b6e-0000-4000-8000-0000000000a3", "transaction": { "id": "7c4f0b6e-0000-4000-8000-000000000107", "type": "INTEREST", "movementType": "CREDIT", "date": "2026-12-02T00:00:00.000Z", "amount": 95.00, "expenses": { "incomeTax": 0 } } },
+    { "investment_id": "7c4f0b6e-0000-4000-8000-0000000000a4", "transaction": { "id": "7c4f0b6e-0000-4000-8000-000000000108", "type": "BUY", "movementType": "CREDIT", "date": "2026-12-03T00:00:00.000Z", "quantity": 0.5, "value": 15234.56, "amount": 7617.28, "expenses": { "custodyFee": 0, "operatingFee": 1.50 } } },
+    { "investment_id": "7c4f0b6e-0000-4000-8000-0000000000a5", "transaction": { "id": "7c4f0b6e-0000-4000-8000-000000000109", "type": "BUY", "movementType": "CREDIT", "date": "2026-12-04T00:00:00.000Z", "quantity": 100.5, "value": 10.123456, "amount": 1017.41 } },
+    { "investment_id": "7c4f0b6e-0000-4000-8000-0000000000a5", "transaction": { "id": "7c4f0b6e-0000-4000-8000-000000000110", "type": "TAX", "movementType": "DEBIT", "date": "2026-11-30T00:00:00.000Z", "quantity": 2.345678, "value": 10.10, "amount": 23.69 } },
+    { "investment_id": "7c4f0b6e-0000-4000-8000-0000000000a5", "transaction": { "id": "7c4f0b6e-0000-4000-8000-000000000111", "type": "TAX", "movementType": "DEBIT", "date": "2026-12-04T00:00:00.000Z", "amount": 1.23 } },
+    { "investment_id": "7c4f0b6e-0000-4000-8000-0000000000a5", "transaction": { "id": "7c4f0b6e-0000-4000-8000-000000000112", "type": "INTEREST", "movementType": "CREDIT", "date": "2026-12-05T00:00:00.000Z", "amount": 5.00, "description": "Rendimento" } },
+    { "investment_id": "7c4f0b6e-0000-4000-8000-0000000000a5", "transaction": { "id": "7c4f0b6e-0000-4000-8000-000000000113", "type": "SELL", "movementType": "DEBIT", "date": "2026-12-09T00:00:00.000Z", "quantity": 10, "value": 10.2, "amount": 102.00, "netAmount": 101.70, "expenses": { "incomeTax": 0.30 } } },
+    { "investment_id": "7c4f0b6e-0000-4000-8000-0000000000a5", "transaction": { "id": "7c4f0b6e-0000-4000-8000-000000000114", "type": "AMORTIZATION", "movementType": "CREDIT", "date": "2026-12-09T00:00:00.000Z", "amount": 7.00 } },
+    { "investment_id": "7c4f0b6e-0000-4000-8000-0000000000a6", "transaction": { "id": "7c4f0b6e-0000-4000-8000-000000000115", "type": "BUY", "movementType": "CREDIT", "date": "2026-12-01T02:30:00.000Z", "quantity": 100, "value": 25.50, "amount": 2550.00, "netAmount": 2553.43, "expenses": { "brokerageFee": 2.50, "stockExchangeFee": 0.68, "settlementFee": 0.12, "serviceTax": 0.13 } } },
+    { "investment_id": "7c4f0b6e-0000-4000-8000-0000000000a6", "transaction": { "id": "7c4f0b6e-0000-4000-8000-000000000116", "type": "SELL", "movementType": "DEBIT", "date": "2026-12-09T00:00:00.000Z", "quantity": 40, "value": 27.00, "amount": 1080.00, "expenses": { "brokerageFee": 2.50, "incomeTax": 0.05 } } },
+    { "investment_id": "7c4f0b6e-0000-4000-8000-0000000000a6", "transaction": { "id": "7c4f0b6e-0000-4000-8000-000000000117", "type": "INTEREST", "movementType": "CREDIT", "date": "2026-12-05T00:00:00.000Z", "amount": 12.34, "description": "Dividendos" } },
+    { "investment_id": "7c4f0b6e-0000-4000-8000-0000000000a6", "transaction": { "id": "7c4f0b6e-0000-4000-8000-000000000118", "type": "TAX", "movementType": "DEBIT", "date": "2026-12-05T00:00:00.000Z", "amount": 0.12 } },
+    { "investment_id": "7c4f0b6e-0000-4000-8000-0000000000a7", "transaction": { "id": "7c4f0b6e-0000-4000-8000-000000000119", "type": "AMORTIZATION", "movementType": "CREDIT", "date": "2026-12-06T00:00:00.000Z", "amount": 4.40 } },
+    { "investment_id": "7c4f0b6e-0000-4000-8000-0000000000a8", "transaction": { "id": "7c4f0b6e-0000-4000-8000-000000000120", "type": "TRANSFER", "movementType": "CREDIT", "date": "2026-12-07T00:00:00.000Z", "quantity": 15, "value": 100.00, "amount": 1500.00 } },
+    { "investment_id": "7c4f0b6e-0000-4000-8000-0000000000a9", "transaction": { "id": "7c4f0b6e-0000-4000-8000-000000000121", "type": "TRANSFER", "movementType": "DEBIT", "date": "2026-12-07T00:00:00.000Z", "quantity": 2, "value": 50, "amount": 100 } },
+    { "investment_id": "7c4f0b6e-0000-4000-8000-0000000000a9", "transaction": { "id": "7c4f0b6e-0000-4000-8000-000000000122", "type": "SPLIT", "movementType": "CREDIT", "date": "2026-12-07T00:00:00.000Z", "quantity": 2 } },
+    { "investment_id": "7c4f0b6e-0000-4000-8000-0000000000aa", "transaction": { "id": "7c4f0b6e-0000-4000-8000-000000000123", "type": "BUY", "movementType": "CREDIT", "date": "2026-12-01T00:00:00.000Z", "amount": 500.00 } },
+    { "investment_id": "7c4f0b6e-0000-4000-8000-0000000000aa", "transaction": { "id": "7c4f0b6e-0000-4000-8000-000000000124", "type": "SELL", "movementType": "DEBIT", "date": "2026-12-09T00:00:00.000Z", "amount": 100.00 } },
+    { "investment_id": "7c4f0b6e-0000-4000-8000-0000000000ab", "transaction": { "id": "7c4f0b6e-0000-4000-8000-000000000125", "type": "BUY", "movementType": "CREDIT", "date": "2026-12-01T00:00:00.000Z", "quantity": 1, "value": 1000, "amount": 1000 } },
+    { "investment_id": "7c4f0b6e-0000-4000-8000-0000000000ac", "transaction": { "id": "7c4f0b6e-0000-4000-8000-000000000126", "type": "BUY", "movementType": "CREDIT", "date": "2026-12-01T00:00:00.000Z", "quantity": 1, "value": 50000, "amount": 50000 } },
+    { "investment_id": "7c4f0b6e-0000-4000-8000-0000000000ad", "transaction": { "id": "7c4f0b6e-0000-4000-8000-000000000127", "type": "BUY", "movementType": "CREDIT", "date": "2026-12-01T00:00:00.000Z", "quantity": 100, "value": 0.30, "amount": 30.00 } },
+    { "investment_id": "7c4f0b6e-0000-4000-8000-0000000000ff", "transaction": { "id": "7c4f0b6e-0000-4000-8000-000000000128", "type": "BUY", "movementType": "CREDIT", "date": "2026-12-01T00:00:00.000Z", "quantity": 1, "value": 10, "amount": 10 } }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "accounts": {
+    "active": 3,
+    "stale": 2
+  },
+  "allocation": {
+    "classes_out_of_band": 0
+  },
+  "change_30d_pct": "-16.99",
+  "investable": {
+    "amount": "21689.50",
+    "currency": "BRL"
+  },
+  "last_routines": {
+    "daily_snapshot": null,
+    "price_refresh": null
+  },
+  "net_worth": {
+    "amount": "36689.50",
+    "currency": "BRL"
+  },
+  "next_maturities": [],
+  "pending": {
+    "alerts": {
+      "attention": 0,
+      "info": 0,
+      "total": 0,
+      "urgent": 0
+    },
+    "alerts_total": 0,
+    "darfs_due": 0,
+    "import_batches": 0
+  },
+  "policy": null,
+  "quality": {
+    "as_of": "2026-12-07",
+    "incomplete_history": [],
+    "missing": [
+      {
+        "account_id": 1,
+        "account_name": "Carteira B3 Exemplo",
+        "asset_id": 5,
+        "asset_name": "CDB Banco Horizonte 110% CDI",
+        "reason": "Posição de renda fixa sem dados de curva (termos ou índices) nem valor declarado.",
+        "threshold_days": 35
+      }
+    ],
+    "oldest_data": "2026-08-15",
+    "stale": [
+      {
+        "account_id": 3,
+        "account_name": "Reserva FGTS Exemplo",
+        "age_days": 114,
+        "asset_id": 1,
+        "asset_name": "Saldo — Reserva FGTS Exemplo",
+        "last_date": "2026-08-15",
+        "reason": "Valor declarado ultrapassou o prazo de atualização do tipo de ativo.",
+        "threshold_days": 100
+      }
+    ]
+  }
+}

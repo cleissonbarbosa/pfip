@@ -1,0 +1,120 @@
+{
+  "as_of": "2026-12-07",
+  "assumptions_used": {
+    "derived_monthly_contribution_brl": "1607.46",
+    "sources": {
+      "contribution_growth": "default",
+      "expected_real_return": "policy",
+      "expected_volatility": "policy",
+      "goods_real_growth": "missing",
+      "inflation": "policy",
+      "monthly_contribution": "derived",
+      "scenarios": "policy",
+      "withdrawal_rate": "policy"
+    },
+    "values": {
+      "expected_real_return": {
+        "acoes_br": "6",
+        "exterior": "5.5",
+        "fiis": "5",
+        "renda_fixa": "4.5"
+      },
+      "expected_volatility": {
+        "acoes_br": "20",
+        "exterior": "16",
+        "fiis": "15",
+        "renda_fixa": "2"
+      },
+      "inflation": "4",
+      "scenarios": {
+        "pessimistic": {
+          "expected_real_return": {
+            "acoes_br": "3",
+            "exterior": "3",
+            "fiis": "2.5",
+            "renda_fixa": "3"
+          }
+        }
+      },
+      "withdrawal_rate": "4"
+    }
+  },
+  "items": [
+    {
+      "current_brl": "31701.90",
+      "goal": {
+        "created_at": "2026-12-07T12:00:00Z",
+        "created_by": "claude-code",
+        "currency": "BRL",
+        "id": 1,
+        "kind": "amount",
+        "name": "Entrada do apartamento",
+        "params": {},
+        "priority": 1,
+        "scope": "investable",
+        "status": "active",
+        "target_amount": "500000",
+        "target_date": "2030-12-07",
+        "updated_at": "2026-12-07T12:00:00Z"
+      },
+      "progress_pct": "6.34",
+      "projected": {
+        "base": "2042-02-07",
+        "pessimistic": "2044-10-07"
+      },
+      "required_monthly_contribution_brl": "8704.40",
+      "slack_months": -134,
+      "target_brl": "500000.00",
+      "warnings": []
+    },
+    {
+      "current_brl": "31701.90",
+      "goal": {
+        "created_at": "2026-12-07T12:00:00Z",
+        "created_by": "claude-code",
+        "currency": "BRL",
+        "id": 2,
+        "kind": "financial_independence",
+        "name": "Independencia financeira",
+        "params": {},
+        "priority": 2,
+        "scope": "investable",
+        "status": "active",
+        "updated_at": "2026-12-07T12:00:00Z"
+      },
+      "progress_pct": "1.16",
+      "projected": {
+        "base": null,
+        "pessimistic": null
+      },
+      "required_monthly_contribution_brl": null,
+      "slack_months": null,
+      "target_brl": "2730000.00",
+      "warnings": [
+        {
+          "code": "low_confidence",
+          "message": "Menos de três meses de fluxo de caixa: o valor da independência financeira é pouco confiável."
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "as_of": "2026-12-07",
+    "incomplete_history": [],
+    "missing": [],
+    "oldest_data": "2026-08-15",
+    "stale": [
+      {
+        "account_id": 3,
+        "account_name": "Reserva FGTS Exemplo",
+        "age_days": 114,
+        "asset_id": 1,
+        "asset_name": "Saldo — Reserva FGTS Exemplo",
+        "last_date": "2026-08-15",
+        "reason": "Valor declarado ultrapassou o prazo de atualização do tipo de ativo.",
+        "threshold_days": 100
+      }
+    ]
+  },
+  "warnings": []
+}

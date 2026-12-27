@@ -1,0 +1,3375 @@
+/* ==========================================================================
+   PFIP Design System Stylesheet — Phase 1: Patrimônio consolidado
+   Source of truth:
+     - docs/interface/design/fundamentos-visuais.md
+     - docs/interface/design/componentes-e-estados.md
+     - docs/interface/design/dados-e-graficos.md
+     - docs/interface/design/acessibilidade-e-validacao.md
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design Tokens (Light default, Dark override, System media query)
+   -------------------------------------------------------------------------- */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Colors — Light theme */
+  --color-background: #F3F5FA;
+  --color-surface: #FFFFFF;
+  --color-navigation: #E6ECF6;
+  --color-text: #14171D;
+  --color-text-muted: #454C59;
+  --color-divider: #DCE1EA;
+  --color-control-border: #666E7D;
+  --color-accent: #0053B3;
+  --color-on-accent: #FFFFFF;
+  --color-selected: #DBEAFE;
+  --color-focus: #005EC9;
+
+  --color-info: #284F87;
+  --color-info-surface: #E5F0FF;
+  --color-warning: #844000;
+  --color-warning-surface: #FFF0D8;
+  --color-critical: #A51D32;
+  --color-critical-surface: #FFE7EB;
+  --color-positive: #00613D;
+  --color-positive-surface: #DFF7EB;
+
+  --color-chart-band: #DAE8FC;
+  --color-chart-primary: #0053B3;
+  --color-chart-ref-1: #7043AC;
+  --color-chart-ref-2: #00696F;
+  --color-chart-ref-3: #A12C66;
+
+  /* Glass — Light theme */
+  --glass-tint: rgb(243 245 250 / 84%);
+  --glass-blur: blur(28px) saturate(160%);
+  --glass-edge: rgb(255 255 255 / 90%);
+  --shadow-glass: 0 6px 24px rgb(19 44 82 / 9%);
+  --scroll-edge-blur: blur(8px);
+  --scrim: rgb(0 0 0 / 24%);
+  --scrim-blur: blur(4px);
+
+  /* Overlay shadow — Light theme */
+  --shadow-overlay: 0 8px 24px rgb(19 44 82 / 16%);
+
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Spacing scale (rem at 100% zoom, 1rem = 16px) */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.5rem;   /* 24px */
+  --space-6: 2rem;     /* 32px */
+  --space-7: 2.5rem;   /* 40px */
+  --space-8: 3rem;     /* 48px */
+
+  /* Shape & indicators */
+  /* Shape follows Gleass 1.0.3 (ADR 0021): pill controls, 16px menu items,
+     24px menus. A block inside a surface is concentric: 24 - 16 = 8. */
+  --radius-pill: 999px;
+  --radius-item: 1rem;        /* 16px */
+  --radius-surface: 1.5rem;   /* 24px */
+  --radius-nested: 0.5rem;    /* 8px */
+  /* Content cards are the Gleass card (ADR 0022), with its own 28px corners.
+     Their 20px inset keeps inner blocks concentric: 28 - 20 = 8. */
+  --radius-card: 1.75rem;     /* 28px */
+  --card-padding: calc(var(--radius-card) - var(--radius-nested)); /* 20px */
+  --indicator-width: 3px;
+  --indicator-inset: 0.25rem; /* 4px from the left edge */
+
+  /* Motion tokens */
+  --duration-instant: 100ms;
+  --duration-fast: 150ms;
+  --duration-surface: 240ms;
+  --duration-overlay: 320ms;
+  --duration-page: 180ms;
+  --duration-chart: 700ms;
+  --duration-chart-update: 400ms;
+  --duration-highlight: 1200ms;
+  --duration-loading: 1600ms;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-exit: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --motion-distance: 0.5rem; /* 8px */
+
+  /* Responsive layout dimensions (>= 1280px defaults) */
+  --bar-inset: var(--space-3);
+  --topbar-height: 3.5rem;
+  --scroll-edge-height: 1.5rem;
+  --sidebar-width: 14rem;
+  --page-max-width: 82rem;
+  --overview-max-width: 120rem;
+  --wide-page-max-width: 100rem;
+  --main-margin: var(--space-6);
+  --detail-panel-width: 20rem;  /* 320px */
+
+  /* Notch, rounded corners and home indicator. The viewport meta has
+     viewport-fit=cover, so the page paints edge to edge and these pad the
+     content back out; they are 0 everywhere else. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  /* What the fixed top bar covers: its own height plus the status bar. */
+  --topbar-offset: calc(var(--topbar-height) + var(--bar-inset) + var(--safe-top));
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-background: #101216;
+  --color-surface: #1C1F25;
+  --color-navigation: #242932;
+  --color-text: #F6F8FC;
+  --color-text-muted: #BCC5D3;
+  --color-divider: #373D47;
+  --color-control-border: #939DAC;
+  --color-accent: #72B7FF;
+  --color-on-accent: #061B32;
+  --color-selected: #19375A;
+  --color-focus: #88C4FF;
+
+  --color-info: #A6CCFF;
+  --color-info-surface: #192E49;
+  --color-warning: #FFC16B;
+  --color-warning-surface: #392B19;
+  --color-critical: #FF98A2;
+  --color-critical-surface: #40212B;
+  --color-positive: #69DEAB;
+  --color-positive-surface: #123629;
+
+  --color-chart-band: #253F63;
+  --color-chart-primary: #72B7FF;
+  --color-chart-ref-1: #C6A8FF;
+  --color-chart-ref-2: #65D9DE;
+  --color-chart-ref-3: #FF99C5;
+
+  /* Glass — Dark theme */
+  --glass-tint: rgb(16 18 22 / 84%);
+  --glass-blur: blur(28px) saturate(160%);
+  --glass-edge: rgb(255 255 255 / 18%);
+  --shadow-glass: 0 6px 24px rgb(0 0 0 / 32%);
+  --scrim: rgba(0, 0, 0, 0.5);
+
+  /* Overlay shadow — Dark theme (black at 40%) */
+  --shadow-overlay: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]),
+  [data-theme="system"] {
+    color-scheme: dark;
+
+    --color-background: #101216;
+    --color-surface: #1C1F25;
+    --color-navigation: #242932;
+    --color-text: #F6F8FC;
+    --color-text-muted: #BCC5D3;
+    --color-divider: #373D47;
+    --color-control-border: #939DAC;
+    --color-accent: #72B7FF;
+    --color-on-accent: #061B32;
+    --color-selected: #19375A;
+    --color-focus: #88C4FF;
+
+    --color-info: #A6CCFF;
+    --color-info-surface: #192E49;
+    --color-warning: #FFC16B;
+    --color-warning-surface: #392B19;
+    --color-critical: #FF98A2;
+    --color-critical-surface: #40212B;
+    --color-positive: #69DEAB;
+    --color-positive-surface: #123629;
+
+    --color-chart-band: #253F63;
+    --color-chart-primary: #72B7FF;
+    --color-chart-ref-1: #C6A8FF;
+    --color-chart-ref-2: #65D9DE;
+    --color-chart-ref-3: #FF99C5;
+
+    --glass-tint: rgb(16 18 22 / 84%);
+    --glass-blur: blur(28px) saturate(160%);
+    --glass-edge: rgb(255 255 255 / 18%);
+    --shadow-glass: 0 6px 24px rgb(0 0 0 / 32%);
+    --scrim: rgba(0, 0, 0, 0.5);
+    --shadow-overlay: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Responsive breakpoint token adjustments */
+@media (max-width: 1279px) and (min-width: 1024px) {
+  :root {
+    --main-margin: var(--space-5);     /* 24px */
+    --detail-panel-width: 17.5rem;     /* 280px */
+  }
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --topbar-height: 3.25rem;
+    --bar-inset: var(--space-2);
+    --main-margin: var(--space-4);     /* 16px */
+    --detail-panel-width: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Base Reset, Scroll Padding & Accessibility Primitives
+   -------------------------------------------------------------------------- */
+
+/* Keep the reset below Gleass utilities. Animated labels measure their
+   content separately from the padding used by the transition. */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+}
+
+html {
+  font-size: 100%;
+  font-optical-sizing: auto;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  /* Reserve fixed glass topbar + 24px scroll-edge so focused elements are never hidden */
+  scroll-padding-top: calc(var(--topbar-offset) + var(--scroll-edge-height) + var(--space-3));
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  /* Phones: no translucent flash over a tapped control (each one has its own
+     :active state), no font inflation in landscape, and no pull-to-refresh
+     or page bounce that would reload the app or drag the fixed bars.
+     Vertical only: a sideways trackpad swipe still goes back a page. */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overscroll-behavior-y: none;
+  /* Classic scrollbars take width: without a reserved gutter the whole
+     layout moved sideways when a page went from loading (short) to loaded
+     (long), and when a drawer locked the scroll. */
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  /* The visible height, as the phone's browser bar shows and hides. */
+  min-height: 100dvh;
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+/* Focus ring: 2px solid focus token, 2px offset, NO animation */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  transition: none;
+}
+
+/* Controls answer the tap at once: no wait for a possible double-tap zoom
+   (pinch zoom stays). Their labels are not text to select on a long press;
+   content, tables included, stays selectable. */
+:where(a, button, summary, label, [role="button"], [role="tab"]) {
+  touch-action: manipulation;
+}
+
+:where(button, summary, [role="button"], [role="tab"], .pfip-nav-link) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Skip to content link */
+.pfip-skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 1000;
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.pfip-skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Screen-reader-only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. Typography Scale & Tabular Figures
+   -------------------------------------------------------------------------- */
+
+.type-total {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 4vw, 3.5rem);
+  line-height: 1.05;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+  letter-spacing: -0.035em;
+  color: inherit;
+  margin: 0;
+}
+
+.type-total .pfip-total-symbol,
+.type-total .pfip-total-cents {
+  font-size: 0.5em;
+  vertical-align: baseline;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.type-total .pfip-total-symbol {
+  margin-inline-end: 0.25em;
+}
+
+/* The total keeps its display size while it fits its column and shrinks
+   only when it would not. Leave room for the symbol and cents across
+   system fonts. `--total-chars` comes from the view. */
+.pfip-hero-primary {
+  container-type: inline-size;
+}
+
+.pfip-hero-primary .type-total {
+  font-size: clamp(
+    1.5rem,
+    100cqi / (var(--total-chars, 7) * 0.68 + 1.9),
+    3.5rem
+  );
+  white-space: nowrap;
+}
+
+.type-metric {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-size: 1.875rem;
+  line-height: 1.15;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.type-page-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-size: 2.125rem;
+  line-height: 1.1;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.type-section-title {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-size: 1.3125rem;
+  line-height: 1.2;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.type-body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1rem; /* 16px */
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.type-ui {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.4;
+}
+
+.type-ui-bold {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.4;
+}
+
+.type-meta {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.8125rem; /* 13px */
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+.type-meta-bold {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.8125rem; /* 13px */
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+.type-meta, .type-meta-bold { letter-spacing: 0.01em; }
+
+@media (max-width: 1023px) {
+  .type-metric { font-size: 1.625rem; }
+  .type-page-title { font-size: 1.75rem; }
+  .type-section-title { font-size: 1.1875rem; }
+}
+
+.pfip-num {
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   4. Application Shell: Fixed Glass Topbar, Sidebar, Drawer, Main Content
+   -------------------------------------------------------------------------- */
+
+.pfip-app,
+.pfip-login-wrap {
+  background-image:
+    radial-gradient(ellipse 45rem 48rem at 0% 0%, color-mix(in srgb, var(--color-accent) 20%, transparent), transparent),
+    radial-gradient(ellipse 42rem 40rem at 100% 0%, color-mix(in srgb, var(--color-chart-ref-2) 10%, transparent), transparent);
+  background-repeat: no-repeat;
+}
+
+.pfip-app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+/* Fixed glass top bar — NO backdrop-filter directly on header (so popovers
+   never get isolated); glass and 24px scroll-edge live on ::before and ::after. */
+.pfip-topbar {
+  position: fixed;
+  top: calc(var(--safe-top) + var(--bar-inset));
+  left: calc(var(--safe-left) + var(--bar-inset));
+  right: calc(var(--safe-right) + var(--bar-inset));
+  height: var(--topbar-height);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-inline: var(--space-4) var(--space-3);
+}
+
+/* The fixed brand occupies the reserved head of the desktop sidebar.
+   Keep one focus target when switching to the compact toolbar. */
+@media (min-width: 1200px) {
+  .pfip-topbar {
+    left: calc(var(--safe-left) + var(--sidebar-width) + var(--main-margin));
+    right: calc(var(--safe-right) + var(--main-margin));
+  }
+
+  .pfip-topbar .pfip-brand {
+    position: fixed;
+    left: calc(var(--safe-left) + var(--bar-inset) + var(--space-4));
+    font-size: 1.1875rem;
+    letter-spacing: -0.025em;
+  }
+}
+
+.pfip-topbar::before,
+.pfip-sidebar,
+.pfip-alert-preview section,
+.pfip-drawer {
+  background-color: var(--glass-tint);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-edge), var(--shadow-glass);
+  border-radius: var(--radius-surface);
+}
+
+.pfip-topbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius-pill);
+  pointer-events: none;
+}
+
+.pfip-topbar::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: var(--scroll-edge-height);
+  z-index: -2;
+  background: linear-gradient(to bottom, var(--glass-tint), transparent);
+  opacity: 0.65;
+  -webkit-backdrop-filter: var(--scroll-edge-blur);
+  backdrop-filter: var(--scroll-edge-blur);
+  -webkit-mask-image: radial-gradient(ellipse 50% 100% at top, black, transparent);
+  mask-image: radial-gradient(ellipse 50% 100% at top, black, transparent);
+  pointer-events: none;
+}
+
+.pfip-topbar-left,
+.pfip-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.pfip-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: none;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  min-height: 2rem;
+  padding: var(--space-1) var(--space-1);
+  border-radius: var(--radius-pill);
+}
+
+.pfip-brand-mark {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+}
+
+.pfip-topbar-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: nowrap;
+}
+
+.pfip-topbar-freshness {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pfip-pending-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-decoration: none;
+  min-height: 2rem; /* 32px, the Gleass small button */
+  white-space: nowrap;
+  transition: background-color var(--duration-instant) var(--ease-standard);
+}
+
+.pfip-pending-link--warning {
+  background-color: var(--color-warning-surface);
+  color: var(--color-warning);
+}
+
+.pfip-pending-link--ok {
+  background-color: var(--color-positive-surface);
+  color: var(--color-positive);
+  animation: pfip-fade-in var(--duration-surface) var(--ease-enter) 1;
+}
+
+.pfip-pending-link--ok .pfip-icon {
+  animation: pfip-icon-pop var(--duration-surface) var(--ease-enter) 1;
+}
+
+/* Holds the room of a chart's table toggle until the chart arrives. */
+.pfip-chart-toggle-pending {
+  display: inline-flex;
+  visibility: hidden;
+}
+
+/* Holds the status's room until `data_quality_get` answers. */
+.pfip-pending-link--pending {
+  visibility: hidden;
+}
+
+/* Keep the count and its label distinct when the label is visible. */
+.pfip-pending-link .pfip-count-badge {
+  column-gap: 0.25em;
+}
+
+/* Alert bell in the top bar (Phase 5): count of open alerts, coloured by the
+   highest severity; the number is always written out, never colour alone. */
+.pfip-bell {
+  position: relative;
+  gap: var(--space-1);
+  text-decoration: none;
+}
+
+.pfip-bell-count {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.pfip-bell-count--pending {
+  visibility: hidden;
+}
+
+/* A new count enters once. The hidden slot does not animate, so the entrance
+   runs when the number arrives, not unseen while it loads. */
+.pfip-bell-count:not(.pfip-bell-count--pending) {
+  animation: pfip-count-enter var(--duration-surface) var(--ease-enter) 1;
+}
+
+.pfip-btn.pfip-bell--critical {
+  background-color: var(--color-critical-surface);
+  border-color: var(--color-critical);
+  color: var(--color-critical);
+}
+
+.pfip-btn.pfip-bell--warning {
+  background-color: var(--color-warning-surface);
+  color: var(--color-warning);
+}
+
+.pfip-btn.pfip-bell--info {
+  background-color: var(--color-info-surface);
+  color: var(--color-info);
+}
+
+/* The top layer keeps the preview above scrolling data. The transparent
+   padding bridges the pointer path from the bell to the first row. */
+pfip-alert-preview {
+  display: inline-flex;
+}
+
+pfip-alert-preview:not([data-open]) .pfip-alert-preview {
+  display: none;
+}
+
+.pfip-alert-preview {
+  --preview-width: min(25rem, 100vw - 2 * var(--space-3));
+  position: fixed;
+  inset: var(--bell-bottom) auto auto clamp(var(--space-3),
+    var(--bell-center) - var(--preview-width) / 2,
+    100vw - var(--preview-width) - var(--space-3));
+  width: var(--preview-width);
+  padding: var(--space-2) 0 0;
+  border: none;
+  margin: 0;
+  background: transparent;
+  color: var(--color-text);
+  overflow: visible;
+}
+
+.pfip-alert-preview section {
+  display: grid;
+  gap: var(--space-3);
+  max-height: calc(100dvh - var(--bell-bottom) - var(--space-5));
+  padding: var(--space-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-shadow: inset 0 1px var(--glass-edge), var(--shadow-overlay);
+  transform-origin: top right;
+  transition: transform var(--duration-surface) var(--ease-enter), opacity var(--duration-fast);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @starting-style {
+    .pfip-alert-preview:popover-open section {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+}
+
+.pfip-alert-preview section > .pfip-link {
+  text-align: center;
+  padding-block: var(--space-2);
+  border-top: 1px solid var(--color-divider);
+}
+
+.pfip-alert-preview .pfip-alert-list {
+  gap: 0;
+}
+
+.pfip-alert-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1);
+  padding-block: var(--space-3);
+}
+
+.pfip-alert-summary + .pfip-alert-summary {
+  border-top: 1px solid var(--color-divider);
+}
+
+.pfip-alert-summary .pfip-link {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Alert list on the alerts screen and in the bell preview. */
+.pfip-alert-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pfip-alert-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--pfip-inner-radius, var(--radius-item));
+}
+
+.pfip-alert-item h3,
+.pfip-alert-item p {
+  margin: 0;
+}
+
+.pfip-alert-item-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.pfip-alert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.pfip-count-badge {
+  display: inline-flex;
+  align-items: center;
+  animation: pfip-count-enter var(--duration-surface) var(--ease-enter) 1;
+}
+
+/* Menu button replaces the permanent sidebar on narrow screens. */
+.pfip-btn.pfip-menu-toggle {
+  display: none;
+}
+
+/* Permanent sidebar on wide viewports. */
+.pfip-body {
+  display: flex;
+  padding-top: var(--topbar-offset);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.pfip-sidebar {
+  position: fixed;
+  inset: calc(var(--safe-top) + var(--bar-inset)) auto
+    calc(var(--safe-bottom) + var(--bar-inset)) calc(var(--safe-left) + var(--bar-inset));
+  width: var(--sidebar-width);
+  padding-top: var(--topbar-height);
+  display: flex;
+  z-index: 20;
+}
+
+.pfip-sidebar .pfip-nav-groups {
+  width: 100%;
+  padding-block: var(--space-2) var(--space-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border-radius: 0 0 var(--radius-surface) var(--radius-surface);
+}
+
+.pfip-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.pfip-nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-inline: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  min-height: clamp(2.125rem, 4vh, 2.625rem);
+  border-radius: var(--radius-item);
+  color: var(--color-text);
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color var(--duration-instant) var(--ease-standard),
+    color var(--duration-instant) var(--ease-standard);
+}
+
+.pfip-nav-link .pfip-icon { color: var(--color-accent); }
+
+.pfip-nav-link--active {
+  background-color: var(--color-selected);
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+/* Main content area */
+.pfip-main {
+  flex: 1;
+  min-width: 0;
+  margin-left: var(--sidebar-width);
+  padding: var(--space-5) calc(var(--main-margin) + var(--safe-right))
+    calc(var(--space-8) + var(--safe-bottom)) calc(var(--main-margin) + var(--safe-left));
+}
+
+.pfip-main:focus {
+  outline: none;
+}
+
+/* Modal navigation on narrow screens. */
+.pfip-drawer-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  overflow: hidden;
+}
+
+body:has(.pfip-drawer-dialog[open]) {
+  overflow: hidden;
+}
+
+.pfip-drawer-dialog::backdrop {
+  background-color: var(--scrim);
+  -webkit-backdrop-filter: var(--scrim-blur);
+  backdrop-filter: var(--scrim-blur);
+  transition: opacity var(--duration-overlay) var(--ease-enter);
+}
+
+.pfip-drawer {
+  position: absolute;
+  inset: calc(var(--space-2) + var(--safe-top)) auto
+    calc(var(--space-2) + var(--safe-bottom)) calc(var(--space-2) + var(--safe-left));
+  width: min(17rem, calc(85vw - var(--space-2)));
+  box-shadow: inset 0 1px var(--glass-edge), var(--shadow-overlay);
+  padding: var(--space-4) 0;
+  /* A thin scrollbar stays clear of the rounded corners. */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-divider) transparent;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Transitions, not keyframes: closing during the entrance reverses the
+     movement from where it is. */
+  transition: opacity var(--duration-overlay) var(--ease-enter),
+    transform var(--duration-overlay) var(--ease-enter);
+}
+
+@starting-style {
+  .pfip-drawer-dialog[open]::backdrop {
+    opacity: 0;
+  }
+
+  .pfip-drawer-dialog[open] .pfip-drawer {
+    opacity: 0;
+    transform: translateX(-1rem); /* 16px max */
+  }
+}
+
+/* Exit: back the way it came, short, before the model removes the dialog. */
+.pfip-drawer-dialog[data-closing="true"]::backdrop {
+  opacity: 0;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-drawer);
+}
+
+.pfip-drawer-dialog[data-closing="true"] .pfip-drawer {
+  opacity: 0;
+  transform: translateX(-1rem);
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-drawer);
+}
+
+.pfip-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-4) var(--space-2);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+@media (max-width: 1199px) {
+  .pfip-btn.pfip-menu-toggle {
+    display: inline-flex;
+  }
+
+  .pfip-sidebar {
+    display: none;
+  }
+
+  .pfip-main {
+    margin-left: 0;
+    padding: var(--space-5) calc(var(--main-margin) + var(--safe-right))
+      calc(var(--space-7) + var(--safe-bottom)) calc(var(--main-margin) + var(--safe-left));
+  }
+
+  .pfip-topbar-freshness {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .pfip-topbar,
+  .pfip-topbar-left,
+  .pfip-topbar-right {
+    gap: var(--space-2);
+  }
+
+  .pfip-topbar {
+    padding-inline: var(--space-2);
+  }
+
+  .pfip-topbar .pfip-compact-label {
+    display: none;
+  }
+
+  .pfip-topbar .pfip-btn,
+  .pfip-topbar .pfip-pending-link,
+  .pfip-topbar .pfip-bell {
+    flex-shrink: 0;
+    justify-content: center;
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+    padding-inline: var(--space-2);
+  }
+}
+
+@media (max-width: 380px) {
+  .pfip-topbar,
+  .pfip-topbar-left,
+  .pfip-topbar-right {
+    gap: var(--space-1);
+  }
+
+  .pfip-topbar .pfip-brand-name {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Popover Glass Menu (Theme & Reduced Transparency)
+   -------------------------------------------------------------------------- */
+
+.pfip-gleass-theme-trigger {
+  height: 2.25rem;
+  padding-inline: var(--space-3);
+}
+
+.pfip-gleass-theme-menu {
+  max-width: calc(100vw - 1rem);
+}
+
+/* --------------------------------------------------------------------------
+   6. Controls: Buttons, Links, Form Fields
+   -------------------------------------------------------------------------- */
+
+/* Every .pfip-btn is a Gleass glass host rendered by ui/controls. Gleass sets
+   its shape, size and fallback look; these rules add the dashboard's states. */
+.pfip-btn {
+  min-width: 1.5rem;   /* >= 24px WCAG target */
+  text-decoration: none;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+/* Pressing answers at once; releasing settles back in duration_fast. */
+.pfip-btn:active:not(:disabled) {
+  transform: scale(0.97);
+  transition-duration: var(--duration-instant);
+}
+
+.pfip-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Tinted glass takes these backgrounds as its colour. */
+.pfip-btn--primary {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.pfip-btn--danger {
+  background-color: var(--color-critical-surface);
+  border-color: var(--color-critical);
+  color: var(--color-critical);
+}
+
+.pfip-btn[aria-pressed="true"] {
+  background-color: var(--color-selected);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Gleass fields fill their column; Gleass's own width is 18rem. */
+.pfip-gleass-input,
+.pfip-gleass-textarea {
+  inline-size: 100%;
+  color: var(--color-text);
+}
+
+.pfip-gleass-input:has([aria-invalid="true"]),
+.pfip-gleass-textarea:has([aria-invalid="true"]) {
+  outline: 1px solid var(--color-critical);
+}
+
+.pfip-gleass-input:focus-within,
+.pfip-gleass-textarea:focus-within {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.pfip-gleass-input input:focus-visible,
+.pfip-gleass-textarea textarea:focus-visible {
+  outline: none;
+}
+
+.pfip-gleass-select {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Opaque glass (ADR 0020). The model sets data-glass-solid on <html> when the
+   person or the system asks for less transparency, or while an original
+   document is on screen; discreet mode drops the glass too, so no drawn frame
+   keeps a hidden value. Selects and menus take Gleass's own `solid` option.
+   Buttons, fields, tabs and dialogs have none yet: their canvases (the glass
+   layer and the tabs' lens) give way to the guide's opaque surface. */
+:is([data-glass-solid="true"], [data-discreet="true"]) :is([data-glass-layer], [data-glass-lens]) {
+  visibility: hidden;
+}
+
+/* A control the engine drew before the glass went opaque keeps
+   `data-glass-ready`, and Gleass clears a ready control's background and
+   border with !important. So the opaque look is stated with !important too,
+   and each kind of button only picks its colours. Until Gleass offers
+   `solid` for these controls: github.com/cleissonbarbosa/gleass/issues/7 */
+:is([data-glass-solid="true"], [data-discreet="true"])
+  :is(.pfip-btn, .pfip-gleass-input, .pfip-gleass-textarea,
+      .pfip-gleass-select [data-glass-host], .pfip-gleass-theme-trigger,
+      .pfip-gleass-dialog) {
+  color: var(--pfip-solid-text, var(--color-text));
+  background: var(--pfip-solid-fill, var(--color-surface)) !important;
+  border: 1px solid var(--pfip-solid-line, var(--color-control-border)) !important;
+  backdrop-filter: none !important;
+}
+
+.pfip-btn--primary {
+  --pfip-solid-text: var(--color-on-accent);
+  --pfip-solid-fill: var(--color-accent);
+  --pfip-solid-line: var(--color-accent);
+}
+
+.pfip-btn--danger {
+  --pfip-solid-text: var(--color-critical);
+  --pfip-solid-fill: var(--color-critical-surface);
+  --pfip-solid-line: var(--color-critical);
+}
+
+.pfip-btn[aria-pressed="true"] {
+  --pfip-solid-text: var(--color-accent);
+  --pfip-solid-fill: var(--color-selected);
+  --pfip-solid-line: var(--color-accent);
+}
+
+.pfip-link {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-weight: 700;
+  transition: color var(--duration-instant) var(--ease-standard);
+}
+
+.pfip-link--inline {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Form fields */
+.pfip-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.pfip-field-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.pfip-field-hint {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.pfip-input {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-control-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+/* The file picker's own button, as a pill inside the pill field. */
+.pfip-input::file-selector-button {
+  margin-inline-end: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-selected);
+  color: var(--color-accent);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pfip-field-error {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-critical);
+  animation: pfip-field-error-enter var(--duration-surface) var(--ease-enter);
+}
+
+/* --------------------------------------------------------------------------
+   7. Badges & Notices
+   -------------------------------------------------------------------------- */
+
+.pfip-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.125rem var(--space-2);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.pfip-badge--neutral {
+  background-color: var(--color-navigation);
+  color: var(--color-text);
+}
+
+.pfip-badge--info {
+  background-color: var(--color-info-surface);
+  color: var(--color-info);
+}
+
+.pfip-badge--warning {
+  background-color: var(--color-warning-surface);
+  color: var(--color-warning);
+}
+
+.pfip-badge--critical {
+  background-color: var(--color-critical-surface);
+  color: var(--color-critical);
+}
+
+.pfip-badge--positive {
+  background-color: var(--color-positive-surface);
+  color: var(--color-positive);
+}
+
+.pfip-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--pfip-inner-radius, var(--radius-item));
+  border: 1px solid var(--color-divider);
+  background-color: var(--color-surface);
+  font-size: 0.875rem;
+}
+
+.pfip-notice--warning {
+  background-color: var(--color-warning-surface);
+  color: var(--color-warning);
+  border-color: color-mix(in srgb, var(--color-warning) 35%, var(--color-warning-surface));
+}
+
+.pfip-notice--critical {
+  background-color: var(--color-critical-surface);
+  color: var(--color-critical);
+  border-color: color-mix(in srgb, var(--color-critical) 35%, var(--color-critical-surface));
+}
+
+.pfip-notice--info {
+  background-color: var(--color-info-surface);
+  color: var(--color-info);
+  border-color: color-mix(in srgb, var(--color-info) 35%, var(--color-info-surface));
+}
+
+.pfip-notice--positive {
+  background-color: var(--color-positive-surface);
+  color: var(--color-positive);
+  border-color: color-mix(in srgb, var(--color-positive) 35%, var(--color-positive-surface));
+}
+
+.pfip-sse-banner {
+  margin-bottom: var(--space-4);
+}
+
+/* --------------------------------------------------------------------------
+   8. Layout Regions: Table + Detail Panel, Charts Grid
+   -------------------------------------------------------------------------- */
+
+.pfip-region {
+  animation: pfip-region-enter var(--duration-page) var(--ease-enter) both;
+}
+
+.pfip-master-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--detail-panel-width);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@media (max-width: 1023px) {
+  .pfip-master-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A block inside a surface or a card is concentric with it (ADR 0021,
+   ADR 0022): 24 - 16 and 28 - 20 both leave 8px inside. */
+:is(.pfip-card, .pfip-detail-panel, .pfip-filter-bar, .pfip-search-bar,
+    .pfip-tax-block, .pfip-table-scroll) {
+  --pfip-inner-radius: var(--radius-nested);
+}
+
+/* Content cards: the Gleass card, solid (ADR 0022). Its corners and shadow
+   are the card's own; the guide gives it its surface, line and text. A
+   card's own class, further down, may change the inset or the surface. */
+.pfip-card {
+  min-width: 0;
+  padding: var(--card-padding);
+  background-color: var(--color-surface);
+  border-color: var(--color-divider);
+  color: var(--color-text);
+}
+
+/* Inside a Gleass card, Gleass's preflight resets what the browser gives
+   by default: margins, list markers, heading sizes, link colors, inline
+   images (ADR 0022). The dashboard's rules were written over the browser's
+   defaults, so these come back here, with the browser's own values, at zero
+   specificity: any rule of the dashboard still wins. The scope stops at
+   Gleass's own components inside the card (the roots of its preflight in
+   Gleass 1.0.3), whose look is theirs. */
+@scope (.pfip-card) to ([data-glass-host], [data-glass-date-reel],
+    ui-accordion, ui-alert-dialog, ui-button, ui-carousel, ui-checkbox,
+    ui-command, ui-date-input, ui-dialog, ui-field, ui-file-input, ui-input,
+    ui-input-group, ui-menu, ui-popover, ui-segmented-control, ui-select,
+    ui-slider, ui-switch, ui-tabs, ui-textarea, ui-time-input, ui-toast,
+    ui-toast-region, ui-toolbar) {
+  :where(p, dl, ul, ol, menu) { margin-block: 1em; }
+  :where(blockquote, figure) { margin: 1em 40px; }
+  :where(dd) { margin-inline-start: 40px; }
+  :where(ul, ol, menu) { padding-inline-start: 40px; list-style-type: disc; }
+  :where(ol) { list-style-type: decimal; }
+  :where(ul, ol, menu) :where(ul, ol, menu) { margin-block: 0; }
+  :where(ul, ol, menu) :where(ul, menu) { list-style-type: circle; }
+  :where(h1, h2, h3, h4, h5, h6) { font-weight: bold; }
+  :where(h1) { font-size: 2em; margin-block: 0.67em; }
+  :where(h2) { font-size: 1.5em; margin-block: 0.83em; }
+  :where(h3) { font-size: 1.17em; margin-block: 1em; }
+  :where(h4) { font-size: 1em; margin-block: 1.33em; }
+  :where(h5) { font-size: 0.83em; margin-block: 1.67em; }
+  :where(h6) { font-size: 0.67em; margin-block: 2.33em; }
+  :where(a:any-link) { color: LinkText; text-decoration-line: underline; }
+  :where(small) { font-size: smaller; }
+  :where(img, svg) { display: inline; vertical-align: baseline; }
+  :where(table) { border-collapse: separate; }
+}
+
+/* --------------------------------------------------------------------------
+   9. Data Tables (Opaque, Tabular Figures, Selectable Rows)
+   -------------------------------------------------------------------------- */
+
+.pfip-table-scroll {
+  overflow-x: auto;
+  /* A sideways swipe at the table's end stays in the table: no browser
+     back gesture. */
+  overscroll-behavior-x: contain;
+  border-radius: var(--radius-surface);
+  border: 1px solid var(--color-divider);
+  background-color: var(--color-surface);
+}
+
+.pfip-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.pfip-table caption {
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.pfip-table thead th {
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  background-color: var(--color-background);
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-divider);
+  white-space: nowrap;
+}
+
+.pfip-table thead th.pfip-num {
+  text-align: right;
+}
+
+.pfip-table tbody tr {
+  position: relative;
+  border-bottom: 1px solid var(--color-divider);
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.pfip-table tbody tr:last-child {
+  border-bottom: 0;
+}
+
+.pfip-table tbody tr.pfip-row--selected {
+  background-color: var(--color-selected);
+}
+
+/* The indicator: a rounded rail on the row's first cell (a cell, unlike a
+   row, is a dependable containing block). It grows from the centre when the
+   row is chosen and folds back when the choice moves on. */
+.pfip-table tbody tr > :first-child {
+  position: relative;
+}
+
+.pfip-table tbody tr > :first-child::before {
+  content: "";
+  position: absolute;
+  left: var(--indicator-inset);
+  top: var(--space-2);
+  bottom: var(--space-2);
+  width: var(--indicator-width);
+  border-radius: var(--radius-pill);
+  background-color: var(--pfip-row-indicator, var(--color-accent));
+  transform: scaleY(0);
+  transition: transform var(--duration-fast) var(--ease-exit);
+  pointer-events: none;
+}
+
+.pfip-table tbody tr:is(.pfip-row--selected, .pfip-row--overdue) > :first-child::before {
+  transform: scaleY(1);
+  transition-duration: var(--duration-surface);
+  transition-timing-function: var(--ease-enter);
+}
+
+.pfip-table tbody td {
+  padding: var(--space-3) var(--space-4);
+  min-height: 2.75rem; /* 44px */
+  vertical-align: middle;
+}
+
+/* Row headers (`<th scope="row">`) read like the first cell, left aligned. */
+.pfip-table tbody th {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  vertical-align: middle;
+  font-weight: 700;
+}
+
+.pfip-table tbody td.pfip-num {
+  text-align: right;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+  white-space: nowrap;
+}
+
+/* Paged list footer: how many rows are loaded and "Carregar mais". */
+.pfip-list-with-more {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.pfip-list-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+}
+
+.pfip-list-more > p {
+  margin: 0;
+}
+
+/* In a table that scrolls sideways, a name column must not be crushed to
+   its longest word: an 85-character account name became nine lines in a
+   25px column. The table scrolls instead. Accounts and positions have their
+   own narrow layout and are left out. */
+@media (max-width: 1023px) {
+  .pfip-table-scroll > .pfip-table:not(.pfip-accounts-list):not(.pfip-positions-table)
+    tbody :is(td, th):not(.pfip-num):not([colspan]):not(:has(> .pfip-badge:only-child)) {
+    min-width: min(11rem, 42vw);
+  }
+}
+
+.pfip-row-select-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: var(--space-1) 0;
+  min-height: 1.5rem;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pfip-row-select-btn[aria-current="true"] {
+  color: var(--color-accent);
+}
+
+.pfip-row--voided {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+/* --------------------------------------------------------------------------
+   10. Detail Panel (Opaque surface, border_indicator, keyed content)
+   -------------------------------------------------------------------------- */
+
+.pfip-detail-panel {
+  position: relative;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-surface);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Rails that mark a block as the chosen one or as a result: the detail
+   panel of the selected row, an upload result, the document beside a batch
+   line, a simulation. Kept clear of the rounded corners. */
+:is(.pfip-detail-panel, .pfip-upload-result, .pfip-doc-viewer, .pfip-sim-card)::before {
+  content: "";
+  position: absolute;
+  left: var(--indicator-inset);
+  top: var(--radius-surface);
+  bottom: var(--radius-surface);
+  width: var(--indicator-width);
+  border-radius: var(--radius-pill);
+  background-color: var(--pfip-rail-color, var(--color-accent));
+  pointer-events: none;
+}
+
+/* On a card, the rail clears the card's wider corners. */
+:is(.pfip-doc-viewer, .pfip-sim-card)::before {
+  top: var(--radius-card);
+  bottom: var(--radius-card);
+}
+
+.pfip-detail-panel::before {
+  transform: scaleY(0);
+  transition: transform var(--duration-fast) var(--ease-exit);
+}
+
+.pfip-detail-panel--selected::before {
+  transform: scaleY(1);
+  transition-duration: var(--duration-surface);
+  transition-timing-function: var(--ease-enter);
+}
+
+.pfip-detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.pfip-detail-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.pfip-detail-effect {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.pfip-detail-origin {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.pfip-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-divider);
+}
+
+.pfip-back-to-row {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .pfip-back-to-row {
+    display: inline-flex;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. AI Prompt Shortcut & Copy Confirmation
+   -------------------------------------------------------------------------- */
+
+.pfip-ai-prompt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.pfip-ai-prompt-box {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--pfip-inner-radius, var(--radius-item));
+  background-color: var(--color-background);
+  border: 1px solid var(--color-divider);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.pfip-ai-prompt-controls {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* --------------------------------------------------------------------------
+   12. Charts Block & Accessible Equivalent Table
+   -------------------------------------------------------------------------- */
+
+.pfip-chart-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  background-color: var(--color-surface);
+}
+
+.pfip-chart-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.pfip-chart-titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.pfip-chart-controls {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.pfip-chart-stage {
+  min-height: 15rem;
+  width: 100%;
+}
+
+pfip-chart {
+  display: block;
+  width: 100%;
+  min-height: 15rem;
+}
+
+.pfip-chart-discreet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 12rem;
+  padding: var(--space-5);
+  border-radius: var(--pfip-inner-radius, var(--radius-item));
+  background-color: var(--color-surface);
+  border: 1px dashed var(--color-divider);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   13. Modal Dialog (Opaque surface over scrim)
+   -------------------------------------------------------------------------- */
+
+.pfip-gleass-dialog {
+  color: var(--color-text);
+}
+
+/* The title and description are Gleass dialog parts, so UI SDK names and
+   describes the pane; the guide's type scale and full-contrast text apply. */
+.pfip-dialog-title {
+  margin: 0;
+}
+
+.pfip-dialog-description {
+  margin-block-start: 0;
+  opacity: 1;
+}
+
+.pfip-dialog-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-block-size: 0;
+  min-inline-size: 0;
+}
+
+.pfip-dialog-header {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.pfip-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  padding: var(--space-1);
+}
+
+.pfip-dialog-body > * {
+  flex-shrink: 0;
+}
+
+.pfip-dialog-actions {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-divider);
+}
+
+/* --------------------------------------------------------------------------
+   14. Live Highlight, Loading Shimmer (<= 5s), Spinner (<= 5s), Discreet Mask
+   -------------------------------------------------------------------------- */
+
+.pfip-highlight {
+  animation: pfip-live-highlight var(--duration-highlight) var(--ease-standard) 1;
+}
+
+/* Shimmer stops after 3 cycles = 4.8s (< 5s WCAG 2.2 Pause/Stop/Hide) */
+.pfip-shimmer {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-navigation);
+}
+
+/* A line of text that has not arrived: the real text, transparent, so it
+   wraps and measures like the content that replaces it. */
+.pfip-skeleton-text {
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  user-select: none;
+}
+
+.pfip-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-surface) 50%,
+    transparent 100%
+  );
+  opacity: 0.6;
+  transform: translateX(-100%);
+  animation: pfip-shimmer-sweep var(--duration-loading) linear 3;
+}
+
+/* Spinner stops after 5 rotations = 5s */
+.pfip-spin {
+  display: inline-flex;
+  animation: pfip-rotate 1000ms linear 5;
+}
+
+.pfip-discreet-mask {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  animation: pfip-fade-in var(--duration-fast) var(--ease-standard);
+}
+
+.pfip-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   15. Keyframes
+   -------------------------------------------------------------------------- */
+
+@keyframes pfip-region-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-distance));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pfip-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pfip-count-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pfip-icon-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pfip-field-error-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem); /* 4px */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Return to the element's own surface, including solid summary cards. */
+@keyframes pfip-live-highlight {
+  from { background-color: var(--color-selected); }
+}
+
+@keyframes pfip-shimmer-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes pfip-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* --------------------------------------------------------------------------
+   16. Reduced Transparency, High Contrast, and No backdrop-filter Fallback
+   -------------------------------------------------------------------------- */
+
+/* Set the material once so it also reaches popovers in the top layer. */
+:is([data-glass-solid="true"], [data-discreet="true"]) {
+  --glass-tint: var(--color-surface);
+  --glass-edge: var(--color-divider);
+  --glass-blur: none;
+  --scrim-blur: none;
+  --scroll-edge-height: 0px;
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root[data-theme] {
+    --glass-tint: var(--color-surface);
+    --glass-edge: var(--color-divider);
+    --glass-blur: none;
+    --scrim-blur: none;
+    --scroll-edge-height: 0px;
+  }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  :root[data-theme] {
+    --glass-tint: var(--color-surface);
+    --glass-edge: var(--color-divider);
+    --glass-blur: none;
+    --scrim-blur: none;
+    --scroll-edge-height: 0px;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root[data-theme] {
+    --color-divider: var(--color-control-border);
+    --color-text-muted: var(--color-text);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   17. Reduced Motion (WCAG 2.2 AA & AAA Animation from Interactions)
+   Keep opacity fades (duration-fast) and live highlight color change.
+   Disable translate, scale, shimmer, spin, and smooth scrolling.
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* The drawer fades in and out in place. */
+  .pfip-drawer {
+    transition: opacity var(--duration-fast) var(--ease-standard);
+  }
+
+  .pfip-drawer-dialog[data-closing="true"] .pfip-drawer {
+    transform: none;
+  }
+
+  .pfip-region,
+  .pfip-count-badge,
+  .pfip-bell-count:not(.pfip-bell-count--pending),
+  .pfip-pending-link--ok .pfip-icon,
+  .pfip-field-error {
+    animation-name: pfip-fade-in;
+    animation-duration: var(--duration-fast);
+    animation-delay: 0ms;
+  }
+
+  .pfip-btn:active:not(:disabled) {
+    transform: none;
+    opacity: 0.8;
+  }
+
+  .pfip-table tbody tr > :first-child::before,
+  .pfip-detail-panel::before {
+    transform: none;
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-standard);
+  }
+
+  .pfip-table tbody tr:is(.pfip-row--selected, .pfip-row--overdue) > :first-child::before,
+  .pfip-detail-panel--selected::before {
+    transform: none;
+    opacity: 1;
+  }
+
+  .pfip-shimmer::after {
+    animation: none;
+    display: none;
+  }
+
+  .pfip-spin {
+    animation: none;
+  }
+
+  .pfip-highlight {
+    animation: pfip-live-highlight var(--duration-highlight) var(--ease-standard) 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   18. Phase 1 Screen Composition Utilities (Tokens Only)
+   -------------------------------------------------------------------------- */
+
+.pfip-page-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.pfip-main > .pfip-page-stack {
+  max-width: var(--page-max-width);
+}
+
+.pfip-overview {
+  container-type: inline-size;
+}
+
+.pfip-overview-summary,
+.pfip-overview-insights {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 62rem) {
+  .pfip-overview-summary {
+    grid-template-columns: minmax(27rem, 0.85fr) minmax(0, 1.15fr);
+  }
+}
+
+.pfip-overview-insights {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  align-items: start;
+}
+
+.pfip-overview-summary > *,
+.pfip-overview-insights > * {
+  min-width: 0;
+}
+
+.pfip-overview-summary .pfip-chart-stage {
+  margin-block: auto;
+}
+
+.pfip-insight-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-block: 1px solid var(--color-divider);
+}
+
+.pfip-insight-metrics > div {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  align-content: start;
+  flex: 1 1 max-content;
+  gap: var(--space-1);
+}
+
+.pfip-insight-metrics .type-metric {
+  color: var(--color-accent);
+  font-size: 1.75rem;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.pfip-overview .pfip-chart-titles p,
+.pfip-alert-preview p {
+  margin: 0;
+}
+
+.pfip-overview .pfip-quality-bar .pfip-badge {
+  white-space: normal;
+  border-radius: var(--radius-item);
+}
+
+.pfip-income-warnings summary {
+  color: var(--color-warning);
+  cursor: pointer;
+  padding-block: var(--space-1);
+}
+
+@media (min-width: 1600px) {
+  .pfip-main > .pfip-page-stack { margin-inline: auto; }
+  .pfip-wide-page { --page-max-width: var(--wide-page-max-width); }
+  .pfip-overview { --page-max-width: var(--overview-max-width); }
+}
+
+.pfip-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.pfip-page-header-titles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+}
+
+/* The "Atualizando" badge of a live update. In the header's flow it wrapped
+   onto a row of its own beside a long subtitle and pushed the page down for
+   as long as the update ran; it floats under the topbar instead. */
+.pfip-page-header > .pfip-badge[role="status"] {
+  position: fixed;
+  top: calc(var(--topbar-offset) + var(--space-2));
+  right: calc(var(--main-margin, var(--space-4)) + var(--space-2) + var(--safe-right));
+  z-index: 39;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+}
+
+.pfip-page-subtitle-row,
+.pfip-quality-bar,
+.pfip-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.pfip-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.pfip-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* A single balance sheet beside the history, with a shared change strip. */
+.pfip-page-header-titles > p { margin: 0; }
+
+.pfip-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: clamp(1rem, 2cqi, 2rem);
+}
+
+.pfip-hero-primary,
+.pfip-hero-investable {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.pfip-hero-secondary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.pfip-hero-investable,
+.pfip-hero .pfip-changes-grid {
+  border-top: 1px solid var(--color-divider);
+  padding-top: var(--space-4);
+}
+
+.pfip-hero .pfip-change-card { padding: 0; }
+
+.pfip-hero .pfip-change-values > .type-ui-bold {
+  font-size: 1.125rem;
+  letter-spacing: -0.015em;
+}
+
+.pfip-hero .pfip-num { text-align: start; }
+
+.pfip-hero-total-link,
+.pfip-hero-metric-link {
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: var(--radius-nested);
+}
+
+.pfip-pending-inline-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.pfip-pending-inline-btn {
+  appearance: none;
+  border: 0;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-warning-surface);
+  color: var(--color-warning);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  cursor: pointer;
+}
+
+.pfip-changes-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.pfip-changes-grid > .pfip-change-card {
+  flex: 1 1 0;
+  min-width: min-content;
+}
+
+.pfip-change-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+}
+
+/* On the page, a change card is a card of its own (ADR 0022). Inside
+   another card it is an inner block. */
+.pfip-card.pfip-change-card {
+  padding: var(--space-4);
+}
+
+.pfip-card:not(.pfip-hero) .pfip-change-card {
+  border-radius: var(--pfip-inner-radius, var(--radius-nested));
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-divider);
+}
+
+.pfip-change-values {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  align-items: flex-start;
+}
+
+.pfip-value-positive {
+  color: var(--color-positive);
+}
+
+.pfip-value-negative {
+  color: var(--color-critical);
+}
+
+.pfip-period-group {
+  max-inline-size: 100%;
+}
+
+.pfip-period-group > ui-segmented-control {
+  max-inline-size: 100%;
+  flex-wrap: wrap;
+}
+
+/* Filter bars */
+.pfip-filter-bar {
+  /* Contain the oversized input lens without clipping focus or top-layer menus. */
+  overflow-x: clip;
+  overflow-clip-margin: var(--space-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-surface);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-divider);
+}
+
+.pfip-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 11.5rem;
+  flex: 1 1 11.5rem;
+}
+
+.pfip-filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Tab panels (Gleass): every tab stays visible; on a narrow screen the strip
+   wraps onto more lines and keeps the selection and the arrow keys. */
+.pfip-tab-panels {
+  inline-size: 100%;
+}
+
+.pfip-tab-strip {
+  flex-wrap: wrap;
+}
+
+/* Info cards, key-value lists, state cards, login card */
+.pfip-info-card,
+.pfip-state-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.pfip-loading-header {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.pfip-skeleton-bar--lg {
+  height: 2.25rem;
+  width: 60%;
+}
+
+.pfip-skeleton-bar--md {
+  height: 1.25rem;
+  width: 85%;
+}
+
+.pfip-skeleton-bar--sm {
+  height: 1.25rem;
+  width: 45%;
+}
+
+.pfip-error-card {
+  align-items: flex-start;
+}
+
+.pfip-error-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.pfip-state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding-top: var(--space-1);
+}
+
+.pfip-kv-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.pfip-kv-row {
+  display: grid;
+  grid-template-columns: minmax(8rem, 11rem) minmax(0, 1fr);
+  gap: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.pfip-database-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.pfip-database-path code {
+  min-width: 0;
+  white-space: pre-wrap;
+  user-select: all;
+}
+
+.pfip-kv-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.pfip-kv-row dt,
+.pfip-kv-row dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.pfip-diff-table td {
+  overflow-wrap: anywhere;
+}
+
+/* Login / Session Expired Screen */
+.pfip-login-wrap {
+  min-height: 100vh;
+  /* The smallest visible height: the centred card never jumps as the
+     browser bar hides. */
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5);
+  background-color: var(--color-background);
+}
+
+.pfip-login-card {
+  width: min(32rem, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+}
+
+.pfip-login-command {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.pfip-code-block {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--pfip-inner-radius, var(--radius-item));
+  background-color: var(--color-navigation);
+  border: 1px solid var(--color-divider);
+  color: var(--color-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 639px) {
+  .pfip-changes-grid {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .pfip-hero .pfip-change-card {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .pfip-hero .pfip-change-values {
+    max-width: 100%;
+    grid-area: 1 / 2 / 3 / 3;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .pfip-hero .pfip-change-values .pfip-badge { white-space: normal; }
+
+  .pfip-hero .pfip-change-card + .pfip-change-card {
+    border-top: 1px solid var(--color-divider);
+    padding-top: var(--space-2);
+  }
+
+  .pfip-change-card {
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .pfip-card.pfip-change-card {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .pfip-change-values {
+    flex-direction: row;
+    align-items: baseline;
+    column-gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+}
+
+.pfip-position-controls {
+  display: contents;
+}
+
+.pfip-mobile-disclosure-toggle.pfip-btn,
+.pfip-position-account {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .pfip-position-controls {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .pfip-mobile-disclosure-toggle.pfip-btn {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .pfip-mobile-disclosure-content {
+    margin-top: var(--space-3);
+  }
+
+  .pfip-mobile-disclosure-content--collapsed {
+    display: none;
+  }
+
+  .pfip-positions-table :is(th, td):is(:nth-child(2), :nth-child(3), :nth-child(4), :nth-child(5), :nth-child(7), :nth-child(8)) {
+    display: none;
+  }
+
+  .pfip-position-kind,
+  .pfip-position-symbol {
+    display: none;
+  }
+
+  .pfip-position-account {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+
+  .pfip-positions-table :is(thead th, tbody td) {
+    padding-inline: var(--space-2);
+  }
+
+  /* Name, value and a status column do not fit 320px once a value reaches
+     eight digits: the status goes under the name (`.pfip-compact-status`)
+     and the amount keeps its full width, never cut or wrapped. */
+  .pfip-positions-table :is(thead th, tbody td):last-child {
+    display: none;
+  }
+
+  .pfip-positions-table .pfip-link {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 1023px) {
+  .pfip-kv-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   19. Phase 2 — Imports, Upload Dropzone, Document Viewer & Batch Review
+   -------------------------------------------------------------------------- */
+
+.pfip-nav-link {
+  justify-content: space-between;
+}
+
+.pfip-nav-label {
+  flex: 1 1 auto;
+}
+
+.pfip-nav-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.375rem;
+  height: 1.375rem;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-selected);
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.pfip-upload-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.pfip-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--pfip-inner-radius, var(--radius-item));
+  background-color: var(--color-background);
+  border: 2px dashed var(--color-control-border);
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.pfip-dropzone--active {
+  border-color: var(--color-accent);
+  background-color: var(--color-selected);
+}
+
+.pfip-upload-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.pfip-upload-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  position: relative;
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-5);
+  border-radius: var(--pfip-inner-radius, var(--radius-surface));
+  background-color: var(--color-background);
+  border: 1px solid var(--color-divider);
+}
+
+.pfip-search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-surface);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-divider);
+}
+
+.pfip-search-input-wrap {
+  flex: 1 1 18rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.pfip-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pfip-search-hit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-item);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-divider);
+}
+
+.pfip-review-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.pfip-doc-viewer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  position: relative;
+}
+
+.pfip-doc-viewer-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.pfip-doc-lines {
+  max-height: 30rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--pfip-inner-radius, var(--radius-item));
+  background-color: var(--color-background);
+  border: 1px solid var(--color-divider);
+  padding: var(--space-2) 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.pfip-doc-line {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  gap: var(--space-2);
+  padding: 0.125rem var(--space-3);
+  border-left: 3px solid transparent;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pfip-doc-line-no {
+  color: var(--color-text-muted);
+  text-align: right;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.pfip-doc-line--highlight {
+  background-color: var(--color-selected);
+  border-left-color: var(--color-accent);
+  font-weight: 700;
+}
+
+.pfip-discreet-doc-mask {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--pfip-inner-radius, var(--radius-item));
+  background-color: var(--color-background);
+  border: 1px solid var(--color-divider);
+}
+
+.pfip-decision-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.pfip-decision-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.pfip-decision-primary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.pfip-return-row-btn {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .pfip-review-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pfip-return-row-btn {
+    display: inline-flex;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   20. Phase 3 — Allocation Bars, Simulations, Cashflow & Markdown Reader
+   -------------------------------------------------------------------------- */
+
+.pfip-alloc-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 10rem;
+}
+
+.pfip-alloc-track {
+  position: relative;
+  height: 1rem;
+  width: 100%;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-navigation);
+  border: 1px solid var(--color-divider);
+  overflow: hidden;
+}
+
+.pfip-alloc-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background-color: var(--color-chart-band);
+  pointer-events: none;
+}
+
+.pfip-alloc-actual {
+  position: absolute;
+  top: 0.1875rem;
+  bottom: 0.1875rem;
+  left: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-chart-primary);
+}
+
+.pfip-alloc-actual--out {
+  background-color: var(--color-warning);
+}
+
+.pfip-alloc-target-mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--color-text);
+  pointer-events: none;
+}
+
+.pfip-sim-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  position: relative;
+  --pfip-rail-color: var(--color-info);
+}
+
+.pfip-sim-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-info-surface);
+  color: var(--color-info);
+  border: 0;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.pfip-cashflow-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-4);
+}
+
+/* Cash flow: keep the month, comparisons and editing controls in separate regions. */
+.pfip-cashflow-summary,
+.pfip-cashflow-month,
+.pfip-cashflow-records,
+.pfip-cashflow-month-kpis,
+.pfip-cashflow-fields {
+  min-width: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.pfip-cashflow-summary,
+.pfip-cashflow-records {
+  align-items: start;
+}
+
+.pfip-cashflow-note.pfip-info-card {
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+}
+
+.pfip-cashflow-note p { margin: 0; }
+
+@media (min-width: 1800px) {
+  .pfip-cashflow-records {
+    grid-template-columns: minmax(0, 1fr) minmax(24rem, 0.43fr);
+  }
+
+  .pfip-cashflow-history :is(thead th, tbody td) {
+    padding-inline: var(--space-3);
+  }
+
+  .pfip-cashflow-history thead th {
+    white-space: normal;
+  }
+}
+
+.pfip-cashflow-month-kpis,
+.pfip-cashflow-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pfip-cashflow-fields > :first-child {
+  grid-column: 1 / -1;
+  max-width: 16rem;
+}
+
+.pfip-cashflow-metric,
+.pfip-allocation-metric {
+  text-align: start;
+  font-size: clamp(1.0625rem, 5.4vw, 1.75rem);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.pfip-cashflow-history :is(th, td) {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 860px) {
+  .pfip-cashflow-month-kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1450px) {
+  .pfip-cashflow-summary {
+    grid-template-columns: minmax(0, 1fr) minmax(19rem, 0.36fr);
+  }
+
+  .pfip-cashflow-summary .pfip-kv-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .pfip-cashflow-history :is(th, td):is(:nth-child(5), :nth-child(7), :nth-child(8)) {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .pfip-cashflow-month-kpis {
+    gap: var(--space-2);
+  }
+
+  .pfip-cashflow-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pfip-cashflow-history :is(th, td):is(:nth-child(2), :nth-child(3)) {
+    display: none;
+  }
+
+  .pfip-cashflow-history :is(thead th, tbody td) {
+    padding-inline: var(--space-2);
+  }
+
+  .pfip-cashflow-history :is(thead th, tbody td).pfip-num {
+    white-space: normal;
+  }
+}
+
+.pfip-cashflow-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.pfip-markdown-reader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.pfip-markdown-reader h1,
+.pfip-markdown-reader h2,
+.pfip-markdown-reader h3,
+.pfip-markdown-reader h4 {
+  margin: var(--space-3) 0 var(--space-1);
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  line-height: 1.3;
+}
+
+.pfip-markdown-reader h1:first-child,
+.pfip-markdown-reader h2:first-child,
+.pfip-markdown-reader h3:first-child {
+  margin-top: 0;
+}
+
+.pfip-markdown-reader p {
+  margin: 0;
+  max-width: 72ch;
+}
+
+.pfip-markdown-reader ul,
+.pfip-markdown-reader ol {
+  margin: 0;
+  padding-left: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: 72ch;
+}
+
+.pfip-markdown-reader blockquote {
+  margin: 0;
+  position: relative;
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-5);
+  background-color: var(--color-background);
+  border-radius: var(--radius-nested);
+  color: var(--color-text-muted);
+}
+
+.pfip-markdown-reader blockquote::before {
+  content: "";
+  position: absolute;
+  left: var(--indicator-inset);
+  top: var(--space-2);
+  bottom: var(--space-2);
+  width: var(--indicator-width);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+}
+
+.pfip-markdown-reader code {
+  padding: 0.125rem var(--space-1);
+  border-radius: var(--radius-nested);
+  background-color: var(--color-navigation);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.875rem;
+}
+
+.pfip-markdown-reader pre {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-nested);
+  background-color: var(--color-navigation);
+  border: 1px solid var(--color-divider);
+  overflow-x: auto;
+}
+
+.pfip-markdown-reader pre code {
+  padding: 0;
+  background-color: transparent;
+}
+
+.pfip-markdown-reader hr {
+  border: 0;
+  border-top: 1px solid var(--color-divider);
+  margin: var(--space-2) 0;
+}
+
+@media (max-width: 1023px) {
+  .pfip-markdown-reader {
+    padding: var(--card-padding);
+  }
+}
+
+/* Fase 4 — Rentabilidade e Proventos */
+.pfip-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--space-4);
+}
+
+/* Amounts of six or more digits must fit the card at any width. */
+.pfip-kpi-grid .pfip-change-card {
+  min-width: 0;
+}
+
+.pfip-kpi-grid .type-metric {
+  font-size: 1.75rem; /* 28px */
+  overflow-wrap: anywhere;
+}
+
+.pfip-warning-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* --------------------------------------------------------------------------
+   21. Phase 6 — Grouped Menu, Risco and Metas
+   -------------------------------------------------------------------------- */
+
+/* Three titled groups, always open (Q-80). */
+.pfip-nav-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.pfip-nav-group-title {
+  margin: 0;
+  /* Group headings align with the leading symbols. */
+  padding: 0 calc(var(--space-2) + var(--space-3)) var(--space-1);
+  font-family: var(--font-sans);
+  font-size: 0.75rem; /* 12px, sentence case like Gleass group labels */
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.pfip-plain-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pfip-plain-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.pfip-subsection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+/* Allocation policy and per-class comparison. */
+.pfip-allocation-policy,
+.pfip-policy-details,
+.pfip-allocation-row {
+  min-width: 0;
+}
+
+.pfip-policy-disclosure > summary {
+  cursor: pointer;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.pfip-policy-details {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.pfip-policy-details .pfip-markdown-reader {
+  padding: var(--card-padding);
+}
+
+.pfip-allocation-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.pfip-allocation-bars.pfip-info-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.pfip-allocation-bars > p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.pfip-allocation-row {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--pfip-inner-radius, var(--radius-item));
+  background: var(--color-background);
+}
+
+.pfip-allocation-row .pfip-section-header {
+  gap: var(--space-2);
+}
+
+.pfip-allocation-measures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+}
+
+.pfip-allocation-measures dd {
+  margin: 0;
+  font-variant-numeric: lining-nums tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1200px) {
+  .pfip-allocation-bars.pfip-info-card,
+  .pfip-policy-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .pfip-policy-details > .pfip-section,
+  .pfip-policy-details > .pfip-ai-prompt {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .pfip-allocation-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .pfip-allocation-summary > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .pfip-allocation-row {
+    padding-inline: var(--space-3);
+  }
+
+  .pfip-allocation-measures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* A row's status badge repeated under its name, for the widths where the
+   status column is hidden (accounts and positions at 600px or less). */
+.pfip-compact-status {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .pfip-compact-status {
+    display: flex;
+    margin-top: var(--space-1);
+  }
+}
+
+/* The accounts directory shares its column guides across institutions. */
+.pfip-accounts-group-row {
+  background: var(--color-surface);
+}
+
+.pfip-table tbody .pfip-accounts-group-row {
+  border-block: 1px solid var(--color-divider);
+}
+
+.pfip-accounts-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+}
+
+.pfip-account-compact {
+  display: none;
+}
+
+@media (max-width: 1199px) {
+  .pfip-accounts-list thead th {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 900px) {
+  .pfip-account-compact {
+    display: grid;
+    gap: var(--space-1);
+    margin-top: var(--space-1);
+  }
+
+  .pfip-accounts-list :is(th, td):is(:nth-child(3), :nth-child(4), :nth-child(5), :nth-child(6)) {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .pfip-accounts-list :is(thead th, tbody td, tbody th) {
+    padding-inline: var(--space-2);
+  }
+
+  /* The status goes under the account name (`.pfip-compact-status`), so the
+     name and an eight-digit amount share the row. A fixed layout here split
+     the free width with the empty columns of the colspan=7 group row and
+     left the name one letter wide. */
+  .pfip-accounts-list :is(thead th, tbody td):last-child {
+    display: none;
+  }
+
+  .pfip-accounts-list .pfip-link {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Phase 7 — Impostos (/tax)
+   --------------------------------------------------------------------------- */
+
+/* An overdue DARF: the indicator bar plus the "Vencido" badge, so color is
+   never the only signal. */
+.pfip-table tbody tr.pfip-row--overdue {
+  background-color: var(--color-critical-surface);
+  --pfip-row-indicator: var(--color-critical);
+}
+
+/* Lines of a category (stocks, ETFs) and the "A conferir" reasons under a row. */
+.pfip-table tbody tr.pfip-tax-subrow th {
+  padding-left: var(--space-5);
+}
+
+.pfip-table tbody tr.pfip-tax-review-row td {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.pfip-tax-review-list {
+  margin: 0;
+}
+
+.pfip-tax-review-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+/* The annual blocks: each one opens and closes. */
+.pfip-tax-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.pfip-tax-block {
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-surface);
+  background-color: var(--color-surface);
+}
+
+.pfip-tax-block-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
+}
+
+.pfip-tax-block[open] > .pfip-tax-block-summary {
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.pfip-tax-block-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+
+/* --------------------------------------------------------------------------
+   Hover and press. A touch screen fakes :hover on tap and keeps it until the
+   next tap, so hover styles exist only for a precise pointer that can hover.
+   Press feedback is :active, which every input has.
+   -------------------------------------------------------------------------- */
+
+@media (hover: hover) and (pointer: fine) {
+  .pfip-nav-link:hover {
+    background-color: var(--color-selected);
+  }
+
+  .pfip-btn--primary:hover:not(:disabled) {
+    filter: brightness(1.06);
+  }
+
+  .pfip-link:hover {
+    text-decoration: underline;
+  }
+
+  /* A selected row and an overdue DARF keep their own colour. */
+  .pfip-table tbody tr:hover:not(.pfip-row--selected, .pfip-row--overdue) {
+    background-color: var(--color-background);
+  }
+
+  .pfip-row-select-btn:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  .pfip-hero-total-link:hover,
+  .pfip-hero-metric-link:hover {
+    color: var(--color-accent);
+  }
+
+  .pfip-pending-inline-btn:hover {
+    text-decoration: underline;
+  }
+}
+
+.pfip-nav-link:active {
+  background-color: var(--color-selected);
+  color: var(--color-accent);
+  transition-duration: 0s;
+}
+
+.pfip-row-select-btn:active,
+.pfip-hero-total-link:active,
+.pfip-hero-metric-link:active {
+  color: var(--color-accent);
+}
+
+.pfip-pending-inline-btn:active,
+.pfip-link:active {
+  text-decoration: underline;
+}

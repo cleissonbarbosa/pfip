@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc e91f6cebbfc87ccef41c74355b5a1d0350a59458e4bd8a5bef8a0c8852de47dc # shrinks to ops = [Op { month: 7, day: 19, asset: 3, buy: false, quantity: 7, price_cents: 100 }, Op { month: 1, day: 1, asset: 5, buy: true, quantity: 260, price_cents: 100 }, Op { month: 1, day: 1, asset: 3, buy: true, quantity: 22, price_cents: 7353 }, Op { month: 4, day: 1, asset: 3, buy: false, quantity: 30, price_cents: 100 }, Op { month: 7, day: 1, asset: 5, buy: false, quantity: 88, price_cents: 10343 }, Op { month: 1, day: 1, asset: 3, buy: true, quantity: 382, price_cents: 2438 }]

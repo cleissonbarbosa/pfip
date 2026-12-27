@@ -1,0 +1,112 @@
+{
+  "gaps": [
+    {
+      "from": "2026-01-01",
+      "missing_days": 310,
+      "to": "2026-11-06"
+    },
+    {
+      "from": "2026-11-08",
+      "missing_days": 22,
+      "to": "2026-11-29"
+    },
+    {
+      "from": "2026-12-01",
+      "missing_days": 5,
+      "to": "2026-12-05"
+    }
+  ],
+  "granularity": "day",
+  "points": [
+    {
+      "daily_flow": {
+        "amount": "0.00",
+        "currency": "BRL"
+      },
+      "date": "2025-12-31",
+      "investable": {
+        "amount": "27000.00",
+        "currency": "BRL"
+      },
+      "missing_count": 0,
+      "net_worth": {
+        "amount": "40000.00",
+        "currency": "BRL"
+      },
+      "oldest_data": "2026-10-15",
+      "stale_count": 1
+    },
+    {
+      "daily_flow": {
+        "amount": "0.00",
+        "currency": "BRL"
+      },
+      "date": "2026-11-07",
+      "investable": {
+        "amount": "29200.00",
+        "currency": "BRL"
+      },
+      "missing_count": 0,
+      "net_worth": {
+        "amount": "44200.00",
+        "currency": "BRL"
+      },
+      "oldest_data": "2026-10-15",
+      "stale_count": 1
+    },
+    {
+      "daily_flow": {
+        "amount": "500.00",
+        "currency": "BRL"
+      },
+      "date": "2026-11-30",
+      "investable": {
+        "amount": "30500.00",
+        "currency": "BRL"
+      },
+      "missing_count": 0,
+      "net_worth": {
+        "amount": "45500.00",
+        "currency": "BRL"
+      },
+      "oldest_data": "2026-10-15",
+      "stale_count": 1
+    },
+    {
+      "daily_flow": {
+        "amount": "0.00",
+        "currency": "BRL"
+      },
+      "date": "2026-12-06",
+      "investable": {
+        "amount": "31300.00",
+        "currency": "BRL"
+      },
+      "missing_count": 0,
+      "net_worth": {
+        "amount": "46300.00",
+        "currency": "BRL"
+      },
+      "oldest_data": "2026-10-15",
+      "stale_count": 1
+    },
+    {
+      "daily_flow": {
+        "amount": "0.00",
+        "currency": "BRL"
+      },
+      "date": "2026-12-07",
+      "investable": {
+        "amount": "31698.30",
+        "currency": "BRL"
+      },
+      "missing_count": 0,
+      "net_worth": {
+        "amount": "46698.30",
+        "currency": "BRL"
+      },
+      "oldest_data": "2026-10-15",
+      "stale_count": 1
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "pfip",
+  "version": "0.1.0",
+  "description": "Conecta o Claude Code ao servidor MCP local do PFIP, a plataforma pessoal de inteligência financeira.",
+  "author": {
+    "name": "cleisson barbosa"
+  },
+  "repository": "https://github.com/cleissonbarbosa/pfip",
+  "license": "AGPL-3.0-or-later",
+  "keywords": ["mcp", "finanças", "patrimônio"],
+  "userConfig": {
+    "token": {
+      "type": "string",
+      "title": "Token do PFIP",
+      "description": "Token de cliente criado com `pfip token create --name claude-code`. O Claude Code o guarda como segredo; ele não fica nos arquivos do plugin.",
+      "sensitive": true,
+      "required": true
+    },
+    "port": {
+      "type": "string",
+      "title": "Porta do serviço",
+      "description": "Porta em que o `pfip serve` escuta em 127.0.0.1, a mesma do `config.toml`.",
+      "default": "7341"
+    }
+  }
+}

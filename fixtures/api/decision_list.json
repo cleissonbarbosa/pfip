@@ -1,0 +1,21 @@
+{
+  "items": [
+    {
+      "body": "Seguir a simulacao: priorizar renda fixa, que esta abaixo da banda.",
+      "context": {
+        "amount": "2000.00",
+        "policy_version": 2
+      },
+      "created_at": "2026-12-07T12:00:00Z",
+      "created_by": "claude-code",
+      "date": "2026-12-07",
+      "id": 1,
+      "report_id": 1,
+      "review_on": "2027-01-05",
+      "title": "Aporte sintetico de dezembro"
+    }
+  ],
+  "page": {
+    "next_cursor": null
+  }
+}

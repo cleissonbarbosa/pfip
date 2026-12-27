@@ -1,0 +1,275 @@
+{
+  "as_of": "2026-12-07",
+  "benchmarks": [
+    {
+      "available": true,
+      "code": "CDI",
+      "coverage_to": "2026-12-07",
+      "difference_pp": "0.51",
+      "label": "CDI",
+      "note": null,
+      "return_pct": "0.08"
+    },
+    {
+      "available": false,
+      "code": "IPCA",
+      "coverage_to": null,
+      "difference_pp": null,
+      "label": "IPCA",
+      "note": "Nenhum mês inteiro de IPCA no período.",
+      "return_pct": null
+    },
+    {
+      "available": true,
+      "code": "IBOV",
+      "coverage_to": "2026-12-07",
+      "difference_pp": "-0.91",
+      "label": "Ibovespa",
+      "note": null,
+      "return_pct": "1.50"
+    }
+  ],
+  "breakdown": {
+    "by_account": [
+      {
+        "end_value": "9219.50",
+        "id": 1,
+        "name": "Carteira B3 Exemplo",
+        "start_value": "3651.60",
+        "twr_pct": "4.47",
+        "warnings": [
+          "partial_valuation"
+        ]
+      },
+      {
+        "end_value": "12470.00",
+        "id": 2,
+        "name": "Conta Internacional Exemplo",
+        "start_value": "0.00",
+        "twr_pct": "0.00",
+        "warnings": [
+          "partial_valuation"
+        ]
+      },
+      {
+        "end_value": "15000.00",
+        "id": 3,
+        "name": "Reserva FGTS Exemplo",
+        "start_value": "15000.00",
+        "twr_pct": "0.00",
+        "warnings": []
+      }
+    ],
+    "by_class": [
+      {
+        "end_value": "0.00",
+        "id": 2,
+        "name": "Renda fixa",
+        "start_value": "0.00",
+        "twr_pct": null,
+        "warnings": [
+          "partial_valuation"
+        ]
+      },
+      {
+        "end_value": "3799.50",
+        "id": 3,
+        "name": "Ações Brasil",
+        "start_value": "3651.60",
+        "twr_pct": "4.47",
+        "warnings": []
+      },
+      {
+        "end_value": "5420.00",
+        "id": 4,
+        "name": "FIIs e Fiagros",
+        "start_value": "0.00",
+        "twr_pct": null,
+        "warnings": [
+          "partial_valuation"
+        ]
+      },
+      {
+        "end_value": "12470.00",
+        "id": 5,
+        "name": "Exterior",
+        "start_value": "0.00",
+        "twr_pct": "0.00",
+        "warnings": [
+          "partial_valuation"
+        ]
+      }
+    ]
+  },
+  "effective_from": "2026-12-03",
+  "end_value": "36689.50",
+  "from": "2026-12-03",
+  "mwr": {
+    "annual_pct": null,
+    "period_pct": null,
+    "status": "no_solution"
+  },
+  "net_flows": "-15.00",
+  "periods": [
+    {
+      "cdi_pct": null,
+      "from": "2026-11-30",
+      "ipca_pct": null,
+      "period": "month",
+      "real_return_pct": null,
+      "to": "2026-12-07",
+      "twr_pct": "0.59"
+    },
+    {
+      "cdi_pct": null,
+      "from": "2025-12-31",
+      "ipca_pct": null,
+      "period": "ytd",
+      "real_return_pct": null,
+      "to": "2026-12-07",
+      "twr_pct": "0.59"
+    },
+    {
+      "cdi_pct": null,
+      "from": "2025-12-07",
+      "ipca_pct": null,
+      "period": "12m",
+      "real_return_pct": null,
+      "to": "2026-12-07",
+      "twr_pct": null
+    },
+    {
+      "cdi_pct": null,
+      "from": "2024-12-07",
+      "ipca_pct": null,
+      "period": "24m",
+      "real_return_pct": null,
+      "to": "2026-12-07",
+      "twr_pct": null
+    },
+    {
+      "cdi_pct": null,
+      "from": "2023-12-07",
+      "ipca_pct": null,
+      "period": "36m",
+      "real_return_pct": null,
+      "to": "2026-12-07",
+      "twr_pct": null
+    },
+    {
+      "cdi_pct": "0.08",
+      "from": "2026-12-03",
+      "ipca_pct": null,
+      "period": "inception",
+      "real_return_pct": null,
+      "to": "2026-12-07",
+      "twr_pct": "0.59"
+    }
+  ],
+  "quality": {
+    "as_of": "2026-12-07",
+    "incomplete_history": [
+      {
+        "account_id": 2,
+        "account_name": "Conta Internacional Exemplo",
+        "reason": "Conta sem data de histórico completo."
+      },
+      {
+        "account_id": 3,
+        "account_name": "Reserva FGTS Exemplo",
+        "reason": "Conta sem data de histórico completo."
+      }
+    ],
+    "missing": [
+      {
+        "account_id": 1,
+        "account_name": "Carteira B3 Exemplo",
+        "asset_id": 5,
+        "asset_name": "CDB Banco Horizonte 110% CDI",
+        "reason": "Posição sem valor no retrato da data."
+      }
+    ],
+    "oldest_data": "2026-08-15",
+    "stale": [
+      {
+        "account_id": 3,
+        "account_name": "Reserva FGTS Exemplo",
+        "age_days": 114,
+        "asset_id": 1,
+        "asset_name": "Saldo — Reserva FGTS Exemplo",
+        "last_date": "2026-08-15",
+        "reason": "Valor desatualizado no retrato da data."
+      }
+    ]
+  },
+  "real_return_pct": null,
+  "result": "162.90",
+  "scope": {
+    "id": null,
+    "kind": "portfolio"
+  },
+  "series": [
+    {
+      "benchmarks": {
+        "CDI": "0.00",
+        "IBOV": "0.00"
+      },
+      "date": "2026-12-03",
+      "portfolio_pct": "0.00"
+    },
+    {
+      "benchmarks": {
+        "CDI": "0.04",
+        "IBOV": "0.50"
+      },
+      "date": "2026-12-04",
+      "portfolio_pct": "0.16"
+    },
+    {
+      "benchmarks": {
+        "CDI": "0.04",
+        "IBOV": "0.50"
+      },
+      "date": "2026-12-05",
+      "portfolio_pct": "0.21"
+    },
+    {
+      "benchmarks": {
+        "CDI": "0.04",
+        "IBOV": "0.50"
+      },
+      "date": "2026-12-06",
+      "portfolio_pct": "0.21"
+    },
+    {
+      "benchmarks": {
+        "CDI": "0.08",
+        "IBOV": "1.50"
+      },
+      "date": "2026-12-07",
+      "portfolio_pct": "0.59"
+    }
+  ],
+  "start_value": "18651.60",
+  "to": "2026-12-07",
+  "twr_annualized_pct": null,
+  "twr_pct": "0.59",
+  "warnings": [
+    {
+      "code": "benchmark_unavailable",
+      "message": "Referência IPCA indisponível: Nenhum mês inteiro de IPCA no período."
+    },
+    {
+      "code": "incomplete_history",
+      "message": "Histórico incompleto no período para: Conta Internacional Exemplo, Reserva FGTS Exemplo. A rentabilidade pode não refletir operações anteriores ao histórico completo."
+    },
+    {
+      "code": "partial_valuation",
+      "message": "4 passo(s) com posições sem valor, que ficaram fora da TWR e do resultado para não virar ganho ou perda. A MWR usa os valores totais das pontas e pode ficar distorcida."
+    },
+    {
+      "code": "balance_accounts_declared",
+      "message": "O recorte inclui contas de saldo: o resultado delas vem dos valores declarados, sem decomposição por ativo."
+    }
+  ]
+}

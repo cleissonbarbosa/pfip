@@ -1,0 +1,150 @@
+{
+  "categories": [
+    {
+      "category": "exchange_common",
+      "exempt_gain_brl": "0",
+      "exemption": {
+        "applied": false,
+        "limit_brl": "20000",
+        "sales_total_brl": "0"
+      },
+      "lines": [
+        {
+          "exempt": false,
+          "line": "stocks",
+          "result_brl": "0",
+          "sales_total_brl": "0"
+        },
+        {
+          "exempt": false,
+          "line": "etf_bdr",
+          "result_brl": "0",
+          "sales_total_brl": "0"
+        }
+      ],
+      "loss_after_brl": "0",
+      "loss_before_brl": "0",
+      "loss_used_brl": "0",
+      "needs_review": false,
+      "rate_pct": "15",
+      "result_brl": "0",
+      "review_reasons": [],
+      "sales_total_brl": "0",
+      "tax_base_brl": "0",
+      "tax_brl": "0"
+    },
+    {
+      "category": "day_trade",
+      "exempt_gain_brl": "0",
+      "loss_after_brl": "0",
+      "loss_before_brl": "0",
+      "loss_used_brl": "0",
+      "needs_review": false,
+      "rate_pct": "20",
+      "result_brl": "0",
+      "review_reasons": [],
+      "sales_total_brl": "0",
+      "tax_base_brl": "0",
+      "tax_brl": "0"
+    },
+    {
+      "category": "fii_fiagro",
+      "exempt_gain_brl": "0",
+      "loss_after_brl": "0",
+      "loss_before_brl": "0",
+      "loss_used_brl": "0",
+      "needs_review": false,
+      "rate_pct": "20",
+      "result_brl": "80.00",
+      "review_reasons": [],
+      "sales_total_brl": "1100.00",
+      "tax_base_brl": "80.00",
+      "tax_brl": "16.00"
+    },
+    {
+      "category": "crypto",
+      "exempt_gain_brl": "0",
+      "exemption": {
+        "applied": false,
+        "limit_brl": "35000",
+        "sales_total_brl": "0"
+      },
+      "loss_after_brl": "0",
+      "loss_before_brl": "0",
+      "loss_used_brl": "0",
+      "needs_review": false,
+      "rate_pct": "15",
+      "reporting": {
+        "exceeded": false,
+        "limit_brl": "35000",
+        "note": "Soma compras, vendas e recompensas em autocustódia e em corretoras estrangeiras. Transferências não têm valor no lançamento e ficam fora da soma. A declaração mensal é feita por você, no sistema da Receita.",
+        "operations_total_brl": "0"
+      },
+      "result_brl": "0",
+      "review_reasons": [],
+      "sales_total_brl": "0",
+      "tax_base_brl": "0",
+      "tax_brl": "0"
+    }
+  ],
+  "closed": true,
+  "crypto_tax_due_brl": "0",
+  "darfs": [
+    {
+      "amount_brl": "16.00",
+      "balance_brl": "16.00",
+      "carried_in_brl": "0",
+      "due_date": "2026-12-30",
+      "label": "Renda variável na bolsa",
+      "overdue": false,
+      "paid_brl": "0",
+      "payments": [],
+      "period": "2026-11",
+      "revenue_code": "6015",
+      "status": "due",
+      "tax": "exchange",
+      "total_brl": "16.00"
+    }
+  ],
+  "disclaimer": "Apuração de apoio, calculada a partir dos lançamentos registrados. Confira com os informes de rendimentos, as notas de corretagem e o seu contador antes de pagar ou declarar. A plataforma não entrega declaração nem emite DARF.",
+  "exchange_tax_brl": "16.00",
+  "exchange_tax_due_brl": "16.00",
+  "irrf": {
+    "balance_after_brl": "0",
+    "balance_before_brl": "0",
+    "expected_brl": "0",
+    "recorded_brl": "0",
+    "used_brl": "0"
+  },
+  "month": "2026-11",
+  "needs_review": false,
+  "operations": {
+    "count": 1,
+    "items": [
+      {
+        "account_id": 1,
+        "asset": "XPTO11",
+        "asset_id": 3,
+        "asset_kind": "fii",
+        "category": "fii_fiagro",
+        "cost_brl": "1020.00",
+        "date": "2026-11-18",
+        "day_trade": false,
+        "entry_id": 10,
+        "fees_brl": "0",
+        "quantity": "10",
+        "result_brl": "80.00",
+        "sale_brl": "1100.00"
+      }
+    ],
+    "truncated": false
+  },
+  "review_reasons": [],
+  "rule_set": {
+    "id": "br-2026-07",
+    "valid_from": "2026-07-01",
+    "valid_to": null,
+    "verified_on": "2026-12-09",
+    "verified_through": 2026
+  }
+}

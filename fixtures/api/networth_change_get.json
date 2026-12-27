@@ -1,0 +1,48 @@
+{
+  "available": true,
+  "change": "18037.90",
+  "change_pct": "96.71",
+  "components": {
+    "asset_result": "18052.90",
+    "cash_change": "0.00",
+    "fx_effect": "0.00",
+    "net_contributions": "-15.00",
+    "revaluation": "0.00"
+  },
+  "end_net_worth": "36689.50",
+  "from": "2026-12-03",
+  "quality": {
+    "as_of": "2026-12-07",
+    "incomplete_history": [],
+    "missing": [
+      {
+        "account_id": 1,
+        "account_name": "Carteira B3 Exemplo",
+        "asset_id": 5,
+        "asset_name": "CDB Banco Horizonte 110% CDI",
+        "reason": "Posição sem valor no retrato da data."
+      }
+    ],
+    "oldest_data": "2026-08-15",
+    "stale": [
+      {
+        "account_id": 3,
+        "account_name": "Reserva FGTS Exemplo",
+        "age_days": 114,
+        "asset_id": 1,
+        "asset_name": "Saldo — Reserva FGTS Exemplo",
+        "last_date": "2026-08-15",
+        "reason": "Valor desatualizado no retrato da data."
+      }
+    ]
+  },
+  "reason": null,
+  "start_net_worth": "18651.60",
+  "to": "2026-12-07",
+  "warnings": [
+    {
+      "code": "partial_valuation",
+      "message": "4 posição(ões) sem valor no retrato de partida ou de chegada contam como zero naquela ponta: o valor que elas ganham ou perdem no período entra no resultado dos ativos."
+    }
+  ]
+}

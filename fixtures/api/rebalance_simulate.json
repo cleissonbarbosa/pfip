@@ -1,0 +1,102 @@
+{
+  "as_of": "2026-12-07",
+  "classes": [
+    {
+      "allocation_class_id": 2,
+      "buy_amount_brl": "9598.61",
+      "class_code": "renda_fixa",
+      "class_name": "Renda fixa",
+      "current_value_brl": "0",
+      "deviation_after_pct": "-0.36",
+      "deviation_before_pct": "-45",
+      "estimated_tax_brl": "0",
+      "non_adjustable_by_sale": false,
+      "pct_after": "44.64",
+      "pct_before": "0",
+      "sell_amount_brl": "0",
+      "sellable_value_brl": "0",
+      "status_before": "underweight",
+      "target_pct": "45"
+    },
+    {
+      "allocation_class_id": 3,
+      "buy_amount_brl": "1596.00",
+      "class_code": "acoes_br",
+      "class_name": "Ações Brasil",
+      "current_value_brl": "3799.50",
+      "deviation_after_pct": "0.09",
+      "deviation_before_pct": "-7.48",
+      "estimated_tax_brl": "0",
+      "non_adjustable_by_sale": false,
+      "pct_after": "25.09",
+      "pct_before": "17.52",
+      "sell_amount_brl": "0",
+      "sellable_value_brl": "3799.50",
+      "status_before": "underweight",
+      "target_pct": "25"
+    },
+    {
+      "allocation_class_id": 4,
+      "buy_amount_brl": "0",
+      "class_code": "fiis",
+      "class_name": "FIIs e Fiagros",
+      "current_value_brl": "5420.00",
+      "deviation_after_pct": "0.13",
+      "deviation_before_pct": "9.99",
+      "estimated_tax_brl": "25.58",
+      "non_adjustable_by_sale": false,
+      "pct_after": "15.13",
+      "pct_before": "24.99",
+      "sell_amount_brl": "2166.58",
+      "sellable_value_brl": "5420.00",
+      "status_before": "overweight",
+      "target_pct": "15"
+    },
+    {
+      "allocation_class_id": 5,
+      "buy_amount_brl": "0",
+      "class_code": "exterior",
+      "class_name": "Exterior",
+      "current_value_brl": "12470.00",
+      "deviation_after_pct": "0.13",
+      "deviation_before_pct": "42.49",
+      "estimated_tax_brl": "162.97",
+      "non_adjustable_by_sale": false,
+      "pct_after": "15.13",
+      "pct_before": "57.49",
+      "sell_amount_brl": "9216.58",
+      "sellable_value_brl": "12470.00",
+      "status_before": "overweight",
+      "target_pct": "15"
+    }
+  ],
+  "estimated_tax_brl": "188.55",
+  "investable_total_brl": "21689.50",
+  "mode": "to_target",
+  "months_of_contribution_equivalent": null,
+  "policy_version": 2,
+  "quality": {
+    "as_of": "2026-12-07",
+    "incomplete_history": [],
+    "missing": [
+      {
+        "account_id": 1,
+        "account_name": "Carteira B3 Exemplo",
+        "asset_id": 5,
+        "asset_name": "CDB Banco Horizonte 110% CDI",
+        "reason": "Posição de renda fixa sem dados de curva (termos ou índices) nem valor declarado.",
+        "threshold_days": 35
+      }
+    ],
+    "oldest_data": "2026-12-04",
+    "stale": []
+  },
+  "tax_estimate_available": true,
+  "tax_estimate_partial": false,
+  "tax_not_estimated": [],
+  "tax_note": "Estimativa: a diferença entre a apuração de imposto com as vendas simuladas e sem elas, com a venda de cada classe distribuída entre as posições vendáveis na proporção do valor. As compras já descontam o imposto. Não é apuração.",
+  "total_abs_deviation_after_pct": "0.71",
+  "total_abs_deviation_before_pct": "104.96",
+  "total_buy_brl": "11194.61",
+  "total_sell_brl": "11383.16"
+}

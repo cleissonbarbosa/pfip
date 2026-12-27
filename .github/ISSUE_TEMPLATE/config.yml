@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Falha de segurança
+    url: https://github.com/cleissonbarbosa/pfip/security/advisories/new
+    about: Relate em particular, e não numa issue pública.
+  - name: Problemas comuns
+    url: https://github.com/cleissonbarbosa/pfip/blob/main/docs/arquitetura/operacao.md#problemas-comuns
+    about: Causas e soluções dos problemas mais frequentes.

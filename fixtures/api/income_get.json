@@ -1,0 +1,202 @@
+{
+  "as_of": "2026-12-07",
+  "by_asset": [
+    {
+      "asset_id": 2,
+      "class_code": "acoes_br",
+      "cost_brl": "3325.00",
+      "gross": "45.00",
+      "income_12m": "40.50",
+      "name": "Companhia Exemplo ON",
+      "net": "40.50",
+      "symbol": "ABCD3",
+      "value_brl": "3799.50",
+      "yield_on_cost_pct": "1.22",
+      "yield_on_value_pct": "1.07"
+    },
+    {
+      "asset_id": 3,
+      "class_code": "fiis",
+      "cost_brl": "5100.00",
+      "gross": "40.00",
+      "income_12m": "40.00",
+      "name": "Fundo Imobiliario Exemplo FII",
+      "net": "40.00",
+      "symbol": "XPTO11",
+      "value_brl": "5420.00",
+      "yield_on_cost_pct": "0.78",
+      "yield_on_value_pct": "0.74"
+    }
+  ],
+  "by_class": [
+    {
+      "allocation_class_id": 3,
+      "class_code": "acoes_br",
+      "gross": "45.00",
+      "income_12m": "40.50",
+      "name": "Ações Brasil",
+      "net": "40.50",
+      "yield_on_cost_pct": "1.22",
+      "yield_on_value_pct": "1.07"
+    },
+    {
+      "allocation_class_id": 4,
+      "class_code": "fiis",
+      "gross": "40.00",
+      "income_12m": "40.00",
+      "name": "FIIs e Fiagros",
+      "net": "40.00",
+      "yield_on_cost_pct": "0.78",
+      "yield_on_value_pct": "0.74"
+    }
+  ],
+  "by_month": [
+    {
+      "by_type": [],
+      "gross": "0.00",
+      "month": "2025-12",
+      "net": "0.00"
+    },
+    {
+      "by_type": [],
+      "gross": "0.00",
+      "month": "2026-01",
+      "net": "0.00"
+    },
+    {
+      "by_type": [],
+      "gross": "0.00",
+      "month": "2026-02",
+      "net": "0.00"
+    },
+    {
+      "by_type": [],
+      "gross": "0.00",
+      "month": "2026-03",
+      "net": "0.00"
+    },
+    {
+      "by_type": [],
+      "gross": "0.00",
+      "month": "2026-04",
+      "net": "0.00"
+    },
+    {
+      "by_type": [],
+      "gross": "0.00",
+      "month": "2026-05",
+      "net": "0.00"
+    },
+    {
+      "by_type": [],
+      "gross": "0.00",
+      "month": "2026-06",
+      "net": "0.00"
+    },
+    {
+      "by_type": [],
+      "gross": "0.00",
+      "month": "2026-07",
+      "net": "0.00"
+    },
+    {
+      "by_type": [],
+      "gross": "0.00",
+      "month": "2026-08",
+      "net": "0.00"
+    },
+    {
+      "by_type": [],
+      "gross": "0.00",
+      "month": "2026-09",
+      "net": "0.00"
+    },
+    {
+      "by_type": [],
+      "gross": "0.00",
+      "month": "2026-10",
+      "net": "0.00"
+    },
+    {
+      "by_type": [
+        {
+          "gross": "30.00",
+          "net": "25.50",
+          "type": "jcp"
+        },
+        {
+          "gross": "40.00",
+          "net": "40.00",
+          "type": "fund_distribution"
+        }
+      ],
+      "gross": "70.00",
+      "month": "2026-11",
+      "net": "65.50"
+    },
+    {
+      "by_type": [
+        {
+          "gross": "15.00",
+          "net": "15.00",
+          "type": "dividend"
+        }
+      ],
+      "gross": "15.00",
+      "month": "2026-12",
+      "net": "15.00"
+    }
+  ],
+  "from": "2025-12-08",
+  "income_12m": "80.50",
+  "low_confidence_average": true,
+  "monthly_avg_12m": "6.71",
+  "quality": {
+    "as_of": "2026-12-07",
+    "incomplete_history": [
+      {
+        "account_id": 2,
+        "account_name": "Conta Internacional Exemplo",
+        "reason": "Histórico completo não cobre os últimos 12 meses."
+      },
+      {
+        "account_id": 3,
+        "account_name": "Reserva FGTS Exemplo",
+        "reason": "Histórico completo não cobre os últimos 12 meses."
+      }
+    ],
+    "missing": [
+      {
+        "account_id": 1,
+        "account_name": "Carteira B3 Exemplo",
+        "asset_id": 5,
+        "asset_name": "CDB Banco Horizonte 110% CDI",
+        "reason": "Posição sem valor: o rendimento sobre o valor deste ativo não é calculado.",
+        "threshold_days": 35
+      }
+    ],
+    "oldest_data": "2026-08-15",
+    "stale": [
+      {
+        "account_id": 3,
+        "account_name": "Reserva FGTS Exemplo",
+        "age_days": 114,
+        "asset_id": 1,
+        "asset_name": "Saldo — Reserva FGTS Exemplo",
+        "last_date": "2026-08-15",
+        "reason": "Valor desatualizado.",
+        "threshold_days": 100
+      }
+    ]
+  },
+  "to": "2026-12-07",
+  "total_gross": "85.00",
+  "total_net": "80.50",
+  "total_withheld": "4.50",
+  "warnings": [
+    {
+      "code": "incomplete_history",
+      "message": "Menos de 12 meses de histórico completo em: Conta Internacional Exemplo, Reserva FGTS Exemplo. A média mensal tem baixa confiança."
+    }
+  ]
+}

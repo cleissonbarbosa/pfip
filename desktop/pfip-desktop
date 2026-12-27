@@ -1,0 +1,459 @@
+#!/usr/bin/python3
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import time
+import warnings
+
+try:
+    import gi
+
+    gi.require_version("Gtk", "3.0")
+    from gi.repository import Gio, GLib, Gtk, Pango
+except (ImportError, ValueError):
+    sys.exit("PFIP requer PyGObject e GTK 3 no Python do sistema.")
+
+
+TITLE = "PFIP"
+APP_ID = "io.github.cleissonbarbosa.PFIP"
+SOURCE_ICON = Path(__file__).resolve().parent.parent / "web/priv/static/pfip-icon-glass.png"
+START_TIMEOUT = 30
+STOP_TIMEOUT = 15
+CLI_TIMEOUT = 5
+ACTIONS = (("open", "Abrir dashboard"), ("start", "Iniciar servidor"),
+           ("stop", "Parar servidor"), ("restart", "Reiniciar servidor"))
+
+# The solid variant follows GTK's light, dark and high-contrast palettes.
+WINDOW_STYLE = b"""
+#pfip .service {
+    padding: 20px;
+    border-radius: 24px;
+    background-color: @theme_base_color;
+    color: @theme_text_color;
+    border: 1px solid alpha(@theme_fg_color, 0.18);
+}
+#pfip .service .title {
+    font-size: 1.5em;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+#pfip .commands button, #pfip .quit {
+    border-radius: 999px;
+    min-height: 32px;
+    padding: 4px 14px;
+    font-weight: 600;
+}
+#pfip .commands .suggested-action {
+    min-height: 40px;
+}
+"""
+
+STATUS_LABELS = {
+    "checking": ("Verificando o serviço", "content-loading-symbolic", ""),
+    "starting": ("Aguardando o serviço", "content-loading-symbolic", ""),
+    "ready": ("Em execução", "emblem-ok-symbolic", "Iniciado pelo aplicativo."),
+    "external": ("Em execução", "emblem-ok-symbolic", "Gerenciado pelo terminal ou pelo sistema."),
+    "stopped": ("Parado", "media-playback-stop-symbolic", ""),
+    "conflict": ("Conflito de porta", "dialog-warning-symbolic",
+                 "A porta configurada está em uso ou o serviço usa outra configuração."),
+    "unknown": ("Estado indeterminado", "dialog-warning-symbolic",
+                "O serviço do ambiente selecionado não pôde ser identificado."),
+    "uninitialized": ("Ambiente não inicializado", "dialog-warning-symbolic",
+                      "Execute pfip init nesse ambiente e volte ao aplicativo."),
+    "invalid_config": ("Configuração inválida", "dialog-error-symbolic",
+                       "Confira o arquivo config.toml do ambiente."),
+    "failed": ("Falha no serviço", "dialog-error-symbolic", ""),
+}
+
+OPERATION_LABELS = {
+    "start": "Iniciando servidor",
+    "stop": "Parando servidor",
+    "restart": "Reiniciando servidor",
+    "exit": "Parando servidor para sair",
+    "open": "Abrindo dashboard",
+}
+
+
+def run_cli(binary, *args):
+    # Output may contain a one-time login URL, so keep it in memory and never relay it to logs.
+    return subprocess.run(
+        [binary, *args], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL, timeout=CLI_TIMEOUT, check=True, text=True,
+        env={**os.environ, "TOKIO_WORKER_THREADS": "1"},
+    ).stdout.strip()
+
+
+def get_status(binary):
+    return json.loads(run_cli(binary, "desktop-info"))
+
+
+def get_login_url(binary):
+    url = run_cli(binary, "open", "--desktop")
+    if not re.fullmatch(r"http://127\.0\.0\.1:[0-9]{1,5}/login\?code=[0-9a-f]{64}", url):
+        raise ValueError("Invalid dashboard URL")
+    return url
+
+
+class Desktop(Gtk.Application):
+    def __init__(self, binary, status):
+        super().__init__(application_id=f"{APP_ID}.e{status['environment_id']}")
+        self.binary = binary
+        self.status = status
+        self.window = None
+        self.child = None
+        self.stop_requested = False
+        self.operation = None
+        self.deadline = None
+        self.message = ""
+        self.worker = ThreadPoolExecutor(max_workers=1)
+        self.probe = None
+        self.browser_request = None
+        self.next_probe = time.monotonic()
+        self.rendered = None
+
+    def do_activate(self):
+        if self.window is None:
+            if SOURCE_ICON.is_file():
+                self.brand_icon = Gio.FileIcon.new(Gio.File.new_for_path(str(SOURCE_ICON)))
+            else:
+                self.brand_icon = Gio.ThemedIcon.new_from_names([APP_ID, "network-server"])
+            self.build_window()
+            self.build_tray()
+            self.render()
+            self.timer = GLib.timeout_add(250, self.tick)
+        self.show_window()
+
+    def build_window(self):
+        self.window = Gtk.ApplicationWindow(application=self, title=TITLE)
+        self.window.set_name("pfip")
+        style = Gtk.CssProvider()
+        style.load_from_data(WINDOW_STYLE)
+        Gtk.StyleContext.add_provider_for_screen(
+            self.window.get_screen(), style, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
+        )
+        self.window.set_default_size(520, 310)
+        if isinstance(self.brand_icon, Gio.FileIcon):
+            self.window.set_icon_from_file(str(SOURCE_ICON))
+        else:
+            self.window.set_icon_name(APP_ID)
+        self.window.connect("delete-event", self.close_window)
+
+        header = Gtk.HeaderBar(title=TITLE, show_close_button=True)
+        quit_button = Gtk.Button(label="Sair")
+        quit_button.get_style_context().add_class("quit")
+        quit_button.connect("clicked", self.request_exit)
+        header.pack_end(quit_button)
+        self.window.set_titlebar(header)
+        self.quit_button = quit_button
+
+        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16, border_width=20)
+        self.window.add(content)
+
+        row = Gtk.Box(spacing=16)
+        row.get_style_context().add_class("service")
+        self.status_icon = Gtk.Image()
+        row.pack_start(self.status_icon, False, False, 0)
+        overview = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        self.status_label = Gtk.Label(xalign=0)
+        self.status_label.get_style_context().add_class("title")
+        overview.pack_start(self.status_label, False, False, 0)
+        environment = Gtk.Label(label=self.status["environment"], xalign=0, wrap=True)
+        environment.set_line_wrap_mode(Pango.WrapMode.WORD_CHAR)
+        environment.get_style_context().add_class("dim-label")
+        overview.pack_start(environment, False, False, 0)
+        row.pack_start(overview, True, True, 0)
+        content.pack_start(row, True, True, 0)
+
+        self.detail = Gtk.Label(xalign=0, wrap=True)
+        self.detail.set_line_wrap_mode(Pango.WrapMode.WORD_CHAR)
+        self.detail.set_no_show_all(True)
+        overview.pack_start(self.detail, False, False, 0)
+
+        commands = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        commands.get_style_context().add_class("commands")
+        buttons = Gtk.Box(spacing=8, homogeneous=True)
+        self.window_actions = {}
+        for action, label in ACTIONS:
+            button = Gtk.Button(label=label)
+            button.connect("clicked", self.activate_action, action)
+            if action == "open":
+                commands.pack_start(button, False, False, 0)
+            else:
+                buttons.pack_start(button, True, True, 0)
+            self.window_actions[action] = button
+        commands.pack_start(buttons, False, False, 0)
+        content.pack_end(commands, False, False, 0)
+
+    def build_tray(self):
+        # X11 panels embed GtkStatusIcon. Keep the window reachable if the panel has no tray.
+        self.tray = Gtk.StatusIcon.new_from_gicon(self.brand_icon)
+        self.tray.set_title(TITLE)
+        self.tray.connect("activate", self.show_window)
+        self.tray.connect("popup-menu", self.popup_menu)
+        self.tray.connect("notify::embedded", self.tray_changed)
+        self.menu = Gtk.Menu()
+        self.menu_status = Gtk.MenuItem()
+        self.menu_status.set_sensitive(False)
+        self.menu.append(self.menu_status)
+        self.menu.append(Gtk.SeparatorMenuItem())
+        self.add_menu_item("Mostrar janela", self.show_window)
+        self.tray_actions = {}
+        for action, label in ACTIONS:
+            self.tray_actions[action] = self.add_menu_item(label, self.activate_action, action)
+        self.menu.append(Gtk.SeparatorMenuItem())
+        self.tray_exit = self.add_menu_item("Sair", self.request_exit)
+        self.menu.show_all()
+
+    def add_menu_item(self, label, callback, *args):
+        item = Gtk.MenuItem(label=label)
+        item.connect("activate", callback, *args)
+        self.menu.append(item)
+        return item
+
+    def popup_menu(self, tray, button, timestamp):
+        self.menu.popup(None, None, Gtk.StatusIcon.position_menu, tray, button, timestamp)
+
+    def show_window(self, *_):
+        self.window.show_all()
+        self.window.present()
+
+    def close_window(self, *_):
+        if self.tray.is_embedded():
+            self.window.hide()
+        else:
+            self.window.iconify()
+        return True
+
+    def tray_changed(self, *_):
+        if not self.tray.is_embedded() and not self.window.get_visible():
+            self.show_window()
+
+    def state(self):
+        state = self.status["state"]
+        if state == "ready" and (self.child is None or self.status.get("pid") != self.child.pid):
+            return "external"
+        if state == "stopped" and self.message:
+            return "failed"
+        return state
+
+    def available_actions(self):
+        state = self.state()
+        busy = self.operation is not None
+        return {
+            "open": not busy and state in ("ready", "external"),
+            "start": not busy and self.child is None and state in ("stopped", "failed"),
+            "stop": not busy and self.child is not None,
+            "restart": not busy and self.child is not None and state == "ready",
+        }
+
+    def render(self):
+        label, icon, hint = STATUS_LABELS[self.state()]
+        if self.operation:
+            label = OPERATION_LABELS[self.operation]
+            icon = "content-loading-symbolic"
+            hint = ""
+        message = self.message or hint
+        actions = self.available_actions()
+        presentation = (label, icon, message, actions)
+        if self.rendered == presentation:
+            return
+        self.rendered = presentation
+        self.status_label.set_text(label)
+        self.detail.set_text(message)
+        self.detail.set_visible(bool(message))
+        self.status_icon.set_from_icon_name(icon, Gtk.IconSize.DIALOG)
+        self.menu_status.set_label(label)
+        self.tray.set_tooltip_text(f"{TITLE} — {label}")
+        emblem = Gio.Emblem.new(Gio.ThemedIcon.new(icon))
+        self.tray.set_from_gicon(Gio.EmblemedIcon.new(self.brand_icon, emblem))
+        for action, available in actions.items():
+            self.window_actions[action].set_sensitive(available)
+            self.tray_actions[action].set_sensitive(available)
+        primary = "open" if self.state() in ("ready", "external") else "start"
+        for action in ("open", "start"):
+            context = self.window_actions[action].get_style_context()
+            if action == primary:
+                context.add_class("suggested-action")
+            else:
+                context.remove_class("suggested-action")
+        self.quit_button.set_sensitive(not self.operation)
+        self.tray_exit.set_sensitive(not self.operation)
+
+    def activate_action(self, _widget, action):
+        if not self.available_actions()[action]:
+            return
+        self.message = ""
+        if action == "start":
+            self.start_server()
+        elif action == "open":
+            self.operation = "open"
+            self.browser_request = self.worker.submit(get_login_url, self.binary)
+        else:
+            self.stop_server(action)
+        self.render()
+
+    def start_server(self):
+        try:
+            self.child = subprocess.Popen(
+                [self.binary, "serve"], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL, start_new_session=True,
+            )
+        except OSError:
+            self.operation = None
+            self.show_error("Não foi possível iniciar o executável pfip.")
+            return
+        self.operation = "start"
+        self.deadline = time.monotonic() + START_TIMEOUT
+        self.probe = None
+        self.next_probe = time.monotonic()
+
+    def stop_server(self, operation):
+        if self.child is None:
+            return
+        try:
+            self.child.terminate()
+        except OSError:
+            self.show_error("Não foi possível solicitar o encerramento do servidor.")
+            return
+        self.stop_requested = True
+        self.operation = operation
+        self.deadline = time.monotonic() + STOP_TIMEOUT
+
+    def request_exit(self, *_):
+        if self.operation:
+            return
+        if self.child is None:
+            self.quit()
+            return
+        dialog = Gtk.MessageDialog(
+            transient_for=self.window, modal=True, message_type=Gtk.MessageType.QUESTION,
+            text="Parar o servidor e sair do PFIP?",
+        )
+        dialog.add_button("Cancelar", Gtk.ResponseType.CANCEL)
+        dialog.add_button("Parar e sair", Gtk.ResponseType.ACCEPT)
+        dialog.set_default_response(Gtk.ResponseType.CANCEL)
+        self.show_window()
+        response = dialog.run()
+        dialog.destroy()
+        if response == Gtk.ResponseType.ACCEPT:
+            if self.child is None:
+                self.quit()
+                return
+            self.stop_server("exit")
+            self.render()
+
+    def reap_server(self):
+        if self.child is None:
+            return
+        code = self.child.poll()
+        if code is None:
+            return
+        operation = self.operation
+        stop_requested = self.stop_requested
+        self.stop_requested = False
+        self.child = None
+        self.status = {**self.status, "state": "checking"}
+        self.probe = None
+        self.next_probe = time.monotonic()
+        if operation != "open":
+            self.operation = None
+            self.deadline = None
+        if code != 0:
+            self.show_error(f"O servidor encerrou com código {code}. Confira os registros de execução ou rode pfip doctor.")
+        elif operation == "restart":
+            self.start_server()
+        elif operation == "exit":
+            self.quit()
+        elif stop_requested:
+            self.message = ""
+        else:
+            self.show_error("O servidor foi encerrado.")
+
+    def update_status(self, now):
+        if self.probe and self.probe.done():
+            try:
+                self.status = self.probe.result()
+            except (OSError, ValueError, subprocess.SubprocessError):
+                self.status = {**self.status, "state": "unknown"}
+            self.probe = None
+            self.next_probe = now + (0.25 if self.operation == "start" else 1)
+        if not self.probe and now >= self.next_probe:
+            self.probe = self.worker.submit(get_status, self.binary)
+        if self.operation == "start" and self.state() == "ready":
+            self.operation = None
+            self.deadline = None
+            self.message = ""
+
+    def finish_open(self):
+        try:
+            url = self.browser_request.result()
+        except (OSError, ValueError, subprocess.SubprocessError):
+            self.show_error("Não foi possível preparar a abertura do dashboard. Confira se o servidor está em execução.")
+        else:
+            try:
+                context = self.window.get_display().get_app_launch_context()
+                opened = Gio.AppInfo.launch_default_for_uri(url, context)
+            except GLib.Error:
+                opened = False
+            if not opened:
+                self.show_error("Não foi possível abrir o navegador padrão. Confira a configuração do navegador no sistema.")
+        self.browser_request = None
+        self.operation = None
+
+    def tick(self):
+        self.reap_server()
+        now = time.monotonic()
+        self.update_status(now)
+        if self.browser_request and self.browser_request.done():
+            self.finish_open()
+        if self.deadline is not None and now >= self.deadline:
+            verb = "iniciar" if self.operation == "start" else "parar"
+            self.operation = None
+            self.deadline = None
+            self.show_error(f"O servidor excedeu o tempo de espera para {verb}. Confira o estado antes de tentar novamente.")
+        self.render()
+        return GLib.SOURCE_CONTINUE
+
+    def show_error(self, message):
+        self.message = message
+        self.show_window()
+
+    def do_shutdown(self):
+        if self.window is not None:
+            GLib.source_remove(self.timer)
+            self.tray.set_visible(False)
+        self.worker.shutdown(wait=False, cancel_futures=True)
+        Gtk.Application.do_shutdown(self)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Opera o servidor local do PFIP.")
+    parser.add_argument("--pfip", metavar="CAMINHO", help="Executável do CLI do PFIP")
+    args = parser.parse_args()
+    binary = args.pfip or os.environ.get("PFIP_BIN") or shutil.which("pfip")
+    binary = Path(binary or Path.home() / ".cargo/bin/pfip").expanduser().absolute()
+    try:
+        status = get_status(binary)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        message = "Não foi possível consultar o CLI. Instale um executável pfip da mesma versão e confira seu caminho."
+        if Gtk.init_check()[0]:
+            error = Gtk.MessageDialog(message_type=Gtk.MessageType.ERROR, buttons=Gtk.ButtonsType.CLOSE, text=message)
+            error.run()
+            error.destroy()
+        else:
+            print(message, file=sys.stderr)
+        return 1
+    with warnings.catch_warnings():
+        warnings.filterwarnings("ignore", category=DeprecationWarning, message=r"Gtk\.(StatusIcon|Menu\.popup).*")
+        return Desktop(binary, status).run([sys.argv[0]])
+
+
+if __name__ == "__main__":
+    GLib.set_prgname("pfip-desktop")
+    raise SystemExit(main())

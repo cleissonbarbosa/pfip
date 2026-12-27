@@ -1,0 +1,10 @@
+Transactions
+User,Usuario Ficticio,00000000-0000-0000-0000-000000000000
+
+Timestamp,Transaction Type,Asset,Quantity Transacted,Spot Price Currency,Spot Price at Transaction,Subtotal,Total (inclusive of fees and/or spread),Fees and/or Spread,Notes
+2026-11-02T10:15:00Z,Buy,BTCD,0.10000000,USD,$60000.00,$6000.00,$6045.00,$45.00,Bought 0.10000000 BTCD for $6045.00 USD
+2026-11-05T14:20:00Z,Convert,BTCD,0.05000000,USD,$62000.00,$3100.00,$3100.00,$0.00,Converted 0.05000000 BTCD to 1.25000000 ETHD
+2026-11-10T09:00:00Z,Rewards Income,ETHD,0.01500000,USD,$2500.00,$37.50,$37.50,$0.00,Received 0.01500000 ETHD staking reward
+2026-11-12T16:45:00Z,Sell,BTCD,0.02000000,USD,$65000.00,$1300.00,$1285.00,$15.00,Sold 0.02000000 BTCD for $1285.00 USD
+2026-11-15T11:30:00Z,Receive,USDDEMO,500.00,USD,$1.00,$500.00,$500.00,$0.00,Received 500.00 USDDEMO from external wallet
+2026-11-18T18:05:00Z,Send,USDDEMO,200.00,USD,$1.00,$200.00,$200.50,$0.50,Sent 200.00 USDDEMO to self-custody wallet

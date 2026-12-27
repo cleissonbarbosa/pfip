@@ -1,0 +1,21 @@
+{
+  "items": [
+    {
+      "entity_id": 5,
+      "entity_type": "ledger_entry",
+      "score_rank": 20,
+      "snippet": "Ajuste de bonificacao ficticia",
+      "title": "adjustment em 2026-11-12"
+    },
+    {
+      "entity_id": 1,
+      "entity_type": "document",
+      "score_rank": 10,
+      "snippet": "…,Ativo,Quantidade,Preco,Notas\n2026-12-05,Compra,ABCD3,10,37.00,Aporte mensal Companhia Exemplo ON\n2026-12-06,Compra,NOVO3,20,15.50,Entrada inicial e bonificacao",
+      "title": "extrato-b3-exemplo-2026.csv"
+    }
+  ],
+  "normalized_query": "bonificacao",
+  "query": "bonificação",
+  "total": 2
+}

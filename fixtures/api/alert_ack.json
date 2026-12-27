@@ -1,0 +1,24 @@
+{
+  "alert": {
+    "body": "Falhou nas últimas 2 execuções seguidas. Veja o erro em Sistema.",
+    "created_at": "2026-12-07T12:00:00Z",
+    "data": {
+      "consecutive_failures": 2,
+      "routine": "backup"
+    },
+    "id": 7,
+    "kind": "routine_failed",
+    "seen_at": "2026-12-07T12:00:00Z",
+    "severity": "urgent",
+    "status": "seen",
+    "subject": {
+      "kind": "routine",
+      "label": "backup",
+      "ref": "backup"
+    },
+    "title": "A rotina backup falhou",
+    "updated_at": "2026-12-07T12:00:00Z"
+  },
+  "audit_id": 29,
+  "dry_run": false
+}

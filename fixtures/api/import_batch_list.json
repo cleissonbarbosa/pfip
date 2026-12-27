@@ -1,0 +1,95 @@
+{
+  "items": [
+    {
+      "created_at": "2026-12-07T12:00:00Z",
+      "created_by": "ai:claude-code",
+      "document_id": 2,
+      "id": 2,
+      "new_assets": [],
+      "period_end": "2026-12-07",
+      "period_start": "2026-12-01",
+      "status": "validated",
+      "validation": {
+        "blockers": [],
+        "opening_replacements": [],
+        "reconciliations": [],
+        "unresolved_divergence": false,
+        "valid_for_commit": true,
+        "warnings": [
+          {
+            "code": "no_declared_position",
+            "message": "O documento não informou posição final declarada; não foi possível realizar conferência de posição.",
+            "severity": "warning"
+          }
+        ]
+      }
+    },
+    {
+      "created_at": "2026-12-07T12:00:00Z",
+      "created_by": "ai:claude-code",
+      "document_id": 1,
+      "id": 1,
+      "new_assets": [
+        {
+          "asset_ref": "NOVO3",
+          "currency": "BRL",
+          "identifiers": {},
+          "kind": "stock_br",
+          "name": "Nova Empresa Exemplo ON",
+          "price_source": "brapi",
+          "reserved": false,
+          "symbol": "NOVO3",
+          "terms": {}
+        }
+      ],
+      "period_end": "2026-12-07",
+      "period_start": "2026-06-15",
+      "status": "draft",
+      "validation": {
+        "blockers": [
+          {
+            "code": "position_mismatch",
+            "field": "quantity",
+            "message": "Divergência na conferência de posição para 'NOVO3' (conta #1) em 2026-12-07: esperado 20, declarado 25 (diferença -5).",
+            "severity": "blocker"
+          }
+        ],
+        "opening_replacements": [],
+        "reconciliations": [
+          {
+            "account_id": 1,
+            "asset_id": 2,
+            "asset_ref": "ABCD3",
+            "date": "2026-12-07",
+            "declared_quantity": "112",
+            "difference": "0",
+            "expected_quantity": "112",
+            "matches": true
+          },
+          {
+            "account_id": 1,
+            "asset_ref": "NOVO3",
+            "date": "2026-12-07",
+            "declared_quantity": "25",
+            "difference": "-5",
+            "expected_quantity": "20",
+            "matches": false
+          }
+        ],
+        "unresolved_divergence": false,
+        "valid_for_commit": false,
+        "warnings": [
+          {
+            "code": "probable_duplicate",
+            "line_no": 3,
+            "message": "Linha 3: duplicata provável detectada (mesma impressão digital (fingerprint)); ignorada na confirmação salvo liberação explícita.",
+            "severity": "warning"
+          }
+        ]
+      }
+    }
+  ],
+  "page": {
+    "next_cursor": null
+  }
+}

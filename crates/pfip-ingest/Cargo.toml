@@ -1,0 +1,26 @@
+[package]
+name = "pfip-ingest"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+pfip-domain.workspace = true
+pfip-app.workspace = true
+rust_decimal.workspace = true
+jiff.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+calamine.workspace = true
+csv.workspace = true
+zip.workspace = true
+sha2.workspace = true
+hex.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio.workspace = true

@@ -1,0 +1,193 @@
+{
+  "batch": {
+    "created_at": "2026-12-07T12:00:00Z",
+    "created_by": "ai:claude-code",
+    "document_id": 1,
+    "id": 1,
+    "new_assets": [
+      {
+        "asset_ref": "NOVO3",
+        "currency": "BRL",
+        "identifiers": {},
+        "kind": "stock_br",
+        "name": "Nova Empresa Exemplo ON",
+        "price_source": "brapi",
+        "reserved": false,
+        "symbol": "NOVO3",
+        "terms": {}
+      }
+    ],
+    "period_end": "2026-12-07",
+    "period_start": "2026-06-15",
+    "status": "draft",
+    "validation": {
+      "blockers": [
+        {
+          "code": "position_mismatch",
+          "field": "quantity",
+          "message": "Divergência na conferência de posição para 'NOVO3' (conta #1) em 2026-12-07: esperado 20, declarado 25 (diferença -5).",
+          "severity": "blocker"
+        }
+      ],
+      "opening_replacements": [],
+      "reconciliations": [
+        {
+          "account_id": 1,
+          "asset_id": 2,
+          "asset_ref": "ABCD3",
+          "date": "2026-12-07",
+          "declared_quantity": "112",
+          "difference": "0",
+          "expected_quantity": "112",
+          "matches": true
+        },
+        {
+          "account_id": 1,
+          "asset_ref": "NOVO3",
+          "date": "2026-12-07",
+          "declared_quantity": "25",
+          "difference": "-5",
+          "expected_quantity": "20",
+          "matches": false
+        }
+      ],
+      "unresolved_divergence": false,
+      "valid_for_commit": false,
+      "warnings": [
+        {
+          "code": "probable_duplicate",
+          "line_no": 3,
+          "message": "Linha 3: duplicata provável detectada (mesma impressão digital (fingerprint)); ignorada na confirmação salvo liberação explícita.",
+          "severity": "warning"
+        }
+      ]
+    }
+  },
+  "declared_positions": [
+    {
+      "account_id": 1,
+      "asset_ref": "ABCD3",
+      "batch_id": 1,
+      "date": "2026-12-07",
+      "id": 1,
+      "quantity": "112"
+    },
+    {
+      "account_id": 1,
+      "asset_ref": "NOVO3",
+      "batch_id": 1,
+      "date": "2026-12-07",
+      "id": 2,
+      "quantity": "25"
+    }
+  ],
+  "document": {
+    "account_id": 1,
+    "filename": "extrato-b3-exemplo-2026.csv",
+    "id": 1,
+    "kind": "trade_statement",
+    "mime": "text/csv",
+    "period_end": "2026-12-07",
+    "period_start": "2026-12-01",
+    "registered_at": "2026-12-07T12:00:00Z",
+    "registered_by": "dashboard",
+    "sha256": "af123d89034d4ceb34c15abde49d5ab9dc250e6cda5e6908a75bcbbafc18e20b",
+    "size_bytes": 170,
+    "text": "Data,Tipo,Ativo,Quantidade,Preco,Notas\n2026-12-05,Compra,ABCD3,10,37.00,Aporte mensal Companhia Exemplo ON\n2026-12-06,Compra,NOVO3,20,15.50,Entrada inicial e bonificacao"
+  },
+  "entries": [
+    {
+      "batch_id": 1,
+      "id": 1,
+      "issues": [],
+      "line_no": 1,
+      "payload": {
+        "account_id": 1,
+        "asset_id": 2,
+        "currency": "BRL",
+        "date": "2026-12-05",
+        "fees": "2.50",
+        "gross_amount": "370.00",
+        "net_amount": "372.50",
+        "notes": "Compra mensal sintetica",
+        "quantity": "10",
+        "source": "import",
+        "type": "buy",
+        "unit_price": "37.00"
+      },
+      "source_ref": "linha 2",
+      "status": "pending"
+    },
+    {
+      "batch_id": 1,
+      "id": 2,
+      "issues": [],
+      "line_no": 2,
+      "payload": {
+        "account_id": 1,
+        "asset_ref": "NOVO3",
+        "currency": "BRL",
+        "date": "2026-12-06",
+        "gross_amount": "310.00",
+        "net_amount": "310.00",
+        "notes": "Entrada inicial ativo novo sintetico",
+        "quantity": "20",
+        "source": "import",
+        "type": "buy",
+        "unit_price": "15.50"
+      },
+      "source_ref": "linha 3",
+      "status": "pending"
+    },
+    {
+      "batch_id": 1,
+      "id": 3,
+      "issues": [
+        {
+          "code": "probable_duplicate",
+          "line_no": 3,
+          "message": "Linha 3: duplicata provável detectada (mesma impressão digital (fingerprint)); ignorada na confirmação salvo liberação explícita.",
+          "severity": "warning"
+        }
+      ],
+      "line_no": 3,
+      "payload": {
+        "account_id": 1,
+        "asset_id": 2,
+        "currency": "BRL",
+        "date": "2026-06-15",
+        "fees": "5.00",
+        "gross_amount": "3250.00",
+        "net_amount": "3255.00",
+        "notes": "Duplicata provavel sintetica",
+        "quantity": "100",
+        "source": "import",
+        "type": "buy",
+        "unit_price": "32.50"
+      },
+      "source_ref": "linha 4",
+      "status": "duplicate"
+    },
+    {
+      "batch_id": 1,
+      "id": 4,
+      "issues": [],
+      "line_no": 4,
+      "payload": {
+        "account_id": 1,
+        "asset_id": 3,
+        "currency": "BRL",
+        "date": "2026-12-06",
+        "gross_amount": "540.00",
+        "net_amount": "540.00",
+        "notes": "Linha excluida manualmente",
+        "quantity": "5",
+        "source": "import",
+        "type": "buy",
+        "unit_price": "108.00"
+      },
+      "source_ref": "linha 5",
+      "status": "excluded"
+    }
+  ]
+}

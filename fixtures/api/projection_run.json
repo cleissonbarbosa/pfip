@@ -1,0 +1,451 @@
+{
+  "as_of": "2026-12-07",
+  "assumptions_used": {
+    "derived_monthly_contribution_brl": "1607.46",
+    "sources": {
+      "contribution_growth": "default",
+      "expected_real_return": "policy",
+      "expected_volatility": "policy",
+      "goods_real_growth": "missing",
+      "inflation": "policy",
+      "monthly_contribution": "derived",
+      "scenarios": "policy",
+      "withdrawal_rate": "policy"
+    },
+    "values": {
+      "expected_real_return": {
+        "acoes_br": "6",
+        "exterior": "5.5",
+        "fiis": "5",
+        "renda_fixa": "4.5"
+      },
+      "expected_volatility": {
+        "acoes_br": "20",
+        "exterior": "16",
+        "fiis": "15",
+        "renda_fixa": "2"
+      },
+      "inflation": "4",
+      "scenarios": {
+        "pessimistic": {
+          "expected_real_return": {
+            "acoes_br": "3",
+            "exterior": "3",
+            "fiis": "2.5",
+            "renda_fixa": "3"
+          }
+        }
+      },
+      "withdrawal_rate": "4"
+    }
+  },
+  "granularity": "year",
+  "include_goods": false,
+  "months": 120,
+  "quality": {
+    "as_of": "2026-12-07",
+    "incomplete_history": [],
+    "missing": [],
+    "oldest_data": "2026-12-04",
+    "stale": []
+  },
+  "scenarios": [
+    {
+      "annual_return_pct": "5.10",
+      "contribution_growth_pct": "0.00",
+      "goals": [
+        {
+          "date": null,
+          "goal_id": 1,
+          "month": null,
+          "name": "Entrada do apartamento",
+          "target_brl": "500000.00",
+          "unavailable": {
+            "code": "not_reached",
+            "message": "A projeção não alcança a meta dentro do horizonte."
+          }
+        },
+        {
+          "date": null,
+          "goal_id": 2,
+          "month": null,
+          "name": "Independencia financeira",
+          "target_brl": "2730000.00",
+          "unavailable": {
+            "code": "not_reached",
+            "message": "A projeção não alcança a meta dentro do horizonte."
+          }
+        }
+      ],
+      "inflation_pct": "4",
+      "monthly_contribution_brl": "1607.46",
+      "name": "base",
+      "points": [
+        {
+          "contributed": "0.00",
+          "date": "2026-12-07",
+          "earned": "0.00",
+          "goods": "0.00",
+          "investable": "31701.90",
+          "month": 0,
+          "nominal": "31701.90",
+          "real": "31701.90"
+        },
+        {
+          "contributed": "19289.50",
+          "date": "2027-12-07",
+          "earned": "2063.64",
+          "goods": "0.00",
+          "investable": "53055.04",
+          "month": 12,
+          "nominal": "55177.24",
+          "real": "53055.04"
+        },
+        {
+          "contributed": "38579.00",
+          "date": "2028-12-07",
+          "earned": "5216.29",
+          "goods": "0.00",
+          "investable": "75497.19",
+          "month": 24,
+          "nominal": "81657.76",
+          "real": "75497.19"
+        },
+        {
+          "contributed": "57868.50",
+          "date": "2029-12-07",
+          "earned": "9513.49",
+          "goods": "0.00",
+          "investable": "99083.89",
+          "month": 36,
+          "nominal": "111455.90",
+          "real": "99083.89"
+        },
+        {
+          "contributed": "77158.00",
+          "date": "2030-12-07",
+          "earned": "15013.61",
+          "goods": "0.00",
+          "investable": "123873.51",
+          "month": 48,
+          "nominal": "144914.49",
+          "real": "123873.51"
+        },
+        {
+          "contributed": "96447.50",
+          "date": "2031-12-07",
+          "earned": "21778.00",
+          "goods": "0.00",
+          "investable": "149927.40",
+          "month": 60,
+          "nominal": "182409.61",
+          "real": "149927.40"
+        },
+        {
+          "contributed": "115737.00",
+          "date": "2032-12-07",
+          "earned": "29871.14",
+          "goods": "0.00",
+          "investable": "177310.04",
+          "month": 72,
+          "nominal": "224353.77",
+          "real": "177310.04"
+        },
+        {
+          "contributed": "135026.50",
+          "date": "2033-12-07",
+          "earned": "39360.80",
+          "goods": "0.00",
+          "investable": "206089.20",
+          "month": 84,
+          "nominal": "271199.32",
+          "real": "206089.20"
+        },
+        {
+          "contributed": "154316.00",
+          "date": "2034-12-07",
+          "earned": "50318.19",
+          "goods": "0.00",
+          "investable": "236336.09",
+          "month": 96,
+          "nominal": "323442.26",
+          "real": "236336.09"
+        },
+        {
+          "contributed": "173605.50",
+          "date": "2035-12-07",
+          "earned": "62818.17",
+          "goods": "0.00",
+          "investable": "268125.57",
+          "month": 108,
+          "nominal": "381626.29",
+          "real": "268125.57"
+        },
+        {
+          "contributed": "192895.00",
+          "date": "2036-12-07",
+          "earned": "76939.42",
+          "goods": "0.00",
+          "investable": "301536.32",
+          "month": 120,
+          "nominal": "446347.41",
+          "real": "301536.32"
+        }
+      ]
+    },
+    {
+      "annual_return_pct": "2.92",
+      "contribution_growth_pct": "0.00",
+      "goals": [
+        {
+          "date": null,
+          "goal_id": 1,
+          "month": null,
+          "name": "Entrada do apartamento",
+          "target_brl": "500000.00",
+          "unavailable": {
+            "code": "not_reached",
+            "message": "A projeção não alcança a meta dentro do horizonte."
+          }
+        },
+        {
+          "date": null,
+          "goal_id": 2,
+          "month": null,
+          "name": "Independencia financeira",
+          "target_brl": "2730000.00",
+          "unavailable": {
+            "code": "not_reached",
+            "message": "A projeção não alcança a meta dentro do horizonte."
+          }
+        }
+      ],
+      "inflation_pct": "4",
+      "monthly_contribution_brl": "1607.46",
+      "name": "pessimistic",
+      "points": [
+        {
+          "contributed": "0.00",
+          "date": "2026-12-07",
+          "earned": "0.00",
+          "goods": "0.00",
+          "investable": "31701.90",
+          "month": 0,
+          "nominal": "31701.90",
+          "real": "31701.90"
+        },
+        {
+          "contributed": "19289.50",
+          "date": "2027-12-07",
+          "earned": "1184.53",
+          "goods": "0.00",
+          "investable": "52175.93",
+          "month": 12,
+          "nominal": "54262.97",
+          "real": "52175.93"
+        },
+        {
+          "contributed": "38579.00",
+          "date": "2028-12-07",
+          "earned": "2967.93",
+          "goods": "0.00",
+          "investable": "73248.83",
+          "month": 24,
+          "nominal": "79225.94",
+          "real": "73248.83"
+        },
+        {
+          "contributed": "57868.50",
+          "date": "2029-12-07",
+          "earned": "5367.72",
+          "goods": "0.00",
+          "investable": "94938.12",
+          "month": 36,
+          "nominal": "106792.47",
+          "real": "94938.12"
+        },
+        {
+          "contributed": "77158.00",
+          "date": "2030-12-07",
+          "earned": "8401.91",
+          "goods": "0.00",
+          "investable": "117261.81",
+          "month": 48,
+          "nominal": "137179.73",
+          "real": "117261.81"
+        },
+        {
+          "contributed": "96447.50",
+          "date": "2031-12-07",
+          "earned": "12089.07",
+          "goods": "0.00",
+          "investable": "140238.47",
+          "month": 60,
+          "nominal": "170621.54",
+          "real": "140238.47"
+        },
+        {
+          "contributed": "115737.00",
+          "date": "2032-12-07",
+          "earned": "16448.30",
+          "goods": "0.00",
+          "investable": "163887.20",
+          "month": 72,
+          "nominal": "207369.59",
+          "real": "163887.20"
+        },
+        {
+          "contributed": "135026.50",
+          "date": "2033-12-07",
+          "earned": "21499.25",
+          "goods": "0.00",
+          "investable": "188227.65",
+          "month": 84,
+          "nominal": "247694.75",
+          "real": "188227.65"
+        },
+        {
+          "contributed": "154316.00",
+          "date": "2034-12-07",
+          "earned": "27262.17",
+          "goods": "0.00",
+          "investable": "213280.07",
+          "month": 96,
+          "nominal": "291888.50",
+          "real": "213280.07"
+        },
+        {
+          "contributed": "173605.50",
+          "date": "2035-12-07",
+          "earned": "33757.86",
+          "goods": "0.00",
+          "investable": "239065.26",
+          "month": 108,
+          "nominal": "340264.41",
+          "real": "239065.26"
+        },
+        {
+          "contributed": "192895.00",
+          "date": "2036-12-07",
+          "earned": "41007.78",
+          "goods": "0.00",
+          "investable": "265604.68",
+          "month": 120,
+          "nominal": "393159.80",
+          "real": "265604.68"
+        }
+      ]
+    }
+  ],
+  "simulation": {
+    "bands": [
+      {
+        "date": "2026-12-07",
+        "month": 0,
+        "p10": "31701.90",
+        "p50": "31701.90",
+        "p90": "31701.90"
+      },
+      {
+        "date": "2027-12-07",
+        "month": 12,
+        "p10": "49424.43",
+        "p50": "53139.39",
+        "p90": "56169.23"
+      },
+      {
+        "date": "2028-12-07",
+        "month": 24,
+        "p10": "69847.22",
+        "p50": "75556.27",
+        "p90": "81011.58"
+      },
+      {
+        "date": "2029-12-07",
+        "month": 36,
+        "p10": "89772.47",
+        "p50": "98412.33",
+        "p90": "107672.05"
+      },
+      {
+        "date": "2030-12-07",
+        "month": 48,
+        "p10": "112198.37",
+        "p50": "123693.19",
+        "p90": "138347.76"
+      },
+      {
+        "date": "2031-12-07",
+        "month": 60,
+        "p10": "133581.25",
+        "p50": "149785.32",
+        "p90": "169970.94"
+      },
+      {
+        "date": "2032-12-07",
+        "month": 72,
+        "p10": "156919.93",
+        "p50": "177321.51",
+        "p90": "199513.30"
+      },
+      {
+        "date": "2033-12-07",
+        "month": 84,
+        "p10": "179329.97",
+        "p50": "205869.55",
+        "p90": "232328.01"
+      },
+      {
+        "date": "2034-12-07",
+        "month": 96,
+        "p10": "209317.76",
+        "p50": "238101.94",
+        "p90": "269075.23"
+      },
+      {
+        "date": "2035-12-07",
+        "month": 108,
+        "p10": "231977.56",
+        "p50": "270455.46",
+        "p90": "307154.87"
+      },
+      {
+        "date": "2036-12-07",
+        "month": 120,
+        "p10": "257752.40",
+        "p50": "301705.27",
+        "p90": "351464.10"
+      }
+    ],
+    "goals": [
+      {
+        "goal_id": 1,
+        "median_date": null,
+        "median_month": null,
+        "name": "Entrada do apartamento",
+        "reach_share_pct": "0.00"
+      },
+      {
+        "goal_id": 2,
+        "median_date": null,
+        "median_month": null,
+        "name": "Independencia financeira",
+        "reach_share_pct": null
+      }
+    ],
+    "notes": [
+      "As classes são sorteadas de forma independente, sem correlação entre elas.",
+      "A cada ano, o retorno real de cada classe sai de uma distribuição normal com o retorno esperado e a volatilidade das premissas, limitado a −100%, e a carteira é reequilibrada para o alvo uma vez por ano."
+    ],
+    "runs": 200,
+    "seed": 7
+  },
+  "start_goods_brl": "0.00",
+  "start_investable_brl": "31701.90",
+  "warnings": [
+    {
+      "code": "contribution_derived",
+      "message": "Sem aporte mensal nas premissas: a projeção usa a média do aporte líquido dos últimos 12 meses de lançamentos."
+    }
+  ]
+}

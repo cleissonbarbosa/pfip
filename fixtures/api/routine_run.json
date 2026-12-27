@@ -1,0 +1,18 @@
+{
+  "attempts": 1,
+  "audit_id": 30,
+  "routine": "drift_check",
+  "run_id": 41,
+  "status": "ok",
+  "summary": {
+    "as_of": "2026-12-07",
+    "conditions": 0,
+    "created": 0,
+    "escalated": 0,
+    "evaluated": true,
+    "notifications_queued": 0,
+    "refreshed": 0,
+    "reopened": 0,
+    "resolved": 0
+  }
+}

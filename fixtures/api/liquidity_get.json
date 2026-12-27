@@ -1,0 +1,90 @@
+{
+  "as_of": "2026-12-07",
+  "available_5_business_days_brl": "21689.50",
+  "available_immediate_brl": "0.00",
+  "buckets": [
+    {
+      "band": "immediate",
+      "label": "Imediata",
+      "share_pct": "0.00",
+      "value_brl": "0.00"
+    },
+    {
+      "band": "days",
+      "label": "Em poucos dias",
+      "share_pct": "46.44",
+      "value_brl": "21689.50"
+    },
+    {
+      "band": "month",
+      "label": "Em até um mês",
+      "share_pct": "0.00",
+      "value_brl": "0.00"
+    },
+    {
+      "band": "at_maturity",
+      "label": "No vencimento",
+      "share_pct": "21.44",
+      "value_brl": "10012.40"
+    },
+    {
+      "band": "restricted",
+      "label": "Restrita",
+      "share_pct": "32.12",
+      "value_brl": "15000.00"
+    },
+    {
+      "band": "illiquid",
+      "label": "Ilíquida",
+      "share_pct": "0.00",
+      "value_brl": "0.00"
+    }
+  ],
+  "horizon_months": 36,
+  "incomplete": [],
+  "maturities": [
+    {
+      "amount": "10012.40",
+      "items": [
+        {
+          "account_id": 1,
+          "asset_id": 5,
+          "asset_name": "CDB Banco Horizonte 110% CDI",
+          "matured": false,
+          "maturity_date": "2028-12-03",
+          "value_brl": "10012.40"
+        }
+      ],
+      "month": "2028-12"
+    }
+  ],
+  "quality": {
+    "as_of": "2026-12-07",
+    "incomplete_history": [],
+    "missing": [],
+    "oldest_data": "2026-08-15",
+    "stale": [
+      {
+        "account_id": 3,
+        "account_name": "Reserva FGTS Exemplo",
+        "age_days": 114,
+        "asset_id": 1,
+        "asset_name": "Saldo — Reserva FGTS Exemplo",
+        "last_date": "2026-08-15",
+        "reason": "Valor declarado ultrapassou o prazo de atualização do tipo de ativo.",
+        "threshold_days": 100
+      }
+    ]
+  },
+  "reserve": {
+    "available": "0.00",
+    "monthly_expense": "9100.00",
+    "required": "54600.00",
+    "rule": {
+      "months_of_expenses": "6"
+    },
+    "shortfall": "54600.00",
+    "status": "short"
+  },
+  "total_brl": "46701.90"
+}

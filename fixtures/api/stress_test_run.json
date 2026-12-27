@@ -1,0 +1,765 @@
+{
+  "as_of": "2026-12-07",
+  "quality": {
+    "as_of": "2026-12-07",
+    "incomplete_history": [],
+    "missing": [],
+    "oldest_data": "2026-08-15",
+    "stale": [
+      {
+        "account_id": 3,
+        "account_name": "Reserva FGTS Exemplo",
+        "age_days": 114,
+        "asset_id": 1,
+        "asset_name": "Saldo — Reserva FGTS Exemplo",
+        "last_date": "2026-08-15",
+        "reason": "Valor declarado ultrapassou o prazo de atualização do tipo de ativo.",
+        "threshold_days": 100
+      }
+    ]
+  },
+  "results": [
+    {
+      "allocation_after": [
+        {
+          "actual_pct": "31.58",
+          "allocation_class_id": 2,
+          "band_pct": "5",
+          "class_code": "renda_fixa",
+          "class_name": "Renda fixa",
+          "deviation_amount_brl": "-4253.46",
+          "deviation_pct": "-13.42",
+          "lower_bound_pct": "40",
+          "status": "underweight",
+          "target_pct": "45",
+          "upper_bound_pct": "50",
+          "value_brl": "10012.40"
+        },
+        {
+          "actual_pct": "11.99",
+          "allocation_class_id": 3,
+          "band_pct": "5",
+          "class_code": "acoes_br",
+          "class_name": "Ações Brasil",
+          "deviation_amount_brl": "-4125.98",
+          "deviation_pct": "-13.01",
+          "lower_bound_pct": "20",
+          "status": "underweight",
+          "target_pct": "25",
+          "upper_bound_pct": "30",
+          "value_brl": "3799.50"
+        },
+        {
+          "actual_pct": "17.10",
+          "allocation_class_id": 4,
+          "band_pct": "5",
+          "class_code": "fiis",
+          "class_name": "FIIs e Fiagros",
+          "deviation_amount_brl": "664.72",
+          "deviation_pct": "2.10",
+          "lower_bound_pct": "10",
+          "status": "within_band",
+          "target_pct": "15",
+          "upper_bound_pct": "20",
+          "value_brl": "5420.00"
+        },
+        {
+          "actual_pct": "39.34",
+          "allocation_class_id": 5,
+          "band_pct": "5",
+          "class_code": "exterior",
+          "class_name": "Exterior",
+          "deviation_amount_brl": "7714.72",
+          "deviation_pct": "24.34",
+          "lower_bound_pct": "10",
+          "status": "overweight",
+          "target_pct": "15",
+          "upper_bound_pct": "20",
+          "value_brl": "12470.00"
+        }
+      ],
+      "approximations": [],
+      "curve_rate_sensitive_brl": "0.00",
+      "empty": true,
+      "investable": {
+        "after": "31701.90",
+        "before": "31701.90",
+        "loss": "0.00",
+        "loss_pct": "0.00"
+      },
+      "loss_by_class": [
+        {
+          "after": "3799.50",
+          "before": "3799.50",
+          "class_code": "acoes_br",
+          "class_name": "Ações Brasil",
+          "loss": "0.00"
+        },
+        {
+          "after": "12470.00",
+          "before": "12470.00",
+          "class_code": "exterior",
+          "class_name": "Exterior",
+          "loss": "0.00"
+        },
+        {
+          "after": "5420.00",
+          "before": "5420.00",
+          "class_code": "fiis",
+          "class_name": "FIIs e Fiagros",
+          "loss": "0.00"
+        },
+        {
+          "after": "15000.00",
+          "before": "15000.00",
+          "class_code": "nao_investivel",
+          "class_name": "Fora da carteira investível",
+          "loss": "0.00"
+        },
+        {
+          "after": "10012.40",
+          "before": "10012.40",
+          "class_code": "renda_fixa",
+          "class_name": "Renda fixa",
+          "loss": "0.00"
+        }
+      ],
+      "not_shocked": [],
+      "shocks": {},
+      "stress_scenario": {
+        "builtin": true,
+        "id": 1,
+        "name": "Queda forte de bolsa"
+      },
+      "top_contributors": [],
+      "total": {
+        "after": "46701.90",
+        "before": "46701.90",
+        "loss": "0.00",
+        "loss_pct": "0.00"
+      }
+    },
+    {
+      "allocation_after": [
+        {
+          "actual_pct": "31.58",
+          "allocation_class_id": 2,
+          "band_pct": "5",
+          "class_code": "renda_fixa",
+          "class_name": "Renda fixa",
+          "deviation_amount_brl": "-4253.46",
+          "deviation_pct": "-13.42",
+          "lower_bound_pct": "40",
+          "status": "underweight",
+          "target_pct": "45",
+          "upper_bound_pct": "50",
+          "value_brl": "10012.40"
+        },
+        {
+          "actual_pct": "11.99",
+          "allocation_class_id": 3,
+          "band_pct": "5",
+          "class_code": "acoes_br",
+          "class_name": "Ações Brasil",
+          "deviation_amount_brl": "-4125.98",
+          "deviation_pct": "-13.01",
+          "lower_bound_pct": "20",
+          "status": "underweight",
+          "target_pct": "25",
+          "upper_bound_pct": "30",
+          "value_brl": "3799.50"
+        },
+        {
+          "actual_pct": "17.10",
+          "allocation_class_id": 4,
+          "band_pct": "5",
+          "class_code": "fiis",
+          "class_name": "FIIs e Fiagros",
+          "deviation_amount_brl": "664.72",
+          "deviation_pct": "2.10",
+          "lower_bound_pct": "10",
+          "status": "within_band",
+          "target_pct": "15",
+          "upper_bound_pct": "20",
+          "value_brl": "5420.00"
+        },
+        {
+          "actual_pct": "39.34",
+          "allocation_class_id": 5,
+          "band_pct": "5",
+          "class_code": "exterior",
+          "class_name": "Exterior",
+          "deviation_amount_brl": "7714.72",
+          "deviation_pct": "24.34",
+          "lower_bound_pct": "10",
+          "status": "overweight",
+          "target_pct": "15",
+          "upper_bound_pct": "20",
+          "value_brl": "12470.00"
+        }
+      ],
+      "approximations": [],
+      "curve_rate_sensitive_brl": "0.00",
+      "empty": true,
+      "investable": {
+        "after": "31701.90",
+        "before": "31701.90",
+        "loss": "0.00",
+        "loss_pct": "0.00"
+      },
+      "loss_by_class": [
+        {
+          "after": "3799.50",
+          "before": "3799.50",
+          "class_code": "acoes_br",
+          "class_name": "Ações Brasil",
+          "loss": "0.00"
+        },
+        {
+          "after": "12470.00",
+          "before": "12470.00",
+          "class_code": "exterior",
+          "class_name": "Exterior",
+          "loss": "0.00"
+        },
+        {
+          "after": "5420.00",
+          "before": "5420.00",
+          "class_code": "fiis",
+          "class_name": "FIIs e Fiagros",
+          "loss": "0.00"
+        },
+        {
+          "after": "15000.00",
+          "before": "15000.00",
+          "class_code": "nao_investivel",
+          "class_name": "Fora da carteira investível",
+          "loss": "0.00"
+        },
+        {
+          "after": "10012.40",
+          "before": "10012.40",
+          "class_code": "renda_fixa",
+          "class_name": "Renda fixa",
+          "loss": "0.00"
+        }
+      ],
+      "not_shocked": [],
+      "shocks": {},
+      "stress_scenario": {
+        "builtin": true,
+        "id": 2,
+        "name": "Disparada do dólar"
+      },
+      "top_contributors": [],
+      "total": {
+        "after": "46701.90",
+        "before": "46701.90",
+        "loss": "0.00",
+        "loss_pct": "0.00"
+      }
+    },
+    {
+      "allocation_after": [
+        {
+          "actual_pct": "31.58",
+          "allocation_class_id": 2,
+          "band_pct": "5",
+          "class_code": "renda_fixa",
+          "class_name": "Renda fixa",
+          "deviation_amount_brl": "-4253.46",
+          "deviation_pct": "-13.42",
+          "lower_bound_pct": "40",
+          "status": "underweight",
+          "target_pct": "45",
+          "upper_bound_pct": "50",
+          "value_brl": "10012.40"
+        },
+        {
+          "actual_pct": "11.99",
+          "allocation_class_id": 3,
+          "band_pct": "5",
+          "class_code": "acoes_br",
+          "class_name": "Ações Brasil",
+          "deviation_amount_brl": "-4125.98",
+          "deviation_pct": "-13.01",
+          "lower_bound_pct": "20",
+          "status": "underweight",
+          "target_pct": "25",
+          "upper_bound_pct": "30",
+          "value_brl": "3799.50"
+        },
+        {
+          "actual_pct": "17.10",
+          "allocation_class_id": 4,
+          "band_pct": "5",
+          "class_code": "fiis",
+          "class_name": "FIIs e Fiagros",
+          "deviation_amount_brl": "664.72",
+          "deviation_pct": "2.10",
+          "lower_bound_pct": "10",
+          "status": "within_band",
+          "target_pct": "15",
+          "upper_bound_pct": "20",
+          "value_brl": "5420.00"
+        },
+        {
+          "actual_pct": "39.34",
+          "allocation_class_id": 5,
+          "band_pct": "5",
+          "class_code": "exterior",
+          "class_name": "Exterior",
+          "deviation_amount_brl": "7714.72",
+          "deviation_pct": "24.34",
+          "lower_bound_pct": "10",
+          "status": "overweight",
+          "target_pct": "15",
+          "upper_bound_pct": "20",
+          "value_brl": "12470.00"
+        }
+      ],
+      "approximations": [],
+      "curve_rate_sensitive_brl": "0.00",
+      "empty": true,
+      "investable": {
+        "after": "31701.90",
+        "before": "31701.90",
+        "loss": "0.00",
+        "loss_pct": "0.00"
+      },
+      "loss_by_class": [
+        {
+          "after": "3799.50",
+          "before": "3799.50",
+          "class_code": "acoes_br",
+          "class_name": "Ações Brasil",
+          "loss": "0.00"
+        },
+        {
+          "after": "12470.00",
+          "before": "12470.00",
+          "class_code": "exterior",
+          "class_name": "Exterior",
+          "loss": "0.00"
+        },
+        {
+          "after": "5420.00",
+          "before": "5420.00",
+          "class_code": "fiis",
+          "class_name": "FIIs e Fiagros",
+          "loss": "0.00"
+        },
+        {
+          "after": "15000.00",
+          "before": "15000.00",
+          "class_code": "nao_investivel",
+          "class_name": "Fora da carteira investível",
+          "loss": "0.00"
+        },
+        {
+          "after": "10012.40",
+          "before": "10012.40",
+          "class_code": "renda_fixa",
+          "class_name": "Renda fixa",
+          "loss": "0.00"
+        }
+      ],
+      "not_shocked": [],
+      "shocks": {},
+      "stress_scenario": {
+        "builtin": true,
+        "id": 3,
+        "name": "Queda do dólar"
+      },
+      "top_contributors": [],
+      "total": {
+        "after": "46701.90",
+        "before": "46701.90",
+        "loss": "0.00",
+        "loss_pct": "0.00"
+      }
+    },
+    {
+      "allocation_after": [
+        {
+          "actual_pct": "31.58",
+          "allocation_class_id": 2,
+          "band_pct": "5",
+          "class_code": "renda_fixa",
+          "class_name": "Renda fixa",
+          "deviation_amount_brl": "-4253.46",
+          "deviation_pct": "-13.42",
+          "lower_bound_pct": "40",
+          "status": "underweight",
+          "target_pct": "45",
+          "upper_bound_pct": "50",
+          "value_brl": "10012.40"
+        },
+        {
+          "actual_pct": "11.99",
+          "allocation_class_id": 3,
+          "band_pct": "5",
+          "class_code": "acoes_br",
+          "class_name": "Ações Brasil",
+          "deviation_amount_brl": "-4125.98",
+          "deviation_pct": "-13.01",
+          "lower_bound_pct": "20",
+          "status": "underweight",
+          "target_pct": "25",
+          "upper_bound_pct": "30",
+          "value_brl": "3799.50"
+        },
+        {
+          "actual_pct": "17.10",
+          "allocation_class_id": 4,
+          "band_pct": "5",
+          "class_code": "fiis",
+          "class_name": "FIIs e Fiagros",
+          "deviation_amount_brl": "664.72",
+          "deviation_pct": "2.10",
+          "lower_bound_pct": "10",
+          "status": "within_band",
+          "target_pct": "15",
+          "upper_bound_pct": "20",
+          "value_brl": "5420.00"
+        },
+        {
+          "actual_pct": "39.34",
+          "allocation_class_id": 5,
+          "band_pct": "5",
+          "class_code": "exterior",
+          "class_name": "Exterior",
+          "deviation_amount_brl": "7714.72",
+          "deviation_pct": "24.34",
+          "lower_bound_pct": "10",
+          "status": "overweight",
+          "target_pct": "15",
+          "upper_bound_pct": "20",
+          "value_brl": "12470.00"
+        }
+      ],
+      "approximations": [],
+      "curve_rate_sensitive_brl": "0.00",
+      "empty": true,
+      "investable": {
+        "after": "31701.90",
+        "before": "31701.90",
+        "loss": "0.00",
+        "loss_pct": "0.00"
+      },
+      "loss_by_class": [
+        {
+          "after": "3799.50",
+          "before": "3799.50",
+          "class_code": "acoes_br",
+          "class_name": "Ações Brasil",
+          "loss": "0.00"
+        },
+        {
+          "after": "12470.00",
+          "before": "12470.00",
+          "class_code": "exterior",
+          "class_name": "Exterior",
+          "loss": "0.00"
+        },
+        {
+          "after": "5420.00",
+          "before": "5420.00",
+          "class_code": "fiis",
+          "class_name": "FIIs e Fiagros",
+          "loss": "0.00"
+        },
+        {
+          "after": "15000.00",
+          "before": "15000.00",
+          "class_code": "nao_investivel",
+          "class_name": "Fora da carteira investível",
+          "loss": "0.00"
+        },
+        {
+          "after": "10012.40",
+          "before": "10012.40",
+          "class_code": "renda_fixa",
+          "class_name": "Renda fixa",
+          "loss": "0.00"
+        }
+      ],
+      "not_shocked": [],
+      "shocks": {},
+      "stress_scenario": {
+        "builtin": true,
+        "id": 4,
+        "name": "Alta de juros"
+      },
+      "top_contributors": [],
+      "total": {
+        "after": "46701.90",
+        "before": "46701.90",
+        "loss": "0.00",
+        "loss_pct": "0.00"
+      }
+    },
+    {
+      "allocation_after": [
+        {
+          "actual_pct": "31.58",
+          "allocation_class_id": 2,
+          "band_pct": "5",
+          "class_code": "renda_fixa",
+          "class_name": "Renda fixa",
+          "deviation_amount_brl": "-4253.46",
+          "deviation_pct": "-13.42",
+          "lower_bound_pct": "40",
+          "status": "underweight",
+          "target_pct": "45",
+          "upper_bound_pct": "50",
+          "value_brl": "10012.40"
+        },
+        {
+          "actual_pct": "11.99",
+          "allocation_class_id": 3,
+          "band_pct": "5",
+          "class_code": "acoes_br",
+          "class_name": "Ações Brasil",
+          "deviation_amount_brl": "-4125.98",
+          "deviation_pct": "-13.01",
+          "lower_bound_pct": "20",
+          "status": "underweight",
+          "target_pct": "25",
+          "upper_bound_pct": "30",
+          "value_brl": "3799.50"
+        },
+        {
+          "actual_pct": "17.10",
+          "allocation_class_id": 4,
+          "band_pct": "5",
+          "class_code": "fiis",
+          "class_name": "FIIs e Fiagros",
+          "deviation_amount_brl": "664.72",
+          "deviation_pct": "2.10",
+          "lower_bound_pct": "10",
+          "status": "within_band",
+          "target_pct": "15",
+          "upper_bound_pct": "20",
+          "value_brl": "5420.00"
+        },
+        {
+          "actual_pct": "39.34",
+          "allocation_class_id": 5,
+          "band_pct": "5",
+          "class_code": "exterior",
+          "class_name": "Exterior",
+          "deviation_amount_brl": "7714.72",
+          "deviation_pct": "24.34",
+          "lower_bound_pct": "10",
+          "status": "overweight",
+          "target_pct": "15",
+          "upper_bound_pct": "20",
+          "value_brl": "12470.00"
+        }
+      ],
+      "approximations": [],
+      "curve_rate_sensitive_brl": "0.00",
+      "empty": true,
+      "investable": {
+        "after": "31701.90",
+        "before": "31701.90",
+        "loss": "0.00",
+        "loss_pct": "0.00"
+      },
+      "loss_by_class": [
+        {
+          "after": "3799.50",
+          "before": "3799.50",
+          "class_code": "acoes_br",
+          "class_name": "Ações Brasil",
+          "loss": "0.00"
+        },
+        {
+          "after": "12470.00",
+          "before": "12470.00",
+          "class_code": "exterior",
+          "class_name": "Exterior",
+          "loss": "0.00"
+        },
+        {
+          "after": "5420.00",
+          "before": "5420.00",
+          "class_code": "fiis",
+          "class_name": "FIIs e Fiagros",
+          "loss": "0.00"
+        },
+        {
+          "after": "15000.00",
+          "before": "15000.00",
+          "class_code": "nao_investivel",
+          "class_name": "Fora da carteira investível",
+          "loss": "0.00"
+        },
+        {
+          "after": "10012.40",
+          "before": "10012.40",
+          "class_code": "renda_fixa",
+          "class_name": "Renda fixa",
+          "loss": "0.00"
+        }
+      ],
+      "not_shocked": [],
+      "shocks": {},
+      "stress_scenario": {
+        "builtin": true,
+        "id": 5,
+        "name": "Inverno cripto"
+      },
+      "top_contributors": [],
+      "total": {
+        "after": "46701.90",
+        "before": "46701.90",
+        "loss": "0.00",
+        "loss_pct": "0.00"
+      }
+    },
+    {
+      "allocation_after": [
+        {
+          "actual_pct": "36.99",
+          "allocation_class_id": 2,
+          "band_pct": "5",
+          "class_code": "renda_fixa",
+          "class_name": "Renda fixa",
+          "deviation_amount_brl": "-2169.30",
+          "deviation_pct": "-8.01",
+          "lower_bound_pct": "40",
+          "status": "underweight",
+          "target_pct": "45",
+          "upper_bound_pct": "50",
+          "value_brl": "10012.40"
+        },
+        {
+          "actual_pct": "9.82",
+          "allocation_class_id": 3,
+          "band_pct": "5",
+          "class_code": "acoes_br",
+          "class_name": "Ações Brasil",
+          "deviation_amount_brl": "-4107.96",
+          "deviation_pct": "-15.18",
+          "lower_bound_pct": "20",
+          "status": "underweight",
+          "target_pct": "25",
+          "upper_bound_pct": "30",
+          "value_brl": "2659.65"
+        },
+        {
+          "actual_pct": "20.02",
+          "allocation_class_id": 4,
+          "band_pct": "5",
+          "class_code": "fiis",
+          "class_name": "FIIs e Fiagros",
+          "deviation_amount_brl": "1359.43",
+          "deviation_pct": "5.02",
+          "lower_bound_pct": "10",
+          "status": "overweight",
+          "target_pct": "15",
+          "upper_bound_pct": "20",
+          "value_brl": "5420.00"
+        },
+        {
+          "actual_pct": "33.17",
+          "allocation_class_id": 5,
+          "band_pct": "5",
+          "class_code": "exterior",
+          "class_name": "Exterior",
+          "deviation_amount_brl": "4917.83",
+          "deviation_pct": "18.17",
+          "lower_bound_pct": "10",
+          "status": "overweight",
+          "target_pct": "15",
+          "upper_bound_pct": "20",
+          "value_brl": "8978.40"
+        }
+      ],
+      "approximations": [
+        "O choque de juros é uma aproximação de primeira ordem para títulos a preço de mercado: valor × (1 − prazo × variação), com prazo = dias úteis até o vencimento ÷ 252, como título sem cupom e sem convexidade."
+      ],
+      "curve_rate_sensitive_brl": "0.00",
+      "empty": false,
+      "investable": {
+        "after": "27070.45",
+        "before": "31701.90",
+        "loss": "4631.45",
+        "loss_pct": "14.61"
+      },
+      "loss_by_class": [
+        {
+          "after": "8978.40",
+          "before": "12470.00",
+          "class_code": "exterior",
+          "class_name": "Exterior",
+          "loss": "3491.60"
+        },
+        {
+          "after": "2659.65",
+          "before": "3799.50",
+          "class_code": "acoes_br",
+          "class_name": "Ações Brasil",
+          "loss": "1139.85"
+        },
+        {
+          "after": "5420.00",
+          "before": "5420.00",
+          "class_code": "fiis",
+          "class_name": "FIIs e Fiagros",
+          "loss": "0.00"
+        },
+        {
+          "after": "15000.00",
+          "before": "15000.00",
+          "class_code": "nao_investivel",
+          "class_name": "Fora da carteira investível",
+          "loss": "0.00"
+        },
+        {
+          "after": "10012.40",
+          "before": "10012.40",
+          "class_code": "renda_fixa",
+          "class_name": "Renda fixa",
+          "loss": "0.00"
+        }
+      ],
+      "not_shocked": [],
+      "shocks": {
+        "equity_br": "-30",
+        "equity_foreign": "-20",
+        "interest_rate_pp": "2",
+        "usd_brl": "-10"
+      },
+      "stress_scenario": {
+        "builtin": false,
+        "id": 6,
+        "name": "Queda da bolsa e do dolar"
+      },
+      "top_contributors": [
+        {
+          "after": "8978.40",
+          "asset_id": 4,
+          "asset_name": "Global Index ETF Exemplo",
+          "before": "12470.00",
+          "loss": "3491.60"
+        },
+        {
+          "after": "2659.65",
+          "asset_id": 2,
+          "asset_name": "Companhia Exemplo ON",
+          "before": "3799.50",
+          "loss": "1139.85"
+        }
+      ],
+      "total": {
+        "after": "42070.45",
+        "before": "46701.90",
+        "loss": "4631.45",
+        "loss_pct": "9.92"
+      }
+    }
+  ]
+}

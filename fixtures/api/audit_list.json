@@ -1,0 +1,483 @@
+{
+  "items": [
+    {
+      "actor": "dashboard",
+      "at": "2026-12-07T12:00:00Z",
+      "capability": "valuation_record",
+      "effect": {
+        "created": {
+          "account_id": 3,
+          "amount": "15000.00",
+          "asset_id": 1,
+          "created_at": "2026-12-07T12:00:00Z",
+          "created_by": "dashboard",
+          "currency": "BRL",
+          "date": "2026-08-15",
+          "id": 1,
+          "notes": "Extrato sintetico de agosto",
+          "source": "statement"
+        },
+        "kind": "valuation_record"
+      },
+      "id": 11,
+      "input": {
+        "account_id": 3,
+        "amount": "15000.00",
+        "asset_id": 1,
+        "currency": "BRL",
+        "date": "2026-08-15",
+        "dry_run": false,
+        "fx_rate": null,
+        "idempotency_key": null,
+        "notes": "Extrato sintetico de agosto",
+        "source": "statement"
+      },
+      "level": "reversible"
+    },
+    {
+      "actor": "claude-code",
+      "at": "2026-12-07T12:00:00Z",
+      "capability": "entry_record",
+      "effect": {
+        "created_ids": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "kind": "entry_record"
+      },
+      "id": 10,
+      "input": {
+        "dry_run": false,
+        "entries": [
+          {
+            "account_id": 1,
+            "asset_id": 2,
+            "currency": "BRL",
+            "date": "2026-06-15",
+            "fees": "5.00",
+            "gross_amount": "3250.00",
+            "net_amount": "3255.00",
+            "notes": "Aporte inicial ficticio",
+            "quantity": "100",
+            "source": "manual",
+            "type": "buy",
+            "unit_price": "32.50"
+          },
+          {
+            "account_id": 1,
+            "asset_id": 3,
+            "currency": "BRL",
+            "date": "2026-07-10",
+            "gross_amount": "5100.00",
+            "net_amount": "5100.00",
+            "quantity": "50",
+            "source": "manual",
+            "type": "buy",
+            "unit_price": "102.00"
+          },
+          {
+            "account_id": 1,
+            "asset_id": 5,
+            "currency": "BRL",
+            "date": "2026-12-03",
+            "gross_amount": "10000.00",
+            "net_amount": "10000.00",
+            "quantity": "10000",
+            "source": "manual",
+            "type": "buy",
+            "unit_price": "1.00"
+          },
+          {
+            "account_id": 2,
+            "asset_id": 4,
+            "currency": "USD",
+            "date": "2026-08-20",
+            "fx_rate": "5.50",
+            "gross_amount": "2000.00",
+            "net_amount": "2000.00",
+            "quantity": "10",
+            "source": "manual",
+            "type": "buy",
+            "unit_price": "200.00"
+          },
+          {
+            "account_id": 1,
+            "asset_id": 2,
+            "currency": "BRL",
+            "date": "2026-11-12",
+            "gross_amount": "70.00",
+            "net_amount": "70.00",
+            "notes": "Ajuste de bonificacao ficticia",
+            "quantity": "2",
+            "source": "manual",
+            "type": "adjustment",
+            "unit_price": "35.00"
+          }
+        ],
+        "idempotency_key": null
+      },
+      "level": "reversible"
+    },
+    {
+      "actor": "cli",
+      "at": "2026-12-07T12:00:00Z",
+      "capability": "asset_upsert",
+      "effect": {
+        "after": {
+          "created_at": "2026-12-07T12:00:00Z",
+          "currency": "BRL",
+          "id": 5,
+          "identifiers": {},
+          "kind": "bank_bond",
+          "name": "CDB Banco Horizonte 110% CDI",
+          "reserved": false,
+          "status": "active",
+          "symbol": "CDB-HORIZ-110",
+          "terms": {
+            "issue_date": "2026-12-03",
+            "maturity_date": "2028-12-03",
+            "rate_kind": "cdi_pct",
+            "rate_value": "110"
+          },
+          "updated_at": "2026-12-07T12:00:00Z"
+        },
+        "created": true,
+        "kind": "asset_upsert"
+      },
+      "id": 9,
+      "input": {
+        "currency": "BRL",
+        "dry_run": false,
+        "id": null,
+        "idempotency_key": null,
+        "identifiers": null,
+        "kind": "bank_bond",
+        "name": "CDB Banco Horizonte 110% CDI",
+        "price_source": null,
+        "reserved": null,
+        "risk": null,
+        "status": null,
+        "symbol": "CDB-HORIZ-110",
+        "terms": {
+          "issue_date": "2026-12-03",
+          "maturity_date": "2028-12-03",
+          "rate_kind": "cdi_pct",
+          "rate_value": "110"
+        }
+      },
+      "level": "reversible"
+    },
+    {
+      "actor": "cli",
+      "at": "2026-12-07T12:00:00Z",
+      "capability": "asset_upsert",
+      "effect": {
+        "after": {
+          "created_at": "2026-12-07T12:00:00Z",
+          "currency": "USD",
+          "id": 4,
+          "identifiers": {},
+          "kind": "etf_foreign",
+          "name": "Global Index ETF Exemplo",
+          "price_source": "twelvedata",
+          "reserved": false,
+          "status": "active",
+          "symbol": "VOOX",
+          "terms": {},
+          "updated_at": "2026-12-07T12:00:00Z"
+        },
+        "created": true,
+        "kind": "asset_upsert"
+      },
+      "id": 8,
+      "input": {
+        "currency": "USD",
+        "dry_run": false,
+        "id": null,
+        "idempotency_key": null,
+        "identifiers": null,
+        "kind": "etf_foreign",
+        "name": "Global Index ETF Exemplo",
+        "price_source": "twelvedata",
+        "reserved": null,
+        "risk": null,
+        "status": null,
+        "symbol": "VOOX",
+        "terms": null
+      },
+      "level": "reversible"
+    },
+    {
+      "actor": "cli",
+      "at": "2026-12-07T12:00:00Z",
+      "capability": "asset_upsert",
+      "effect": {
+        "after": {
+          "created_at": "2026-12-07T12:00:00Z",
+          "currency": "BRL",
+          "id": 3,
+          "identifiers": {},
+          "kind": "fii",
+          "name": "Fundo Imobiliario Exemplo FII",
+          "price_source": "brapi",
+          "reserved": false,
+          "status": "active",
+          "symbol": "XPTO11",
+          "terms": {},
+          "updated_at": "2026-12-07T12:00:00Z"
+        },
+        "created": true,
+        "kind": "asset_upsert"
+      },
+      "id": 7,
+      "input": {
+        "currency": "BRL",
+        "dry_run": false,
+        "id": null,
+        "idempotency_key": null,
+        "identifiers": null,
+        "kind": "fii",
+        "name": "Fundo Imobiliario Exemplo FII",
+        "price_source": "brapi",
+        "reserved": null,
+        "risk": null,
+        "status": null,
+        "symbol": "XPTO11",
+        "terms": null
+      },
+      "level": "reversible"
+    },
+    {
+      "actor": "cli",
+      "at": "2026-12-07T12:00:00Z",
+      "capability": "asset_upsert",
+      "effect": {
+        "after": {
+          "created_at": "2026-12-07T12:00:00Z",
+          "currency": "BRL",
+          "id": 2,
+          "identifiers": {},
+          "kind": "stock_br",
+          "name": "Companhia Exemplo ON",
+          "price_source": "brapi",
+          "reserved": false,
+          "status": "active",
+          "symbol": "ABCD3",
+          "terms": {},
+          "updated_at": "2026-12-07T12:00:00Z"
+        },
+        "created": true,
+        "kind": "asset_upsert"
+      },
+      "id": 6,
+      "input": {
+        "currency": "BRL",
+        "dry_run": false,
+        "id": null,
+        "idempotency_key": null,
+        "identifiers": null,
+        "kind": "stock_br",
+        "name": "Companhia Exemplo ON",
+        "price_source": "brapi",
+        "reserved": null,
+        "risk": null,
+        "status": null,
+        "symbol": "ABCD3",
+        "terms": null
+      },
+      "level": "reversible"
+    },
+    {
+      "actor": "cli",
+      "at": "2026-12-07T12:00:00Z",
+      "capability": "account_upsert",
+      "effect": {
+        "after": {
+          "created_at": "2026-12-07T12:00:00Z",
+          "currency": "BRL",
+          "external_refs": {},
+          "id": 3,
+          "institution_id": 2,
+          "jurisdiction": "br",
+          "kind": "fgts",
+          "name": "Reserva FGTS Exemplo",
+          "status": "active",
+          "synthetic_asset_id": 1,
+          "tracking_mode": "balance",
+          "updated_at": "2026-12-07T12:00:00Z"
+        },
+        "created": true,
+        "created_synthetic_asset": {
+          "created_at": "2026-12-07T12:00:00Z",
+          "currency": "BRL",
+          "id": 1,
+          "identifiers": {
+            "account_name": "Reserva FGTS Exemplo",
+            "synthetic": true
+          },
+          "kind": "fgts",
+          "name": "Saldo — Reserva FGTS Exemplo",
+          "reserved": false,
+          "status": "active",
+          "terms": {},
+          "updated_at": "2026-12-07T12:00:00Z"
+        },
+        "kind": "account_upsert"
+      },
+      "id": 5,
+      "input": {
+        "currency": "BRL",
+        "dry_run": false,
+        "external_refs": null,
+        "history_complete_since": null,
+        "id": null,
+        "idempotency_key": null,
+        "institution_id": 2,
+        "jurisdiction": "br",
+        "kind": "fgts",
+        "name": "Reserva FGTS Exemplo",
+        "notes": null,
+        "status": null,
+        "tracking_mode": "balance"
+      },
+      "level": "reversible"
+    },
+    {
+      "actor": "cli",
+      "at": "2026-12-07T12:00:00Z",
+      "capability": "account_upsert",
+      "effect": {
+        "after": {
+          "created_at": "2026-12-07T12:00:00Z",
+          "currency": "USD",
+          "external_refs": {},
+          "id": 2,
+          "institution_id": 1,
+          "jurisdiction": "foreign",
+          "kind": "brokerage",
+          "name": "Conta Internacional Exemplo",
+          "status": "active",
+          "tracking_mode": "ledger",
+          "updated_at": "2026-12-07T12:00:00Z"
+        },
+        "created": true,
+        "kind": "account_upsert"
+      },
+      "id": 4,
+      "input": {
+        "currency": "USD",
+        "dry_run": false,
+        "external_refs": null,
+        "history_complete_since": null,
+        "id": null,
+        "idempotency_key": null,
+        "institution_id": 1,
+        "jurisdiction": "foreign",
+        "kind": "brokerage",
+        "name": "Conta Internacional Exemplo",
+        "notes": null,
+        "status": null,
+        "tracking_mode": "ledger"
+      },
+      "level": "reversible"
+    },
+    {
+      "actor": "cli",
+      "at": "2026-12-07T12:00:00Z",
+      "capability": "account_upsert",
+      "effect": {
+        "after": {
+          "created_at": "2026-12-07T12:00:00Z",
+          "currency": "BRL",
+          "external_refs": {},
+          "history_complete_since": "2025-01-02",
+          "id": 1,
+          "institution_id": 1,
+          "jurisdiction": "br",
+          "kind": "brokerage",
+          "name": "Carteira B3 Exemplo",
+          "status": "active",
+          "tracking_mode": "ledger",
+          "updated_at": "2026-12-07T12:00:00Z"
+        },
+        "created": true,
+        "kind": "account_upsert"
+      },
+      "id": 3,
+      "input": {
+        "currency": "BRL",
+        "dry_run": false,
+        "external_refs": null,
+        "history_complete_since": "2025-01-02",
+        "id": null,
+        "idempotency_key": null,
+        "institution_id": 1,
+        "jurisdiction": "br",
+        "kind": "brokerage",
+        "name": "Carteira B3 Exemplo",
+        "notes": null,
+        "status": null,
+        "tracking_mode": "ledger"
+      },
+      "level": "reversible"
+    },
+    {
+      "actor": "cli",
+      "at": "2026-12-07T12:00:00Z",
+      "capability": "institution_upsert",
+      "effect": {
+        "after": {
+          "country": "BR",
+          "created_at": "2026-12-07T12:00:00Z",
+          "id": 2,
+          "kind": "bank",
+          "name": "Banco Horizonte"
+        },
+        "created": true,
+        "kind": "institution_upsert"
+      },
+      "id": 2,
+      "input": {
+        "country": "BR",
+        "dry_run": false,
+        "id": null,
+        "idempotency_key": null,
+        "kind": "bank",
+        "name": "Banco Horizonte"
+      },
+      "level": "reversible"
+    },
+    {
+      "actor": "cli",
+      "at": "2026-12-07T12:00:00Z",
+      "capability": "institution_upsert",
+      "effect": {
+        "after": {
+          "country": "BR",
+          "created_at": "2026-12-07T12:00:00Z",
+          "id": 1,
+          "kind": "broker",
+          "name": "Corretora Exemplo"
+        },
+        "created": true,
+        "kind": "institution_upsert"
+      },
+      "id": 1,
+      "input": {
+        "country": "BR",
+        "dry_run": false,
+        "id": null,
+        "idempotency_key": null,
+        "kind": "broker",
+        "name": "Corretora Exemplo"
+      },
+      "level": "reversible"
+    }
+  ],
+  "page": {
+    "next_cursor": null
+  }
+}

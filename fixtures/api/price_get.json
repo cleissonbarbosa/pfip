@@ -1,0 +1,40 @@
+{
+  "asset_id": 2,
+  "asset_name": "Companhia Exemplo ON",
+  "asset_symbol": "ABCD3",
+  "items": [
+    {
+      "asset_id": 2,
+      "close": "35.80",
+      "collected_at": "2026-12-07T12:00:00Z",
+      "currency": "BRL",
+      "date": "2026-12-03",
+      "id": 1,
+      "source": "brapi",
+      "suspect": false
+    },
+    {
+      "asset_id": 2,
+      "close": "36.10",
+      "collected_at": "2026-12-07T12:00:00Z",
+      "currency": "BRL",
+      "date": "2026-12-04",
+      "id": 2,
+      "source": "brapi",
+      "suspect": false
+    },
+    {
+      "asset_id": 2,
+      "close": "37.25",
+      "collected_at": "2026-12-07T12:00:00Z",
+      "currency": "BRL",
+      "date": "2026-12-07",
+      "id": 3,
+      "source": "brapi",
+      "suspect": false
+    }
+  ],
+  "page": {
+    "next_cursor": null
+  }
+}

@@ -1,0 +1,100 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/pfip-domain",
+    "crates/pfip-tax",
+    "crates/pfip-app",
+    "crates/pfip-store",
+    "crates/pfip-ingest",
+    "crates/pfip-market",
+    "crates/pfip-connect",
+    "crates/pfip-notify",
+    "crates/pfip-scheduler",
+    "crates/pfip-mcp",
+    "crates/pfip-http",
+    "crates/pfip-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/cleissonbarbosa/pfip"
+publish = false
+
+[profile.release]
+strip = "symbols"
+
+[workspace.dependencies]
+pfip-domain = { path = "crates/pfip-domain" }
+pfip-tax = { path = "crates/pfip-tax" }
+pfip-app = { path = "crates/pfip-app" }
+pfip-store = { path = "crates/pfip-store" }
+pfip-ingest = { path = "crates/pfip-ingest" }
+pfip-market = { path = "crates/pfip-market" }
+pfip-connect = { path = "crates/pfip-connect" }
+pfip-notify = { path = "crates/pfip-notify" }
+pfip-scheduler = { path = "crates/pfip-scheduler" }
+pfip-mcp = { path = "crates/pfip-mcp" }
+pfip-http = { path = "crates/pfip-http" }
+
+ferrous_db = "=0.1.0"
+rmcp = { version = "=3.12.1", default-features = false, features = [
+    "server",
+    "client",
+    "macros",
+    "transport-io",
+    "transport-streamable-http-server",
+    "transport-streamable-http-client",
+    "reqwest",
+] }
+axum = { version = "0.8", features = ["multipart"] }
+calamine = "0.40"
+base64 = "0.22"
+tokio = { version = "1", features = ["full"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["trace"] }
+http = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+rust_decimal = { version = "1.43", features = ["serde-with-str", "maths"] }
+utoipa = "5"
+csv = "1.4"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+rust-embed = "8"
+mime_guess = "2"
+tokio-stream = { version = "0.1", features = ["sync"] }
+jiff = { version = "1.1", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+schemars = "1"
+clap = { version = "4", features = ["derive", "env"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+tracing-appender = "0.2"
+thiserror = "2"
+# Without the native feature of a platform, the crate keeps the secrets in memory only.
+keyring = { version = "3", features = [
+    "apple-native",
+    "linux-native-sync-persistent",
+    "sync-secret-service",
+    "windows-native",
+] }
+sha2 = "0.10"
+hex = "0.4"
+rand = "0.9"
+toml = "0.8"
+dirs = "6"
+async-trait = "0.1"
+futures = "0.3"
+p256 = { version = "0.14", default-features = false, features = ["std", "ecdsa", "pem", "pkcs8"] }
+bech32 = "0.12"
+bs58 = { version = "0.5", features = ["check"] }
+sha3 = "0.12"
+
+# Dev dependencies
+proptest = "1"
+tempfile = "3"
+insta = { version = "1", features = ["json"] }
+assert_cmd = "2"
+predicates = "3"

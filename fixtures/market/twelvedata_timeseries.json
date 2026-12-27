@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "symbol": "NORD",
+    "interval": "1day",
+    "currency": "USD",
+    "exchange_timezone": "America/New_York",
+    "exchange": "NYSE",
+    "type": "Common Stock"
+  },
+  "values": [
+    {
+      "datetime": "2026-12-04",
+      "open": "141.10",
+      "high": "143.00",
+      "low": "140.80",
+      "close": "142.35",
+      "volume": "1250000"
+    },
+    {
+      "datetime": "2026-12-03",
+      "open": "140.00",
+      "high": "141.50",
+      "low": "139.60",
+      "close": "141.05",
+      "volume": "1100000"
+    }
+  ],
+  "status": "ok"
+}

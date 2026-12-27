@@ -1,0 +1,108 @@
+# Distribuição
+
+O PFIP pode ser [compilado do código](#compilar-do-código) ou [instalado pelo arquivo](#instalar-pelo-arquivo) de uma versão publicada. Para experimentar, siga o [guia da carteira fictícia](../../README.md#experimentar-com-dados-fictícios).
+
+## O que é publicado
+
+Cada versão fica na página *Releases* do repositório, com um arquivo por sistema:
+
+| Arquivo | Sistema |
+|---|---|
+| `pfip-linux-x86_64.tar.gz` e `pfip-linux-arm64.tar.gz` | Linux com glibc 2.35 ou mais recente, como o Ubuntu 22.04 e o Debian 12 |
+| `pfip-macos-arm64.tar.gz` e `pfip-macos-x86_64.tar.gz` | macOS 11 ou mais recente, em Apple Silicon e em Intel |
+| `pfip-windows-x86_64.zip` | Windows 10 ou mais recente |
+| `SHA256SUMS` | Resumo de cada arquivo |
+
+O nome não leva a versão. Assim, o endereço `releases/latest/download/<arquivo>` vale sempre para a mais recente, e as instruções de instalação não mudam.
+
+Cada arquivo tem uma pasta de mesmo nome, com:
+
+- `pfip`, o programa, com o dashboard dentro;
+- `LEIA-ME.txt`, `CHANGELOG.md`, `LICENSE` e `THIRD-PARTY-NOTICES.md`;
+- no Linux, a [janela de operação](operacao.md#rodar-como-serviço), que se instala com `/usr/bin/python3 desktop/install.py <caminho do pfip>`.
+
+**No Linux, o programa usa a `libdbus-1` do sistema**, para alcançar o armazenamento de segredos. Ela já vem nas distribuições com ambiente gráfico. Sem ela, o programa não inicia, e o sistema diz que falta `libdbus-1.so.3`.
+
+## Instalar pelo arquivo
+
+1. Abra [Releases](https://github.com/cleissonbarbosa/pfip/releases) e baixe o arquivo da tabela acima. Se ainda não houver uma versão, [compile o código](#compilar-do-código).
+2. [Confira a origem](#conferir-a-origem) antes de executar. Os programas não têm assinatura da Apple nem da Microsoft.
+3. Extraia o arquivo. Abra um terminal dentro da pasta extraída e rode `./pfip --version` no Linux ou macOS, ou `.\pfip.exe --version` no PowerShell.
+
+Para usar `pfip` de qualquer pasta no Linux ou macOS, copie o programa para uma pasta do `PATH`. Na primeira instalação, execute os comandos abaixo dentro da pasta extraída. Se já usa o PFIP, siga o [procedimento de atualização](operacao.md#atualização) antes de substituir o programa.
+
+```sh
+mkdir -p "$HOME/.local/bin"
+install -m 755 pfip "$HOME/.local/bin/pfip"
+export PATH="$HOME/.local/bin:$PATH"
+pfip --version
+```
+
+O `export` vale apenas para esse terminal. Se necessário, repita-o no segundo terminal ou acrescente a linha ao arquivo de inicialização do seu shell. No Windows, adicione a pasta de `pfip.exe` ao `PATH` do usuário ou continue a usar `.\pfip.exe` na pasta extraída.
+
+No Linux, se o sistema não encontrar `libdbus-1.so.3`, instale `libdbus-1-3` (Debian e Ubuntu) ou `dbus-libs` (Fedora).
+
+## O que não há
+
+- **Assinatura da Apple e da Microsoft.** Exigem conta paga. Quem baixa pelo navegador vê um aviso do sistema na primeira execução. A origem se confere de outro modo, descrito abaixo.
+- **Atualização automática.** A plataforma não procura versão nova nem se troca sozinha. A pessoa atualiza quando quiser ([operacao.md](operacao.md#atualização)).
+- **Pacote de gerenciador** (Homebrew, winget, apt). Entra se houver procura.
+
+## Conferir a origem
+
+O fluxo de publicação do PFIP gera atestados do GitHub quando o repositório é público. Para conferir o vínculo do arquivo com o código e a execução que o compilou, use a CLI do GitHub na pasta do download. Troque o nome pelo do arquivo baixado.
+
+```bash
+gh attestation verify pfip-linux-x86_64.tar.gz --repo cleissonbarbosa/pfip
+```
+
+No Linux, baixe também `SHA256SUMS` da mesma versão e use `sha256sum --check --ignore-missing SHA256SUMS`. Essa verificação indica se o arquivo chegou inteiro. Para verificar a origem, use o atestado.
+
+## Histórico público
+
+Em 2026-12-27, o responsável pelo PFIP decidiu manter o repositório de desenvolvimento original privado e iniciar um novo repositório em [cleissonbarbosa/pfip](https://github.com/cleissonbarbosa/pfip) (Q-90). A `main` pública começa com um único commit dos arquivos revisados, sem o histórico, as demais branches, as tags ou os registros de automação anteriores. As referências a commits anteriores nos relatórios de testes pertencem ao histórico privado.
+
+O [GitHub deixa de redirecionar o endereço anterior quando o nome é reutilizado](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository) (verificado em 2026-12-27). Quem tiver um clone anterior à abertura deve atualizar o remoto para o endereço privado antes de enviar qualquer alteração. Para trabalhar na versão pública, faça um clone novo.
+
+## Antes da primeira publicação
+
+- [ ] Conferir a autoria e o e-mail do primeiro commit, a ausência de ancestrais e o destino de envio de cada clone.
+- [ ] Conferir a árvore que será publicada, inclusive as imagens, planilhas sintéticas e os arquivos compilados. Rodar `make check` em uma cópia limpa. A busca por padrões de CPF e segredos não revisa o histórico.
+- [ ] Conferir se o endereço público coincide com os links de download, de suporte, de verificação dos atestados e dos manifestos. Procurar por `cleissonbarbosa/pfip` se o endereço mudar.
+- [ ] No repositório público, [habilitar o recebimento privado de relatos de segurança](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately) e verificar o formulário indicado em [SECURITY.md](../../SECURITY.md). O arquivo por si só não ativa o canal (verificado em 2026-12-26).
+- [ ] Conferir a integração contínua e os pacotes dos cinco destinos. Depois de publicar a versão, testar o download sem autenticação e a [demonstração](../../README.md#experimentar-com-dados-fictícios) com o programa extraído.
+
+Enquanto a [Q-91](../roadmap/questoes-em-aberto.md#publicação) estiver aberta, vale a política de [CONTRIBUTING.md](../../CONTRIBUTING.md) para receber relatos e sugestões.
+
+## Como uma versão é publicada
+
+O número fica em `[workspace.package]`, no `Cargo.toml`, e nas versões do dashboard e dos plugins. `scripts/release.py check` confere que todos são iguais.
+
+1. Trocar o número em todos os lugares e, no `CHANGELOG.md`, dar o número e a data à seção `Não publicado`.
+2. Rodar `make check`.
+3. Registrar e enviar, com a marca `v<versão>`.
+4. A marca inicia `.github/workflows/release.yml`, que:
+   - confere que a marca, os números e o `CHANGELOG.md` concordam;
+   - roda todas as [verificações automáticas](qualidade.md#verificações-automáticas);
+   - compila em cada sistema e roda o [teste do programa pronto](qualidade.md#programa-pronto) sobre o que saiu do arquivo;
+   - cria um **rascunho** com os arquivos, os resumos, os atestados e as notas do `CHANGELOG.md`.
+5. Ler o rascunho e publicá-lo. A marca e os registros da execução já ficam visíveis em um repositório público.
+
+O mesmo fluxo roda à mão, sem marca, e em todo pull request que mexe no empacotamento. Nesses casos os arquivos ficam na execução, e nenhum rascunho é criado.
+
+## Compilar do código
+
+O dashboard compilado está no repositório. Você precisa de Rust com Cargo e de um compilador de C. O `rustup` usa a versão de [rust-toolchain.toml](../../rust-toolchain.toml) quando você executa o comando na raiz do projeto.
+
+No Linux, instale também o `pkg-config` e os cabeçalhos da `libdbus-1` (no Debian e no Ubuntu, `sudo apt install build-essential pkg-config libdbus-1-dev`).
+
+Na raiz do código que você baixou ou clonou, instale a versão daquela cópia.
+
+```bash
+cargo install --locked --path crates/pfip-cli
+pfip --version
+```
+
+Para compilar diretamente da branch padrão do GitHub, use `cargo install --locked --git https://github.com/cleissonbarbosa/pfip pfip-cli`. Essa branch pode ter mudanças posteriores à última versão publicada.
+
+Gleam, Bun e Node só são necessários para **alterar** o dashboard. `make check` falha se os arquivos compilados em `web/priv/static/` não vierem do código em `web/src/`.

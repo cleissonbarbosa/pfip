@@ -1,0 +1,198 @@
+{
+  "connections": [
+    {
+      "account_id": 4,
+      "account_name": "Carteira propria Exemplo",
+      "configured": true,
+      "kind": "wallet",
+      "last_run": {
+        "finished_at": "2026-12-07T12:00:02Z",
+        "started_at": "2026-12-07T12:00:00Z",
+        "status": "ok",
+        "summary": {
+          "accounts": 1,
+          "alerts": {
+            "created": 1,
+            "escalated": 0,
+            "notifications_queued": 1,
+            "refreshed": 0,
+            "reopened": 0,
+            "resolved": 0
+          },
+          "assets_read": 2,
+          "failures": [],
+          "networks_read": 2,
+          "partial": false,
+          "readings": 3,
+          "statuses": {
+            "match": 1,
+            "mismatch": 1
+          },
+          "unreadable": 0
+        }
+      },
+      "networks": [
+        {
+          "network": "ethereum",
+          "provider": "alchemy"
+        },
+        {
+          "network": "arbitrum",
+          "provider": "alchemy"
+        }
+      ],
+      "open_alerts": {
+        "batch_review": 0,
+        "connection_attention": 0,
+        "wallet_mismatch": 1
+      }
+    },
+    {
+      "account_id": 5,
+      "account_name": "Coinbase Exemplo",
+      "auto_commit": false,
+      "configured": true,
+      "kind": "coinbase",
+      "last_run": {
+        "finished_at": "2026-12-07T12:00:04Z",
+        "started_at": "2026-12-07T12:00:00Z",
+        "status": "ok",
+        "summary": {
+          "alerts": {
+            "created": 1,
+            "escalated": 0,
+            "notifications_queued": 1,
+            "refreshed": 0,
+            "reopened": 0,
+            "resolved": 0
+          },
+          "auto_commit": false,
+          "auto_committed": false,
+          "batch_entries": 1,
+          "batch_id": 3,
+          "batch_status": "validated",
+          "currencies": 1,
+          "currencies_without_asset": 0,
+          "document_id": 3,
+          "in_review": 3,
+          "new_transactions": 1,
+          "readings": 1,
+          "since": null,
+          "skipped_only": false,
+          "statuses": {
+            "match": 1
+          },
+          "transactions_read": 1,
+          "unreadable_accounts": 0
+        }
+      },
+      "networks": [],
+      "open_alerts": {
+        "batch_review": 1,
+        "connection_attention": 0,
+        "wallet_mismatch": 0
+      },
+      "permissions": {
+        "can_trade": false,
+        "can_transfer": false,
+        "can_view": true,
+        "checked_at": "2026-12-07T12:00:00Z"
+      }
+    },
+    {
+      "account_id": 6,
+      "account_name": "Corretora Exemplo (Open Finance)",
+      "auto_commit": false,
+      "configured": true,
+      "kind": "pluggy",
+      "last_run": {
+        "finished_at": "2026-12-07T12:00:06Z",
+        "started_at": "2026-12-07T12:00:00Z",
+        "status": "ok",
+        "summary": {
+          "attention_alerts": {
+            "created": 1,
+            "escalated": 0,
+            "notifications_queued": 1,
+            "refreshed": 0,
+            "reopened": 0,
+            "resolved": 0
+          },
+          "item_runs": [
+            {
+              "adjustment_batch_id": null,
+              "alerts": {
+                "created": 1,
+                "escalated": 0,
+                "notifications_queued": 1,
+                "refreshed": 0,
+                "reopened": 0,
+                "resolved": 0
+              },
+              "assets_updated": 0,
+              "auto_commit": false,
+              "auto_committed": false,
+              "bank_accounts": 1,
+              "bank_accounts_unreadable": 0,
+              "batch_entries": 1,
+              "batch_id": 4,
+              "batch_status": "validated",
+              "document_id": 4,
+              "in_review": 4,
+              "investments": 1,
+              "investments_uninterpretable": 0,
+              "investments_without_asset": 0,
+              "new_transactions": 1,
+              "outcome": "read",
+              "position": 1,
+              "precision_adjustments": 0,
+              "products": {
+                "accounts": true,
+                "investments": true,
+                "transactions": true
+              },
+              "reading_date": "2026-12-07",
+              "readings": 1,
+              "since": "2026-12-01",
+              "skipped_only": false,
+              "statuses": {
+                "match": 1
+              },
+              "transactions_read": 1,
+              "valuations": 1
+            }
+          ],
+          "items": 1,
+          "outcomes": {
+            "read": 1
+          },
+          "partial": false,
+          "payment_check": "no_check",
+          "result": "ok"
+        }
+      },
+      "networks": [],
+      "open_alerts": {
+        "batch_review": 1,
+        "connection_attention": 1,
+        "wallet_mismatch": 0
+      },
+      "pluggy": {
+        "item": {
+          "checked_at": "2026-12-07T12:00:00Z",
+          "consent_expires_at": "2026-12-27",
+          "error_code": null,
+          "execution_status": "SUCCESS",
+          "item_status": "UPDATED",
+          "last_updated_at": "2026-12-07T09:00:00Z",
+          "outcome": "read",
+          "unresolved_investments": []
+        },
+        "payment_check": "no_check",
+        "payment_checked_at": "2026-12-07T12:00:00Z",
+        "secret_age_days": null,
+        "secret_registered_on": null
+      }
+    }
+  ]
+}
