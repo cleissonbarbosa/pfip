@@ -125,6 +125,33 @@ impl ChildGuard {
     }
 }
 
+/// Check readiness without opening the database while the service is starting.
+async fn wait_for_health(guard: &mut ChildGuard, port: u16, timeout: Duration) {
+    let client = reqwest::Client::builder()
+        .timeout(Duration::from_secs(2))
+        .no_proxy()
+        .build()
+        .expect("reqwest client");
+    let health_url = format!("http://127.0.0.1:{port}/health");
+    let deadline = Instant::now() + timeout;
+    loop {
+        if let Some(status) = guard.as_mut().try_wait().expect("try_wait") {
+            let output = guard.take().wait_with_output().expect("collect output");
+            panic!(
+                "`pfip serve` exited early ({status}): {}",
+                String::from_utf8_lossy(&output.stderr)
+            );
+        }
+        if let Ok(resp) = client.get(&health_url).send().await
+            && resp.status().is_success()
+        {
+            break;
+        }
+        assert!(Instant::now() < deadline, "timed out waiting for serve");
+        tokio::time::sleep(Duration::from_millis(50)).await;
+    }
+}
+
 impl Drop for ChildGuard {
     fn drop(&mut self) {
         if let Some(mut child) = self.child.take() {
@@ -1236,29 +1263,7 @@ async fn mcp_stdio_bridge_enforces_0600_and_forwards_to_serve() {
     // Start `pfip serve` and send a real JSON-RPC initialize over `pfip mcp` stdin/stdout
     let mut guard = ChildGuard::new(spawn_pfip_serve(tmp.path()));
 
-    let client = reqwest::Client::builder()
-        .timeout(Duration::from_secs(2))
-        .no_proxy()
-        .build()
-        .expect("reqwest client");
-    let health_url = format!("http://127.0.0.1:{port}/health");
-    let deadline = Instant::now() + Duration::from_secs(10);
-    loop {
-        if let Some(status) = guard.as_mut().try_wait().expect("try_wait") {
-            let output = guard.take().wait_with_output().expect("collect output");
-            panic!(
-                "`pfip serve` exited early ({status}): {}",
-                String::from_utf8_lossy(&output.stderr)
-            );
-        }
-        if let Ok(resp) = client.get(&health_url).send().await
-            && resp.status().is_success()
-        {
-            break;
-        }
-        assert!(Instant::now() < deadline, "timed out waiting for serve");
-        tokio::time::sleep(Duration::from_millis(50)).await;
-    }
+    wait_for_health(&mut guard, port, Duration::from_secs(10)).await;
 
     let init_line = format!(
         "{}\n",
@@ -1395,8 +1400,8 @@ fn restore_restore_point_and_init_error_paths_via_cli() {
 }
 
 /// Two directories, one port: only the directory of the running service sees it.
-#[test]
-fn a_service_of_another_directory_is_not_taken_for_this_one() {
+#[tokio::test]
+async fn a_service_of_another_directory_is_not_taken_for_this_one() {
     let port = pick_ephemeral_port();
     let config = PfipConfig::default_toml().replace("port = 7341", &format!("port = {port}"));
     let (serving, idle) = (
@@ -1413,25 +1418,11 @@ fn a_service_of_another_directory_is_not_taken_for_this_one() {
     }
 
     let mut guard = ChildGuard::new(spawn_pfip_serve(serving.path()));
-    let deadline = Instant::now() + Duration::from_secs(20);
-    loop {
-        assert!(
-            guard.as_mut().try_wait().expect("try_wait").is_none(),
-            "`pfip serve` exited prematurely"
-        );
-        let out = pfip_cmd(serving.path())
-            .arg("doctor")
-            .output()
-            .expect("run doctor");
-        if String::from_utf8_lossy(&out.stdout).contains("Serviço respondendo") {
-            break;
-        }
-        assert!(
-            Instant::now() < deadline,
-            "timed out waiting for the service"
-        );
-        std::thread::sleep(Duration::from_millis(50));
-    }
+    wait_for_health(&mut guard, port, Duration::from_secs(20)).await;
+    pfip_cmd(serving.path())
+        .arg("doctor")
+        .assert()
+        .stdout(predicate::str::contains("Serviço respondendo"));
 
     // The directory being served refuses offline commands.
     pfip_cmd(serving.path())

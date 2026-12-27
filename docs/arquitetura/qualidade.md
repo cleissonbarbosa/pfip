@@ -154,6 +154,8 @@ O resultado de cada roteiro é registrado na conclusão da fase. Uma descrição
 
 O macOS e o Windows são testados porque guardam a chave do banco e bloqueiam arquivos de outro modo. No resto, o código é o mesmo.
 
+No teste com dois diretórios na mesma porta, espere a resposta de `/health` antes de chamar `pfip doctor`. O diagnóstico também abre o banco e pode coincidir com a inicialização do serviço. Depois da partida, confira o diagnóstico dos dois diretórios e as restrições de restauração e de início de outro serviço.
+
 ### Programa pronto
 
 `scripts/smoke-test.py <pfip>` usa o programa como uma pessoa usaria, num diretório temporário e só com dados fictícios:
