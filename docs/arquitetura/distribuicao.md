@@ -78,7 +78,9 @@ O [GitHub deixa de redirecionar o endereço anterior quando o nome é reutilizad
 - [x] Conferir a árvore que será publicada, inclusive as imagens, planilhas sintéticas e os arquivos compilados. Rodar `make check` em uma cópia limpa. A busca por padrões de CPF e segredos não revisa o histórico.
 - [x] Conferir se o endereço público coincide com os links de download, de suporte, de verificação dos atestados e dos manifestos. Procurar por `cleissonbarbosa/pfip` se o endereço mudar.
 - [x] No repositório público, [habilitar o recebimento privado de relatos de segurança](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately) e verificar o formulário indicado em [SECURITY.md](../../SECURITY.md). O arquivo por si só não ativa o canal (verificado em 2026-12-26).
-- [ ] Conferir a integração contínua e os pacotes dos cinco destinos. Depois de publicar a versão, testar o download sem autenticação e a [demonstração](../../README.md#experimentar-com-dados-fictícios) com o programa extraído.
+- [x] Conferir a integração contínua e os pacotes dos cinco destinos. Depois de publicar a versão, testar o download sem autenticação e a [demonstração](../../README.md#experimentar-com-dados-fictícios) com o programa extraído.
+
+Na [versão 0.1.0](https://github.com/cleissonbarbosa/pfip/releases/tag/v0.1.0), em 2026-12-27, os testes e as cinco compilações passaram. O envio ao rascunho [expirou no GitHub Actions](https://github.com/cleissonbarbosa/pfip/actions/runs/52053822183) depois da emissão do [atestado de origem](https://github.com/cleissonbarbosa/pfip/attestations/87329452). O envio foi concluído pela CLI com os mesmos pacotes. Os seis downloads públicos coincidiram com os arquivos verificados, e o teste do programa extraído passou no Linux x86_64.
 
 Enquanto a [Q-91](../roadmap/questoes-em-aberto.md#publicação) estiver aberta, vale a política de [CONTRIBUTING.md](../../CONTRIBUTING.md) para receber relatos e sugestões.
 
